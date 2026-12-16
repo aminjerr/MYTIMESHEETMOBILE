@@ -242,6 +242,7 @@ select option{background:var(--card);color:var(--ink)}
         <div class="brand-title">TIME SHEET <span id="top-user" style="font-weight:400;font-size:13px;opacity:.9"></span></div>
       </div>
       <div class="top-actions">
+        <button class="icon-btn" id="btn-lang" type="button" aria-label="Tukar bahasa">🌐 EN</button>
         <button class="icon-btn" id="btn-today" type="button">Hari Ini</button>
         <button class="icon-btn" id="btn-pdf-top" type="button">PDF</button>
       </div>
@@ -251,15 +252,15 @@ select option{background:var(--card);color:var(--ink)}
       <button class="wk-btn" id="prevw" type="button" aria-label="Minggu Sebelum">◀</button>
       <div class="wk-mid" id="wk-jump">
         <span id="wk-range-txt">-</span>
-        <small>Ketik untuk tukar tarikh minggu</small>
+        <small id="wk-jump-hint">Ketik untuk tukar tarikh minggu</small>
       </div>
       <button class="wk-btn" id="nextw" type="button" aria-label="Minggu Seterusnya">▶</button>
     </div>
 
     <div class="kpi-strip">
-      <div class="kpi"><span>Jumlah Jam</span><b id="kpi-wt">0</b></div>
-      <div class="kpi"><span>Normal</span><b id="kpi-wn">0</b></div>
-      <div class="kpi"><span>Lebih Masa</span><b id="kpi-we">0</b></div>
+      <div class="kpi"><span id="lbl-kpi-wt">Jumlah Jam</span><b id="kpi-wt">0</b></div>
+      <div class="kpi"><span id="lbl-kpi-wn">Normal</span><b id="kpi-wn">0</b></div>
+      <div class="kpi"><span id="lbl-kpi-we">Lebih Masa</span><b id="kpi-we">0</b></div>
     </div>
   </header>
 
@@ -279,19 +280,26 @@ select option{background:var(--card);color:var(--ink)}
     <!-- TAB 4: PROFIL & DATA -->
     <section id="tab-settings" hidden>
       <div class="card">
-        <div class="card-head"><span class="card-title">Maklumat Staf & Syarikat</span></div>
-        <div class="field"><label for="company">Nama Syarikat</label><input id="company" placeholder="Contoh: Perunding ABC Sdn Bhd"></div>
-        <div class="field"><label for="name">Nama Penuh</label><input id="name" placeholder="Nama anda"></div>
-        <div class="field"><label for="pos">Jawatan</label><input id="pos" placeholder="Contoh: Jurutera"></div>
-        <div class="field"><label for="dept">Jabatan</label><input id="dept" placeholder="Contoh: Struktur"></div>
-        <div class="field"><label for="docref">Doc. Ref.</label><input id="docref" placeholder="Rujukan dokumen"></div>
-        <div class="field"><label for="wk">Minggu Mula (Isnin)</label><input type="date" id="wk"></div>
+        <div class="card-head"><span class="card-title" id="lbl-sec-profile">Maklumat Staf & Syarikat</span></div>
+        <div class="field"><label for="company" id="lbl-company">Nama Syarikat</label><input id="company" placeholder="Contoh: Perunding ABC Sdn Bhd"></div>
+        <div class="field"><label for="name" id="lbl-name">Nama Penuh</label><input id="name" placeholder="Nama anda"></div>
+        <div class="field"><label for="pos" id="lbl-pos">Jawatan</label><input id="pos" placeholder="Contoh: Jurutera"></div>
+        <div class="field"><label for="dept" id="lbl-dept">Jabatan</label><input id="dept" placeholder="Contoh: Struktur"></div>
+        <div class="field"><label for="docref" id="lbl-docref">Doc. Ref.</label><input id="docref" placeholder="Rujukan dokumen"></div>
+        <div class="field"><label for="wk" id="lbl-wk">Minggu Mula (Isnin)</label><input type="date" id="wk"></div>
       </div>
 
       <div class="card">
-        <div class="card-head"><span class="card-title">Penampilan</span></div>
+        <div class="card-head"><span class="card-title" id="lbl-sec-appear">Penampilan & Bahasa</span></div>
         <div class="field">
-          <label for="theme">Tema Warna</label>
+          <label for="lang" id="lbl-lang">Bahasa / Language</label>
+          <select id="lang">
+            <option value="ms">Bahasa Melayu (BM)</option>
+            <option value="en">English (EN)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="theme" id="lbl-theme">Tema Warna</label>
           <select id="theme">
             <option value="auto">Ikut Sistem (Auto)</option>
             <option value="light">Klasik Biru</option>
@@ -306,7 +314,7 @@ select option{background:var(--card);color:var(--ink)}
       </div>
 
       <div class="card">
-        <div class="card-head"><span class="card-title">Sandaran & Pengurusan Data</span></div>
+        <div class="card-head"><span class="card-title" id="lbl-sec-data">Sandaran & Pengurusan Data</span></div>
         <div class="btn-grid" style="margin-bottom:8px">
           <button id="expbtn" class="btn btn-sec" type="button">⬇ Eksport JSON</button>
           <button id="impbtn" class="btn btn-sec" type="button">⬆ Import JSON</button>
@@ -314,7 +322,7 @@ select option{background:var(--card);color:var(--ink)}
         </div>
         <button id="pdfbtn" class="btn btn-primary" type="button" style="margin-bottom:8px">🖨 Simpan / Cetak PDF (A4 Landskap)</button>
         <button id="clearw" class="btn btn-danger" type="button">🗑 Kosongkan Data Minggu Ini</button>
-        <p style="font-size:11px;color:var(--muted);margin:10px 0 0;text-align:center">Data disimpan automatik dalam pelayar telefon anda dan serasi dengan versi desktop.</p>
+        <p id="lbl-autosave" style="font-size:11px;color:var(--muted);margin:10px 0 0;text-align:center">Data disimpan automatik dalam pelayar telefon anda dan serasi dengan versi desktop.</p>
       </div>
     </section>
   </main>
@@ -322,10 +330,10 @@ select option{background:var(--card);color:var(--ink)}
 
 <!-- Navigasi Bawah -->
 <nav class="bnav" aria-label="Menu utama">
-  <button class="nav-item active" data-tab="daily" type="button"><span class="ico">📅</span><span>Harian</span></button>
-  <button class="nav-item" data-tab="projects" type="button"><span class="ico">📁</span><span>Projek</span></button>
-  <button class="nav-item" data-tab="summary" type="button"><span class="ico">📊</span><span>Ringkasan</span></button>
-  <button class="nav-item" data-tab="settings" type="button"><span class="ico">⚙️</span><span>Profil</span></button>
+  <button class="nav-item active" data-tab="daily" type="button"><span class="ico">📅</span><span id="nav-daily">Harian</span></button>
+  <button class="nav-item" data-tab="projects" type="button"><span class="ico">📁</span><span id="nav-projects">Projek</span></button>
+  <button class="nav-item" data-tab="summary" type="button"><span class="ico">📊</span><span id="nav-summary">Ringkasan</span></button>
+  <button class="nav-item" data-tab="settings" type="button"><span class="ico">⚙️</span><span id="nav-settings">Profil</span></button>
 </nav>
 
 <!-- Templat Cetak A4 Landskap -->
@@ -336,27 +344,212 @@ const KEY = 'timesheet-perunding-v4';
 const OLD_KEY = 'timesheet-perunding-v3';
 const OLDEST_KEY = 'timesheet-perunding-none';
 const THEME_KEY = 'timesheet-perunding-theme';
-const DAYS = ['ISNIN','SELASA','RABU','KHAMIS','JUMAAT','SABTU','AHAD'];
-const DAYS_SHORT = ['ISN','SEL','RAB','KHA','JUM','SAB','AHA'];
-const MON = ['JAN','FEB','MAC','APR','MEI','JUN','JUL','OGO','SEP','OKT','NOV','DIS'];
-const LEAVE_OPTS = ['','AL','ML','EL','PH'];
-const DUTY_FULL = [
-  ['','- Tugas -'],
-  ['A','A - Design Works'],
-  ['B','B - Report Writing'],
-  ['C','C - Checking Drawings'],
-  ['D','D - Drafting Works'],
-  ['E','E - Administrative Works'],
-  ['F','F - Review Design Calc'],
-  ['G','G - Research'],
-  ['H','H - Attending Meeting'],
-  ['J','J - Review Shop Drawings']
+const LANG_KEY = 'timesheet-perunding-lang';
+const LEAVE_OPTS = [
+  ['','noLeave'],
+  ['AL','AL'],
+  ['ML','ML'],
+  ['EL','EL'],
+  ['PH','PH'],
+  ['OFF','OFF DAY']
 ];
 const QUICK_HOURS = ['0','4','8','9','10'];
 const MAX_DAY = 16;
 const CAP_FULL = 8;
 const CAP_HALF = 4;
 const DEFAULT_ROWS = 6;
+
+const I18N = {
+  ms: {
+    pageTitle: 'Time Sheet Mingguan (Mobile)',
+    days: ['ISNIN','SELASA','RABU','KHAMIS','JUMAAT','SABTU','AHAD'],
+    daysShort: ['ISN','SEL','RAB','KHA','JUM','SAB','AHA'],
+    mon: ['JAN','FEB','MAC','APR','MEI','JUN','JUL','OGO','SEP','OKT','NOV','DIS'],
+    unit: 'j',
+    toggleLangBtn: '🌐 EN',
+    todayBtn: 'Hari Ini',
+    wkHint: 'Ketik untuk tukar tarikh minggu',
+    kpiTotal: 'Jumlah Jam',
+    kpiNormal: 'Normal',
+    kpiOt: 'Lebih Masa',
+    nav: ['Harian','Projek','Ringkasan','Profil'],
+    defaultCompany: 'NAMA SYARIKAT',
+    noLeave: 'Tiada Cuti',
+    fullDay: '1 hari',
+    halfDay: '½ hari',
+    offBannerTitle: 'OFF DAY (CUTI MINGGUAN)',
+    leaveBannerTitle: c => `CUTI PENUH (${c})`,
+    leaveBannerSub: d => `Semua jam projek untuk hari ${d} tidak dikira.`,
+    projWord: 'Projek',
+    projTapName: i => `Projek ${i+1} (ketik untuk namakan)`,
+    projUnnamed: i => `Projek ${i+1} (belum dinamakan)`,
+    weekBadge: v => `${v}j minggu`,
+    hrsPlaceholder: '0 jam',
+    dutyOpts: [
+      ['','- Tugas -'],
+      ['A','A - Design Works'],
+      ['B','B - Report Writing'],
+      ['C','C - Checking Drawings'],
+      ['D','D - Drafting Works'],
+      ['E','E - Administrative Works'],
+      ['F','F - Review Design Calc'],
+      ['G','G - Research'],
+      ['H','H - Attending Meeting'],
+      ['J','J - Review Shop Drawings']
+    ],
+    clearChip: 'Padam',
+    addProj: '+ Tambah Projek',
+    addProjNew: '+ Tambah Projek Baru',
+    dayTotalPrefix: d => `Jumlah ${d}:`,
+    projNameLbl: 'Nama Projek',
+    projNamePh: 'Nama projek',
+    jobNoLbl: 'Job Number',
+    jobNoPh: 'Contoh: J-2026-01',
+    approvedLbl: 'Disahkan Oleh',
+    approvedPh: 'Nama penyelia',
+    remarksLbl: 'Remarks',
+    remarksPh: 'Catatan tambahan',
+    rmProjBtn: '🗑 Buang Projek Ini',
+    rmConfirm: name => `Buang ${name}?`,
+    sumTitle: 'Ringkasan Mingguan',
+    sumTotal: 'Jumlah',
+    sumNormal: 'Normal',
+    sumOt: 'OT',
+    sumNote: 'Normal maks 8j/hari (4j cuti ½ hari) & 40j/minggu. Sabtu & Ahad dikira OT sepenuhnya.',
+    dailyBreak: 'Pecahan Ikut Hari',
+    tapEdit: 'Ketik untuk edit',
+    leavePrefix: 'Cuti',
+    legendTitle: 'Legend of Duties',
+    pdfBtn: '🖨 Simpan sebagai PDF (A4 Landskap)',
+    secProfile: 'Maklumat Staf & Syarikat',
+    lblCompany: 'Nama Syarikat', phCompany: 'Contoh: Perunding ABC Sdn Bhd',
+    lblName: 'Nama Penuh', phName: 'Nama anda',
+    lblPos: 'Jawatan', phPos: 'Contoh: Jurutera',
+    lblDept: 'Jabatan', phDept: 'Contoh: Struktur',
+    lblDocref: 'Doc. Ref.', phDocref: 'Rujukan dokumen',
+    lblWk: 'Minggu Mula (Isnin)',
+    secAppear: 'Penampilan & Bahasa',
+    lblLang: 'Bahasa / Language',
+    lblTheme: 'Tema Warna',
+    themes: {
+      auto:'Ikut Sistem (Auto)', light:'Klasik Biru', dark:'Gelap', emerald:'Zamrud',
+      ocean:'Lautan', amber:'Hangat (Amber)', plum:'Ungu Plum', midnight:'Tengah Malam'
+    },
+    secData: 'Sandaran & Pengurusan Data',
+    expBtn: '⬇ Eksport JSON',
+    impBtn: '⬆ Import JSON',
+    clearBtn: '🗑 Kosongkan Data Minggu Ini',
+    autosaveNote: 'Data disimpan automatik dalam pelayar telefon anda dan serasi dengan versi desktop.',
+    clearConfirm: w => `Kosongkan semua data untuk minggu bermula ${w}?`,
+    badFileAlert: 'Fail tidak sah atau rosak. Sila pilih fail sandaran JSON yang dieksport dari aplikasi ini.',
+    impConfirm: 'Gantikan semua data dalam pelayar ini dengan fail sandaran?',
+    warnTitle: 'Semak semula:',
+    warnInvalidHr: (raw, name, day) => `Jam tidak sah "${raw}" untuk ${name} pada ${day}.`,
+    warnOverMax: (day, tot, max) => `Jumlah jam ${day} ialah ${tot} (melebihi ${max} jam). Semak semula.`,
+    unnamedPrint: 'Tanpa Nama',
+    printCols: ['ITEM','PROJECT','JOB NUMBER','JUMLAH JAM','DISAHKAN OLEH','REMARKS'],
+    printMeta: ['Nama','Jawatan','Jabatan','Minggu mula','Tempoh minggu'],
+    printRows: ['CUTI','JUMLAH JAM','NORMAL','LEBIH MASA'],
+    printNote: 'Normal maks 8 jam sehari (4 jam jika cuti setengah hari) dan 40 jam seminggu. Sabtu dan Ahad, semua jam dikira lebih masa.',
+    printApproved: 'APPROVED BY'
+  },
+  en: {
+    pageTitle: 'Weekly Time Sheet (Mobile)',
+    days: ['MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY','SUNDAY'],
+    daysShort: ['MON','TUE','WED','THU','FRI','SAT','SUN'],
+    mon: ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],
+    unit: 'h',
+    toggleLangBtn: '🌐 BM',
+    todayBtn: 'Today',
+    wkHint: 'Tap to change week date',
+    kpiTotal: 'Total Hours',
+    kpiNormal: 'Normal',
+    kpiOt: 'Overtime',
+    nav: ['Daily','Projects','Summary','Profile'],
+    defaultCompany: 'COMPANY NAME',
+    noLeave: 'No Leave',
+    fullDay: 'Full day',
+    halfDay: '½ day',
+    offBannerTitle: 'OFF DAY (WEEKEND)',
+    leaveBannerTitle: c => `FULL LEAVE (${c})`,
+    leaveBannerSub: d => `All project hours for ${d} are excluded.`,
+    projWord: 'Project',
+    projTapName: i => `Project ${i+1} (tap to name)`,
+    projUnnamed: i => `Project ${i+1} (unnamed)`,
+    weekBadge: v => `${v}h week`,
+    hrsPlaceholder: '0 hrs',
+    dutyOpts: [
+      ['','- Duty -'],
+      ['A','A - Design Works'],
+      ['B','B - Report Writing'],
+      ['C','C - Checking Drawings'],
+      ['D','D - Drafting Works'],
+      ['E','E - Administrative Works'],
+      ['F','F - Review Design Calc'],
+      ['G','G - Research'],
+      ['H','H - Attending Meeting'],
+      ['J','J - Review Shop Drawings']
+    ],
+    clearChip: 'Clear',
+    addProj: '+ Add Project',
+    addProjNew: '+ Add New Project',
+    dayTotalPrefix: d => `Total ${d}:`,
+    projNameLbl: 'Project Name',
+    projNamePh: 'Project name',
+    jobNoLbl: 'Job Number',
+    jobNoPh: 'Example: J-2026-01',
+    approvedLbl: 'Approved By',
+    approvedPh: 'Supervisor name',
+    remarksLbl: 'Remarks',
+    remarksPh: 'Additional notes',
+    rmProjBtn: '🗑 Remove Project',
+    rmConfirm: name => `Remove ${name}?`,
+    sumTitle: 'Weekly Summary',
+    sumTotal: 'Total',
+    sumNormal: 'Normal',
+    sumOt: 'OT',
+    sumNote: 'Normal max 8h/day (4h half-day leave) & 40h/week. Saturday & Sunday count fully as OT.',
+    dailyBreak: 'Daily Breakdown',
+    tapEdit: 'Tap to edit',
+    leavePrefix: 'Leave',
+    legendTitle: 'Legend of Duties',
+    pdfBtn: '🖨 Save as PDF (A4 Landscape)',
+    secProfile: 'Staff & Company Info',
+    lblCompany: 'Company Name', phCompany: 'Example: ABC Consultants Sdn Bhd',
+    lblName: 'Full Name', phName: 'Your name',
+    lblPos: 'Position', phPos: 'Example: Engineer',
+    lblDept: 'Department', phDept: 'Example: Structural',
+    lblDocref: 'Doc. Ref.', phDocref: 'Document reference',
+    lblWk: 'Week Start (Monday)',
+    secAppear: 'Appearance & Language',
+    lblLang: 'Language / Bahasa',
+    lblTheme: 'Color Theme',
+    themes: {
+      auto:'Follow System (Auto)', light:'Classic Blue', dark:'Dark', emerald:'Emerald',
+      ocean:'Ocean', amber:'Warm Amber', plum:'Plum Purple', midnight:'Midnight'
+    },
+    secData: 'Backup & Data Management',
+    expBtn: '⬇ Export JSON',
+    impBtn: '⬆ Import JSON',
+    clearBtn: '🗑 Clear This Week Data',
+    autosaveNote: 'Data is saved automatically in your phone browser and stays compatible with the desktop version.',
+    clearConfirm: w => `Clear all data for week starting ${w}?`,
+    badFileAlert: 'Invalid or corrupted file. Please choose a JSON backup exported from this app.',
+    impConfirm: 'Replace all data in this browser with the backup file?',
+    warnTitle: 'Please check:',
+    warnInvalidHr: (raw, name, day) => `Invalid hours "${raw}" for ${name} on ${day}.`,
+    warnOverMax: (day, tot, max) => `Total hours for ${day} is ${tot} (exceeds ${max}h). Please check.`,
+    unnamedPrint: 'Unnamed',
+    printCols: ['ITEM','PROJECT','JOB NUMBER','TOTAL HOURS','APPROVED BY','REMARKS'],
+    printMeta: ['Name','Position','Department','Week start','Week period'],
+    printRows: ['LEAVE','TOTAL HOURS','NORMAL','OVERTIME'],
+    printNote: 'Normal max 8 hours/day (4 hours on half-day leave) and 40 hours/week. Saturday and Sunday count fully as overtime.',
+    printApproved: 'APPROVED BY'
+  }
+};
+
+let lang = 'ms';
+const L = () => I18N[lang] || I18N.ms;
 
 /* ---------- utiliti tarikh ---------- */
 const pad = n => String(n).padStart(2,'0');
@@ -374,7 +567,7 @@ function todayMonday(){ return mondayOf(todayISO()); }
 function startWeek(iso){ return isISO(iso) ? mondayOf(iso) : todayMonday(); }
 function addDays(iso, n){
   const d = parseISO(iso); d.setDate(d.getDate() + n);
-  return {d:d.getDate(), m:MON[d.getMonth()], y:d.getFullYear(), iso:toISO(d)};
+  return {d:d.getDate(), m:L().mon[d.getMonth()], y:d.getFullYear(), iso:toISO(d)};
 }
 function todayDayIndex(){
   const idx = (new Date().getDay() + 6) % 7;
@@ -467,10 +660,10 @@ function parseHour(raw){
 function isFull(j){ const w = W(); return !!w.leave[j] && w.leaveDur[j] === '1'; }
 function isHalf(j){ const w = W(); return !!w.leave[j] && w.leaveDur[j] === '0.5'; }
 function hrs(i, j){ return isFull(j) ? 0 : parseHour(W().rows[i].h[j]).v; }
-const rowName = i => (W().rows[i].p || '').trim() || `Projek ${i+1}`;
+const rowName = i => (W().rows[i].p || '').trim() || `${L().projWord} ${i+1}`;
 
 function computeTotals(){
-  const w = W();
+  const w = W(), t = L();
   const dayT = Array(7).fill(0);
   const dayN = Array(7).fill(0);
   const dayE = Array(7).fill(0);
@@ -482,7 +675,7 @@ function computeTotals(){
       const raw = r.h[j];
       const p = parseHour(raw);
       if (!p.ok && String(raw).trim()){
-        problems.add(`Jam tidak sah "${raw}" untuk ${rowName(i)} pada ${DAYS[j]}.`);
+        problems.add(t.warnInvalidHr(raw, rowName(i), t.days[j]));
       }
       const v = isFull(j) ? 0 : p.v;
       dayT[j] += v;
@@ -494,7 +687,7 @@ function computeTotals(){
   dayT.forEach((v, j) => {
     wt += v;
     if (v > MAX_DAY){
-      problems.add(`Jumlah jam ${DAYS[j]} ialah ${fmt(v)} (melebihi ${MAX_DAY} jam). Semak semula.`);
+      problems.add(t.warnOverMax(t.days[j], fmt(v), MAX_DAY));
     }
     if (j < 5){
       const nrm = Math.min(v, isHalf(j) ? CAP_HALF : CAP_FULL);
@@ -510,7 +703,50 @@ function computeTotals(){
   return {dayT, dayN, dayE, rowT, wt, wn, we: wt - wn, problems: [...problems]};
 }
 
-/* ---------- tema & header ---------- */
+/* ---------- tema, bahasa & header ---------- */
+function applyLang(nextLang){
+  lang = (nextLang === 'en') ? 'en' : 'ms';
+  const t = L();
+  document.documentElement.lang = lang;
+  document.title = t.pageTitle;
+  try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+
+  $('btn-lang').textContent = t.toggleLangBtn;
+  $('btn-today').textContent = t.todayBtn;
+  $('wk-jump-hint').textContent = t.wkHint;
+  $('lbl-kpi-wt').textContent = t.kpiTotal;
+  $('lbl-kpi-wn').textContent = t.kpiNormal;
+  $('lbl-kpi-we').textContent = t.kpiOt;
+
+  $('nav-daily').textContent = t.nav[0];
+  $('nav-projects').textContent = t.nav[1];
+  $('nav-summary').textContent = t.nav[2];
+  $('nav-settings').textContent = t.nav[3];
+
+  $('lbl-sec-profile').textContent = t.secProfile;
+  $('lbl-company').textContent = t.lblCompany; $('company').placeholder = t.phCompany;
+  $('lbl-name').textContent = t.lblName; $('name').placeholder = t.phName;
+  $('lbl-pos').textContent = t.lblPos; $('pos').placeholder = t.phPos;
+  $('lbl-dept').textContent = t.lblDept; $('dept').placeholder = t.phDept;
+  $('lbl-docref').textContent = t.lblDocref; $('docref').placeholder = t.phDocref;
+  $('lbl-wk').textContent = t.lblWk;
+
+  $('lbl-sec-appear').textContent = t.secAppear;
+  $('lbl-lang').textContent = t.lblLang;
+  $('lang').value = lang;
+  $('lbl-theme').textContent = t.lblTheme;
+  Array.from($('theme').options).forEach(opt => {
+    if (t.themes[opt.value]) opt.textContent = t.themes[opt.value];
+  });
+
+  $('lbl-sec-data').textContent = t.secData;
+  $('expbtn').textContent = t.expBtn;
+  $('impbtn').textContent = t.impBtn;
+  $('pdfbtn').textContent = t.pdfBtn;
+  $('clearw').textContent = t.clearBtn;
+  $('lbl-autosave').textContent = t.autosaveNote;
+}
+
 function applyTheme(t){
   const val = t || 'auto';
   document.documentElement.setAttribute('data-theme', val);
@@ -530,33 +766,39 @@ function weekRangeStr(){
 }
 
 function updateHeader(calc){
-  $('top-company').textContent = (store.profile.company || '').trim() || 'NAMA SYARIKAT';
+  const t = L();
+  $('top-company').textContent = (store.profile.company || '').trim() || t.defaultCompany;
   const nm = (store.profile.name || '').trim();
   $('top-user').textContent = nm ? `· ${nm}` : '';
   $('wk-range-txt').textContent = weekRangeStr();
-  $('kpi-wt').textContent = fmt(calc.wt) + 'j';
-  $('kpi-wn').textContent = fmt(calc.wn) + 'j';
-  $('kpi-we').textContent = fmt(calc.we) + 'j';
+  $('kpi-wt').textContent = fmt(calc.wt) + t.unit;
+  $('kpi-wn').textContent = fmt(calc.wn) + t.unit;
+  $('kpi-we').textContent = fmt(calc.we) + t.unit;
 
   const box = $('warn');
   box.hidden = !calc.problems.length;
   box.innerHTML = calc.problems.length
-    ? '<b>Semak semula:</b><ul>' + calc.problems.map(m => `<li>${esc(m)}</li>`).join('') + '</ul>'
+    ? `<b>${esc(t.warnTitle)}</b><ul>` + calc.problems.map(m => `<li>${esc(m)}</li>`).join('') + '</ul>'
     : '';
+}
+
+function leaveOptLabel(code){
+  if (!code) return L().noLeave;
+  return code === 'OFF' ? 'OFF DAY' : code;
 }
 
 /* ---------- papar Tab 1: HARIAN ---------- */
 function renderDaily(calc){
-  const w = W(), j = activeDay;
+  const w = W(), j = activeDay, t = L();
   const dt = addDays(wk, j);
   let html = '<div class="day-pills" id="day-pills">';
   for (let d=0; d<7; d++){
     const dx = addDays(wk, d);
     const hasLv = !!w.leave[d];
-    const badge = isFull(d) ? w.leave[d] : (hasLv ? `${w.leave[d]}½` : `${fmt(calc.dayT[d])}j`);
+    const badge = isFull(d) ? w.leave[d] : (hasLv ? `${w.leave[d]}½` : `${fmt(calc.dayT[d])}${t.unit}`);
     const cls = ['dpill', d>4?'wknd':'', d===j?'active':'', hasLv?'has-lv':''].filter(Boolean).join(' ');
     html += `<button type="button" class="${cls}" data-day="${d}">`
-      + `<span class="dn">${DAYS_SHORT[d]}</span>`
+      + `<span class="dn">${t.daysShort[d]}</span>`
       + `<span class="dd">${dx.d} ${dx.m}</span>`
       + `<span class="dh">${badge}</span></button>`;
   }
@@ -564,14 +806,15 @@ function renderDaily(calc){
 
   // Kad Cuti hari dipilih
   html += `<div class="card"><div class="leave-bar">`
-    + `<label>${DAYS[j]} · ${dt.d} ${dt.m} ${dt.y}</label>`
+    + `<label>${t.days[j]} · ${dt.d} ${dt.m} ${dt.y}</label>`
     + `<div class="leave-ctrls">`
-    + `<select data-k="lv" data-d="${j}" style="width:auto;min-width:92px">${LEAVE_OPTS.map(o => `<option value="${o}"${w.leave[j]===o?' selected':''}>${o || 'Tiada Cuti'}</option>`).join('')}</select>`
-    + (w.leave[j] ? `<select data-k="ld" data-d="${j}" style="width:auto"><option value="1"${w.leaveDur[j]==='1'?' selected':''}>1 hari</option><option value="0.5"${w.leaveDur[j]==='0.5'?' selected':''}>½ hari</option></select>` : '')
+    + `<select data-k="lv" data-d="${j}" style="width:auto;min-width:104px">${LEAVE_OPTS.map(o => `<option value="${o[0]}"${w.leave[j]===o[0]?' selected':''}>${o[0] ? o[1] : t.noLeave}</option>`).join('')}</select>`
+    + (w.leave[j] ? `<select data-k="ld" data-d="${j}" style="width:auto"><option value="1"${w.leaveDur[j]==='1'?' selected':''}>${t.fullDay}</option><option value="0.5"${w.leaveDur[j]==='0.5'?' selected':''}>${t.halfDay}</option></select>` : '')
     + `</div></div></div>`;
 
   if (isFull(j)){
-    html += `<div class="leave-banner"><b>CUTI PENUH (${esc(w.leave[j])})</b><span>Semua jam projek untuk hari ${DAYS[j]} tidak dikira.</span></div>`;
+    const bannerTitle = w.leave[j] === 'OFF' ? t.offBannerTitle : t.leaveBannerTitle(w.leave[j]);
+    html += `<div class="leave-banner"><b>${esc(bannerTitle)}</b><span>${esc(t.leaveBannerSub(t.days[j]))}</span></div>`;
   } else {
     w.rows.forEach((r, i) => {
       const val = r.h[j];
@@ -581,122 +824,122 @@ function renderDaily(calc){
       const jname = (r.j || '').trim();
       html += `<div class="proj-entry${hasVal?' filled':''}" data-pe="${i}">`
         + `<div class="pe-top" data-edit-proj="${i}" style="cursor:pointer"><div>`
-        + `<div class="pe-name${pname?'':' empty'}">${pname ? esc(pname) : `Projek ${i+1} (ketik untuk namakan)`}</div>`
+        + `<div class="pe-name${pname?'':' empty'}">${pname ? esc(pname) : esc(t.projTapName(i))}</div>`
         + (jname ? `<div class="pe-job">Job No: ${esc(jname)}</div>` : '')
-        + `</div><span class="badge" data-pe-badge="${i}">${fmt(calc.rowT[i])}j minggu</span></div>`
+        + `</div><span class="badge" data-pe-badge="${i}">${t.weekBadge(fmt(calc.rowT[i]))}</span></div>`
         + `<div class="pe-ctrls">`
-        + `<input type="text" inputmode="decimal" class="pe-hrs${p.ok?'':' bad'}" data-k="h" data-i="${i}" data-d="${j}" placeholder="0 jam" value="${esc(val)}">`
-        + `<select data-k="dc" data-i="${i}" data-d="${j}">${DUTY_FULL.map(o => `<option value="${o[0]}"${r.d[j]===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select>`
+        + `<input type="text" inputmode="decimal" class="pe-hrs${p.ok?'':' bad'}" data-k="h" data-i="${i}" data-d="${j}" placeholder="${esc(t.hrsPlaceholder)}" value="${esc(val)}">`
+        + `<select data-k="dc" data-i="${i}" data-d="${j}">${t.dutyOpts.map(o => `<option value="${o[0]}"${r.d[j]===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select>`
         + `</div>`
         + `<div class="chips">`
-        + QUICK_HOURS.map(q => `<button type="button" class="chip${String(val).trim()===q?' on':''}" data-qh="${q}" data-i="${i}" data-d="${j}">${q==='0'?'Padam':q+'j'}</button>`).join('')
+        + QUICK_HOURS.map(q => `<button type="button" class="chip${String(val).trim()===q?' on':''}" data-qh="${q}" data-i="${i}" data-d="${j}">${q==='0'?t.clearChip:q+t.unit}</button>`).join('')
         + `</div></div>`;
     });
-    html += `<button type="button" class="btn btn-sec" data-act="addp" style="margin-bottom:10px">+ Tambah Projek</button>`;
+    html += `<button type="button" class="btn btn-sec" data-act="addp" style="margin-bottom:10px">${t.addProj}</button>`;
   }
 
   html += `<div class="day-tot-card">`
-    + `<span>Jumlah ${DAYS[j]}: <b>${fmt(calc.dayT[j])}j</b></span>`
-    + `<span>Normal: <b>${fmt(calc.dayN[j])}j</b> · OT: <b>${fmt(calc.dayE[j])}j</b></span>`
+    + `<span>${t.dayTotalPrefix(t.days[j])} <b>${fmt(calc.dayT[j])}${t.unit}</b></span>`
+    + `<span>${t.kpiNormal}: <b>${fmt(calc.dayN[j])}${t.unit}</b> · ${t.sumOt}: <b>${fmt(calc.dayE[j])}${t.unit}</b></span>`
     + `</div>`;
 
   $('tab-daily').innerHTML = html;
 
-  // Pastikan pill hari aktif kelihatan
   const activeEl = $('tab-daily').querySelector('.dpill.active');
   if (activeEl) activeEl.scrollIntoView({inline:'center', block:'nearest'});
 }
 
 /* ---------- papar Tab 2: PROJEK ---------- */
 function renderProjects(calc){
-  const w = W(), n = w.rows.length;
+  const w = W(), n = w.rows.length, t = L();
   let html = '';
   w.rows.forEach((r, i) => {
     const isOpen = expandedProj === i;
     const pname = (r.p || '').trim();
     html += `<div class="card">`
       + `<div class="pcard-summary" data-toggle-proj="${i}">`
-      + `<div><div class="card-title" data-proj-title="${i}">${i+1}. ${pname ? esc(pname) : `<span style="color:var(--muted);font-weight:500">Projek ${i+1} (belum dinamakan)</span>`}</div>`
+      + `<div><div class="card-title" data-proj-title="${i}">${i+1}. ${pname ? esc(pname) : `<span style="color:var(--muted);font-weight:500">${esc(t.projUnnamed(i))}</span>`}</div>`
       + `<div class="pe-job" data-proj-job="${i}"${r.j.trim()?'':' hidden'}>${r.j.trim() ? 'Job: '+esc(r.j) : ''}</div>`
       + `</div>`
-      + `<div style="display:flex;align-items:center;gap:6px"><span class="badge">${fmt(calc.rowT[i])}j</span><span>${isOpen?'▲':'▼'}</span></div>`
+      + `<div style="display:flex;align-items:center;gap:6px"><span class="badge">${fmt(calc.rowT[i])}${t.unit}</span><span>${isOpen?'▲':'▼'}</span></div>`
       + `</div>`;
 
     html += `<div class="pcard-days">`;
     for (let d=0; d<7; d++){
       const hv = isFull(d) ? w.leave[d] : (String(r.h[d]).trim() || '-');
-      html += `<div class="pday"><span>${DAYS_SHORT[d]}</span><b>${esc(hv)}</b></div>`;
+      html += `<div class="pday"><span>${t.daysShort[d]}</span><b>${esc(hv)}</b></div>`;
     }
     html += `</div>`;
 
     if (isOpen){
       html += `<div class="pcard-body">`
-        + `<div class="field"><label>Nama Projek</label><input type="text" data-k="p" data-i="${i}" value="${esc(r.p)}" placeholder="Nama projek"></div>`
-        + `<div class="field"><label>Job Number</label><input type="text" data-k="j" data-i="${i}" value="${esc(r.j)}" placeholder="Contoh: J-2026-01"></div>`
-        + `<div class="field"><label>Disahkan Oleh</label><input type="text" data-k="v" data-i="${i}" value="${esc(r.v)}" placeholder="Nama penyelia"></div>`
-        + `<div class="field"><label>Remarks</label><textarea data-k="r" data-i="${i}" rows="2" placeholder="Catatan tambahan">${esc(r.r)}</textarea></div>`
-        + (n > 1 ? `<button type="button" class="btn btn-danger btn-sm" data-rm="${i}" style="margin-top:6px">🗑 Buang Projek Ini</button>` : '')
+        + `<div class="field"><label>${t.projNameLbl}</label><input type="text" data-k="p" data-i="${i}" value="${esc(r.p)}" placeholder="${esc(t.projNamePh)}"></div>`
+        + `<div class="field"><label>${t.jobNoLbl}</label><input type="text" data-k="j" data-i="${i}" value="${esc(r.j)}" placeholder="${esc(t.jobNoPh)}"></div>`
+        + `<div class="field"><label>${t.approvedLbl}</label><input type="text" data-k="v" data-i="${i}" value="${esc(r.v)}" placeholder="${esc(t.approvedPh)}"></div>`
+        + `<div class="field"><label>${t.remarksLbl}</label><textarea data-k="r" data-i="${i}" rows="2" placeholder="${esc(t.remarksPh)}">${esc(r.r)}</textarea></div>`
+        + (n > 1 ? `<button type="button" class="btn btn-danger btn-sm" data-rm="${i}" style="margin-top:6px">${t.rmProjBtn}</button>` : '')
         + `</div>`;
     }
     html += `</div>`;
   });
 
-  html += `<button type="button" class="btn btn-primary" data-act="addp">+ Tambah Projek Baru</button>`;
+  html += `<button type="button" class="btn btn-primary" data-act="addp">${t.addProjNew}</button>`;
   $('tab-projects').innerHTML = html;
 }
 
 /* ---------- papar Tab 3: RINGKASAN ---------- */
 function renderSummary(calc){
-  const w = W();
-  let html = `<div class="card"><div class="card-head"><span class="card-title">Ringkasan Mingguan</span><span class="badge">${weekRangeStr()}</span></div>`
+  const w = W(), t = L();
+  let html = `<div class="card"><div class="card-head"><span class="card-title">${t.sumTitle}</span><span class="badge">${weekRangeStr()}</span></div>`
     + `<div class="kpi-strip" style="margin-top:0">`
-    + `<div class="kpi" style="background:var(--row-alt)"><span>Jumlah</span><b>${fmt(calc.wt)}j</b></div>`
-    + `<div class="kpi" style="background:var(--row-alt)"><span>Normal</span><b>${fmt(calc.wn)}j</b></div>`
-    + `<div class="kpi" style="background:var(--row-alt)"><span>OT</span><b>${fmt(calc.we)}j</b></div>`
-    + `</div><p style="font-size:11px;color:var(--muted);margin:8px 0 0">Normal maks 8j/hari (4j cuti ½ hari) & 40j/minggu. Sabtu & Ahad dikira OT sepenuhnya.</p></div>`;
+    + `<div class="kpi" style="background:var(--row-alt)"><span>${t.sumTotal}</span><b>${fmt(calc.wt)}${t.unit}</b></div>`
+    + `<div class="kpi" style="background:var(--row-alt)"><span>${t.sumNormal}</span><b>${fmt(calc.wn)}${t.unit}</b></div>`
+    + `<div class="kpi" style="background:var(--row-alt)"><span>${t.sumOt}</span><b>${fmt(calc.we)}${t.unit}</b></div>`
+    + `</div><p style="font-size:11px;color:var(--muted);margin:8px 0 0">${t.sumNote}</p></div>`;
 
-  html += `<div class="card"><div class="card-head"><span class="card-title">Pecahan Ikut Hari</span><span style="font-size:11px;color:var(--muted)">Ketik untuk edit</span></div>`;
+  html += `<div class="card"><div class="card-head"><span class="card-title">${t.dailyBreak}</span><span style="font-size:11px;color:var(--muted)">${t.tapEdit}</span></div>`;
   for (let d=0; d<7; d++){
     const dx = addDays(wk, d);
-    const lv = w.leave[d] ? `${w.leave[d]} (${w.leaveDur[d]==='0.5'?'½ hari':'1 hari'})` : '';
+    const lvName = leaveOptLabel(w.leave[d]);
+    const lv = w.leave[d] ? `${lvName} (${w.leaveDur[d]==='0.5'?t.halfDay:t.fullDay})` : '';
     const over = calc.dayT[d] > MAX_DAY;
     html += `<div class="sum-row" data-jump-day="${d}">`
-      + `<div class="sum-day">${DAYS[d]} <small>${dx.d} ${dx.m}${lv ? ' · Cuti: '+lv : ''}</small></div>`
-      + `<div class="sum-nums"><b class="${over?'over':''}">${fmt(calc.dayT[d])}j</b>`
-      + `<div>N: ${fmt(calc.dayN[d])}j · OT: ${fmt(calc.dayE[d])}j</div></div></div>`;
+      + `<div class="sum-day">${t.days[d]} <small>${dx.d} ${dx.m}${lv ? ` · ${t.leavePrefix}: ${lv}` : ''}</small></div>`
+      + `<div class="sum-nums"><b class="${over?'over':''}">${fmt(calc.dayT[d])}${t.unit}</b>`
+      + `<div>N: ${fmt(calc.dayN[d])}${t.unit} · ${t.sumOt}: ${fmt(calc.dayE[d])}${t.unit}</div></div></div>`;
   }
   html += `</div>`;
 
-  html += `<div class="card"><div class="card-head"><span class="card-title">Legend of Duties</span></div><div class="leg-list">`
-    + DUTY_FULL.slice(1).map(o => `<div class="leg-item"><b>${o[0]}</b><span>${o[1].slice(4)}</span></div>`).join('')
+  html += `<div class="card"><div class="card-head"><span class="card-title">${t.legendTitle}</span></div><div class="leg-list">`
+    + t.dutyOpts.slice(1).map(o => `<div class="leg-item"><b>${o[0]}</b><span>${o[1].slice(4)}</span></div>`).join('')
     + `</div></div>`;
 
-  html += `<button type="button" class="btn btn-primary" data-act="print">🖨 Simpan sebagai PDF (A4 Landskap)</button>`;
+  html += `<button type="button" class="btn btn-primary" data-act="print">${t.pdfBtn}</button>`;
   $('tab-summary').innerHTML = html;
 }
 
 /* ---------- bina jadual cetak A4 ---------- */
 function buildPrintSheet(calc){
-  const w = W(), n = w.rows.length, p = store.profile;
+  const w = W(), n = w.rows.length, p = store.profile, t = L();
   let h = `<h1>${esc(p.company || '')}</h1><h2>TIME SHEET</h2>`
     + `<div class="p-head">`
-    + `<div><b>Nama</b>${esc(p.name || '-')}</div>`
-    + `<div><b>Jawatan</b>${esc(p.pos || '-')}</div>`
-    + `<div><b>Jabatan</b>${esc(p.dept || '-')}</div>`
-    + `<div><b>Minggu mula</b>${esc(wk)}</div>`
-    + `<div><b>Tempoh minggu</b>${esc(weekRangeStr())}</div>`
+    + `<div><b>${t.printMeta[0]}</b>${esc(p.name || '-')}</div>`
+    + `<div><b>${t.printMeta[1]}</b>${esc(p.pos || '-')}</div>`
+    + `<div><b>${t.printMeta[2]}</b>${esc(p.dept || '-')}</div>`
+    + `<div><b>${t.printMeta[3]}</b>${esc(wk)}</div>`
+    + `<div><b>${t.printMeta[4]}</b>${esc(weekRangeStr())}</div>`
     + `</div>`;
 
   h += `<table class="ptbl"><colgroup>`
     + `<col style="width:3.5%"><col style="width:11%"><col style="width:7%">`
     + `<col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:7%">`
     + `<col style="width:6.5%"><col style="width:8%"><col style="width:12%">`
-    + `</colgroup><thead><tr><th>ITEM</th><th>PROJECT</th><th>JOB NUMBER</th>`;
+    + `</colgroup><thead><tr><th>${t.printCols[0]}</th><th>${t.printCols[1]}</th><th>${t.printCols[2]}</th>`;
   for (let j=0; j<7; j++){
     const dx = addDays(wk, j);
-    h += `<th>${DAYS[j]}<small>${dx.d} ${dx.m}</small></th>`;
+    h += `<th>${t.days[j]}<small>${dx.d} ${dx.m}</small></th>`;
   }
-  h += `<th>JUMLAH JAM</th><th>DISAHKAN OLEH</th><th>REMARKS</th></tr></thead><tbody>`;
+  h += `<th>${t.printCols[3]}</th><th>${t.printCols[4]}</th><th>${t.printCols[5]}</th></tr></thead><tbody>`;
 
   w.rows.forEach((r, i) => {
     h += `<tr><td>${i+1}</td><td>${esc(r.p)}</td><td>${esc(r.j)}</td>`;
@@ -712,27 +955,27 @@ function buildPrintSheet(calc){
     h += `<td>${esc(fmtBlank(calc.rowT[i]))}</td><td>${esc(r.v)}</td><td>${esc(r.r)}</td></tr>`;
   });
 
-  h += `<tr class="tot"><td colspan="3" class="tl">CUTI</td>`;
+  h += `<tr class="tot"><td colspan="3" class="tl">${t.printRows[0]}</td>`;
   for (let j=0; j<7; j++) h += `<td>${w.leave[j] ? esc(w.leave[j] + (w.leaveDur[j]==='0.5'?' ½':'')) : ''}</td>`;
   h += `<td colspan="3"></td></tr>`;
 
-  h += `<tr class="tot"><td colspan="3" class="tl">JUMLAH JAM</td>`;
+  h += `<tr class="tot"><td colspan="3" class="tl">${t.printRows[1]}</td>`;
   for (let j=0; j<7; j++) h += `<td>${esc(fmtBlank(calc.dayT[j]))}</td>`;
   h += `<td>${esc(fmtBlank(calc.wt))}</td><td colspan="2"></td></tr>`;
 
-  h += `<tr class="tot"><td colspan="3" class="tl">NORMAL</td>`;
+  h += `<tr class="tot"><td colspan="3" class="tl">${t.printRows[2]}</td>`;
   for (let j=0; j<7; j++) h += `<td>${j<5 ? esc(fmtBlank(calc.dayN[j])) : ''}</td>`;
   h += `<td>${esc(fmtBlank(calc.wn))}</td><td colspan="2"></td></tr>`;
 
-  h += `<tr class="tot"><td colspan="3" class="tl">LEBIH MASA</td>`;
+  h += `<tr class="tot"><td colspan="3" class="tl">${t.printRows[3]}</td>`;
   for (let j=0; j<7; j++) h += `<td>${esc(fmtBlank(calc.dayE[j]))}</td>`;
   h += `<td>${esc(fmtBlank(calc.we))}</td><td colspan="2"></td></tr>`;
 
   h += `</tbody></table>`
-    + `<div class="p-note">Normal maks 8 jam sehari (4 jam jika cuti setengah hari) dan 40 jam seminggu. Sabtu dan Ahad, semua jam dikira lebih masa.</div>`
+    + `<div class="p-note">${t.printNote}</div>`
     + `<div class="p-legtitle">LEGEND OF DUTIES</div>`
     + `<div class="p-legend"><div>A- DESIGN WORKS</div><div>D- DRAFTING WORKS</div><div>G- RESEARCH</div><div>B- REPORT WRITING</div><div>E- ADMINISTRATIVE WORKS</div><div>H- ATTENDING MEETING</div><div>C- CHECKING DRAWINGS</div><div>F- REVIEW DESIGN CALCULATION</div><div>J- REVIEW SHOP DRAWINGS</div></div>`
-    + `<div class="p-foot"><div>Doc. Ref.: ${esc(p.docref || '-')} &nbsp;&nbsp; Rev. No.: 0</div><div class="p-sign"><div>APPROVED BY</div></div></div>`;
+    + `<div class="p-foot"><div>Doc. Ref.: ${esc(p.docref || '-')} &nbsp;&nbsp; Rev. No.: 0</div><div class="p-sign"><div>${t.printApproved}</div></div></div>`;
 
   $('print-sheet').innerHTML = h;
 }
@@ -740,24 +983,23 @@ function buildPrintSheet(calc){
 /* ---------- kemas kini tanpa memusnahkan fokus input ---------- */
 function refreshTotalsOnly(){
   const calc = computeTotals();
-  const w = W();
+  const w = W(), t = L();
   updateHeader(calc);
 
-  // Kemas kini lencana pill hari & kad jumlah harian secara langsung
   const pills = $('tab-daily').querySelectorAll('.dpill');
   pills.forEach((btn, d) => {
     const hasLv = !!w.leave[d];
-    const badge = isFull(d) ? w.leave[d] : (hasLv ? `${w.leave[d]}½` : `${fmt(calc.dayT[d])}j`);
+    const badge = isFull(d) ? w.leave[d] : (hasLv ? `${w.leave[d]}½` : `${fmt(calc.dayT[d])}${t.unit}`);
     const dh = btn.querySelector('.dh');
     if (dh) dh.textContent = badge;
   });
   w.rows.forEach((r, i) => {
     const b = document.querySelector(`[data-pe-badge="${i}"]`);
-    if (b) b.textContent = `${fmt(calc.rowT[i])}j minggu`;
+    if (b) b.textContent = t.weekBadge(fmt(calc.rowT[i]));
     const pt = document.querySelector(`[data-proj-title="${i}"]`);
     if (pt){
       const pn = (r.p || '').trim();
-      pt.innerHTML = `${i+1}. ${pn ? esc(pn) : `<span style="color:var(--muted);font-weight:500">Projek ${i+1} (belum dinamakan)</span>`}`;
+      pt.innerHTML = `${i+1}. ${pn ? esc(pn) : `<span style="color:var(--muted);font-weight:500">${esc(t.projUnnamed(i))}</span>`}`;
     }
     const pj = document.querySelector(`[data-proj-job="${i}"]`);
     if (pj){
@@ -773,8 +1015,8 @@ function refreshTotalsOnly(){
   });
   const dtc = $('tab-daily').querySelector('.day-tot-card');
   if (dtc){
-    dtc.innerHTML = `<span>Jumlah ${DAYS[activeDay]}: <b>${fmt(calc.dayT[activeDay])}j</b></span>`
-      + `<span>Normal: <b>${fmt(calc.dayN[activeDay])}j</b> · OT: <b>${fmt(calc.dayE[activeDay])}j</b></span>`;
+    dtc.innerHTML = `<span>${t.dayTotalPrefix(t.days[activeDay])} <b>${fmt(calc.dayT[activeDay])}${t.unit}</b></span>`
+      + `<span>${t.kpiNormal}: <b>${fmt(calc.dayN[activeDay])}${t.unit}</b> · ${t.sumOt}: <b>${fmt(calc.dayE[activeDay])}${t.unit}</b></span>`;
   }
 }
 
@@ -852,7 +1094,7 @@ document.addEventListener('click', e => {
   const rm = e.target.closest('[data-rm]');
   if (rm){
     const w = W();
-    if (w.rows.length > 1 && confirm(`Buang ${rowName(+rm.dataset.rm)}?`)){
+    if (w.rows.length > 1 && confirm(L().rmConfirm(rowName(+rm.dataset.rm)))){
       w.rows.splice(+rm.dataset.rm, 1);
       expandedProj = Math.max(0, Math.min(expandedProj, w.rows.length - 1));
       renderAll();
@@ -909,12 +1151,18 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.id === 'theme'){ applyTheme(t.value); return; }
+  if (t.id === 'lang'){ applyLang(t.value); renderAll(); return; }
   if (t.id === 'wk'){ if (isISO(t.value)) goWeek(t.value); return; }
   const k = t.dataset.k;
   const w = W();
   if (k === 'dc'){ w.rows[+t.dataset.i].d[+t.dataset.d] = t.value; save(); buildPrintSheet(computeTotals()); }
   else if (k === 'lv'){ w.leave[+t.dataset.d] = t.value; renderAll(); }
   else if (k === 'ld'){ w.leaveDur[+t.dataset.d] = t.value; renderAll(); }
+});
+
+$('btn-lang').addEventListener('click', () => {
+  applyLang(lang === 'ms' ? 'en' : 'ms');
+  renderAll();
 });
 
 $('prevw').addEventListener('click', () => goWeek(shiftWeek(wk, -1)));
@@ -935,7 +1183,7 @@ $('btn-pdf-top').addEventListener('click', () => window.print());
 $('pdfbtn').addEventListener('click', () => window.print());
 
 $('clearw').addEventListener('click', () => {
-  if (!confirm(`Kosongkan semua data untuk minggu bermula ${wk}?`)) return;
+  if (!confirm(L().clearConfirm(wk))) return;
   store.weeks[wk] = blankWeek();
   renderAll();
 });
@@ -943,11 +1191,11 @@ $('clearw').addEventListener('click', () => {
 const ORIG_TITLE = document.title;
 function printTitle(){
   const safe = s => String(s || '').replace(/[\\/:*?"<>|]/g,'').replace(/\s+/g,' ').trim();
-  const who = safe(store.profile.name) || 'Tanpa Nama';
+  const who = safe(store.profile.name) || L().unnamedPrint;
   return safe(`Timesheet ${who} ${weekRangeStr()}`);
 }
 window.addEventListener('beforeprint', () => { buildPrintSheet(computeTotals()); document.title = printTitle(); });
-window.addEventListener('afterprint', () => { document.title = ORIG_TITLE; });
+window.addEventListener('afterprint', () => { document.title = L().pageTitle || ORIG_TITLE; });
 
 $('expbtn').addEventListener('click', () => {
   save();
@@ -972,10 +1220,10 @@ $('impfile').addEventListener('change', async e => {
     data = JSON.parse(await file.text());
     if (!data || typeof data !== 'object' || !data.profile || !data.weeks) throw new Error('format');
   } catch (err) {
-    alert('Fail tidak sah atau rosak. Sila pilih fail sandaran JSON yang dieksport dari aplikasi ini.');
+    alert(L().badFileAlert);
     return;
   }
-  if (!confirm('Gantikan semua data dalam pelayar ini dengan fail sandaran?')) return;
+  if (!confirm(L().impConfirm)) return;
   store = normalizeStore(data);
   wk = startWeek(store.lastWeek);
   fillProfile();
@@ -983,6 +1231,7 @@ $('impfile').addEventListener('change', async e => {
 });
 
 /* ---------- mula ---------- */
+try { applyLang(localStorage.getItem(LANG_KEY) || 'ms'); } catch (e) { applyLang('ms'); }
 try { applyTheme(localStorage.getItem(THEME_KEY) || 'auto'); } catch (e) { applyTheme('auto'); }
 fillProfile();
 W();
