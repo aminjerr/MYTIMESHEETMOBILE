@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1f4e79">
+<title>Time Sheet Mingguan (Mobile)</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231f4e79'/><text x='32' y='42' font-size='30' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='bold'>TS</text></svg>">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f1f5f9;--card:#ffffff;--ink:#0f172a;--muted:#64748b;--line:#cbd5e1;
+  --head:#1f4e79;--head-ink:#ffffff;--input:#0b3ea8;--tot:#fef3c7;--wk:#e2e8f0;
+  --row-alt:#f8fafc;--hover:#e2e8f0;--accent-soft:rgba(31,78,121,.10);
+  --danger:#dc2626;--ok:#15803d;--shadow:0 4px 14px rgba(15,23,42,.07);
+  --nav-h:64px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]),:root[data-theme="auto"]{
+    color-scheme:dark;
+    --bg:#0f1115;--card:#1a1d23;--ink:#f1f5f9;--muted:#94a3b8;--line:#334155;
+    --head:#2e5f8f;--head-ink:#ffffff;--input:#93c5fd;--tot:#2b313c;--wk:#232832;
+    --row-alt:#20242c;--hover:#2a303c;--accent-soft:rgba(147,197,253,.16);
+    --danger:#f87171;--ok:#4ade80;--shadow:0 6px 18px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0f1115;--card:#1a1d23;--ink:#f1f5f9;--muted:#94a3b8;--line:#334155;
+  --head:#2e5f8f;--head-ink:#ffffff;--input:#93c5fd;--tot:#2b313c;--wk:#232832;
+  --row-alt:#20242c;--hover:#2a303c;--accent-soft:rgba(147,197,253,.16);
+  --danger:#f87171;--ok:#4ade80;--shadow:0 6px 18px rgba(0,0,0,.4);
+}
+:root[data-theme="emerald"]{
+  color-scheme:light;
+  --bg:#eef5f0;--card:#ffffff;--ink:#132a1e;--muted:#4d6b59;--line:#b5cbbd;
+  --head:#166534;--head-ink:#fff;--input:#0f5132;--tot:#fef08a;--wk:#e9f2ec;
+  --row-alt:#f6fbf7;--hover:#e6f4ea;--accent-soft:rgba(22,101,52,.12);
+  --danger:#b91c1c;--ok:#15803d;--shadow:0 4px 14px rgba(20,83,45,.08);
+}
+:root[data-theme="ocean"]{
+  color-scheme:light;
+  --bg:#edf4f7;--card:#ffffff;--ink:#0f2933;--muted:#4b6a78;--line:#b3c9d4;
+  --head:#0e7490;--head-ink:#fff;--input:#0369a1;--tot:#fde68a;--wk:#e6f0f4;
+  --row-alt:#f4fafc;--hover:#e4f3f8;--accent-soft:rgba(14,116,144,.12);
+  --danger:#dc2626;--ok:#0f766e;--shadow:0 4px 14px rgba(14,116,144,.08);
+}
+:root[data-theme="amber"]{
+  color-scheme:light;
+  --bg:#f6f1e9;--card:#fffdf9;--ink:#2c1e12;--muted:#735c48;--line:#d6c6b4;
+  --head:#9a3412;--head-ink:#fff;--input:#92400e;--tot:#fde047;--wk:#f5ece0;
+  --row-alt:#fbf7f0;--hover:#f5ebd9;--accent-soft:rgba(154,52,18,.11);
+  --danger:#b91c1c;--ok:#15803d;--shadow:0 4px 14px rgba(124,45,18,.08);
+}
+:root[data-theme="plum"]{
+  color-scheme:light;
+  --bg:#f2eff7;--card:#ffffff;--ink:#1e1633;--muted:#5e5478;--line:#c7bfd9;
+  --head:#5b21b6;--head-ink:#fff;--input:#4c1d95;--tot:#fef08a;--wk:#efeaf8;
+  --row-alt:#f8f6fc;--hover:#ede9fe;--accent-soft:rgba(91,33,182,.11);
+  --danger:#be123c;--ok:#15803d;--shadow:0 4px 14px rgba(91,33,182,.08);
+}
+:root[data-theme="midnight"]{
+  color-scheme:dark;
+  --bg:#090d16;--card:#111827;--ink:#e5e7eb;--muted:#9ca3af;--line:#334155;
+  --head:#0284c7;--head-ink:#f8fafc;--input:#38bdf8;--tot:#1e293b;--wk:#16202f;
+  --row-alt:#151e2e;--hover:#1e293b;--accent-soft:rgba(56,189,248,.16);
+  --danger:#fb7185;--ok:#4ade80;--shadow:0 8px 22px rgba(0,0,0,.5);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;line-height:1.4}
+
+/* Shell aplikasi mobile */
+.app{max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 16px)}
+
+/* Top Header melekat */
+.topbar{position:sticky;top:0;z-index:20;background:var(--head);color:var(--head-ink);padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.top-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.brand{min-width:0}
+.brand-sub{font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.3px}
+.brand-title{font-size:16px;font-weight:700;letter-spacing:.5px}
+.top-actions{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.icon-btn{background:rgba(255,255,255,.16);color:var(--head-ink);border:none;border-radius:10px;padding:7px 10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.icon-btn:active{transform:scale(.96)}
+
+/* Pemilih minggu dalam header */
+.wk-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px;background:rgba(0,0,0,.16);border-radius:12px;padding:4px}
+.wk-btn{background:transparent;color:var(--head-ink);border:none;width:36px;height:34px;border-radius:9px;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.wk-btn:active{background:rgba(255,255,255,.18)}
+.wk-mid{flex:1;text-align:center;font-size:13px;font-weight:600;cursor:pointer;padding:4px 6px;border-radius:8px}
+.wk-mid small{display:block;font-size:10px;opacity:.8;font-weight:400}
+
+/* Jalur KPI mingguan */
+.kpi-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.kpi{background:rgba(255,255,255,.14);border-radius:10px;padding:6px 8px;text-align:center}
+.kpi span{display:block;font-size:10px;opacity:.85;text-transform:uppercase;letter-spacing:.4px}
+.kpi b{font-size:15px;font-weight:700}
+
+/* Kandungan utama */
+.main{padding:12px;flex:1}
+.warn{border:1px solid var(--danger);background:var(--card);color:var(--danger);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:12px;box-shadow:var(--shadow)}
+.warn ul{margin:4px 0 0 18px;padding:0}
+
+/* Pemilih Hari (Tab Harian) */
+.day-pills{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px 8px;scrollbar-width:none}
+.day-pills::-webkit-scrollbar{display:none}
+.dpill{flex:0 0 auto;min-width:62px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:7px 8px;text-align:center;cursor:pointer;transition:border-color .15s,background-color .15s}
+.dpill.wknd{background:var(--wk)}
+.dpill.active{border-color:var(--head);background:var(--head);color:var(--head-ink)}
+.dpill .dn{display:block;font-size:11px;font-weight:700;letter-spacing:.3px}
+.dpill .dd{display:block;font-size:10px;opacity:.8;margin-top:1px}
+.dpill .dh{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--head)}
+.dpill.active .dh{background:rgba(255,255,255,.22);color:var(--head-ink)}
+.dpill.has-lv .dh{background:var(--tot);color:#7c2d12}
+
+/* Kad umum */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--shadow)}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.card-title{font-weight:700;font-size:14px;color:var(--head);display:flex;align-items:center;gap:6px}
+.badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--head)}
+.badge.warn-b{background:rgba(220,38,38,.14);color:var(--danger)}
+
+/* Kad Cuti harian */
+.leave-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.leave-bar label{font-size:12px;font-weight:700;color:var(--muted)}
+.leave-ctrls{display:flex;gap:8px;flex:1;justify-content:flex-end}
+.leave-banner{text-align:center;padding:22px 14px;border:1.5px dashed var(--head);border-radius:14px;background:var(--accent-soft);margin-bottom:10px}
+.leave-banner b{display:block;font-size:18px;color:var(--head);letter-spacing:1px}
+.leave-banner span{font-size:12px;color:var(--muted)}
+
+/* Input mesra sentuhan (16px elak auto-zoom iOS) */
+input,select,textarea{font:inherit;font-size:16px;color:var(--input);background:var(--row-alt);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%;min-width:0;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--head);box-shadow:0 0 0 3px var(--accent-soft);background:var(--card)}
+input.bad{border-color:var(--danger);box-shadow:0 0 0 3px rgba(220,38,38,.2)}
+textarea{resize:vertical;min-height:44px}
+select option{background:var(--card);color:var(--ink)}
+
+/* Baris projek dalam Harian */
+.proj-entry{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:var(--shadow)}
+.proj-entry.filled{border-left:4px solid var(--head)}
+.pe-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
+.pe-name{font-weight:700;font-size:14px;color:var(--ink);line-height:1.25}
+.pe-name.empty{color:var(--muted);font-style:italic;font-weight:500}
+.pe-job{font-size:11px;color:var(--muted);margin-top:2px}
+.pe-ctrls{display:grid;grid-template-columns:105px 1fr;gap:8px;align-items:center}
+.pe-hrs{text-align:center;font-weight:700}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{background:var(--row-alt);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer}
+.chip:active{transform:scale(.95)}
+.chip.on{background:var(--head);color:var(--head-ink);border-color:var(--head)}
+
+/* Butang */
+.btn{font:inherit;font-size:14px;font-weight:700;border-radius:12px;padding:12px 14px;cursor:pointer;border:none;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:opacity .15s,transform .1s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--head);color:var(--head-ink)}
+.btn-sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn-danger{background:var(--card);color:var(--danger);border:1px solid var(--danger)}
+.btn-sm{padding:6px 10px;font-size:12px;border-radius:8px;width:auto}
+.btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* Borang medan */
+.field{margin-bottom:10px}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
+
+/* Kad Projek (Tab Projek) */
+.pcard-summary{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}
+.pcard-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.pday{background:var(--row-alt);border-radius:8px;padding:4px 2px;text-align:center;font-size:11px}
+.pday span{display:block;font-size:9px;color:var(--muted)}
+.pday b{font-size:12px}
+.pcard-body{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+
+/* Ringkasan & Legend */
+.sum-row{display:flex;justify-content:space-between;align-items:center;padding:9px 4px;border-bottom:1px dashed var(--line);cursor:pointer}
+.sum-row:last-child{border-bottom:none}
+.sum-row:active{background:var(--hover);border-radius:8px}
+.sum-day{font-weight:700;font-size:13px}
+.sum-day small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+.sum-nums{text-align:right;font-size:12px}
+.sum-nums b{font-size:14px;color:var(--head)}
+.sum-nums b.over{color:var(--danger)}
+.leg-list{display:grid;grid-template-columns:1fr;gap:6px;font-size:12px}
+.leg-item{display:flex;gap:8px;padding:6px 8px;background:var(--row-alt);border-radius:8px}
+.leg-item b{color:var(--head);min-width:22px}
+
+.day-tot-card{display:flex;justify-content:space-between;align-items:center;background:var(--tot);color:#1e293b;border-radius:12px;padding:10px 14px;margin-top:6px;font-size:13px;font-weight:700}
+:root[data-theme="dark"] .day-tot-card,:root[data-theme="midnight"] .day-tot-card{color:var(--ink)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme]) .day-tot-card,:root[data-theme="auto"] .day-tot-card{color:var(--ink)}
+}
+
+/* Navigasi Bawah */
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;z-index:30;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom,0px);height:calc(var(--nav-h) + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.nav-item{background:none;border:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;font-size:11px;font-weight:600;cursor:pointer;padding:6px 2px}
+.nav-item .ico{font-size:19px;line-height:1.1}
+.nav-item.active{color:var(--head)}
+.nav-item.active .ico{transform:scale(1.08)}
+
+/* Kawasan Cetak A4 Landskap (Tersembunyi di skrin) */
+.print-sheet{display:none}
+
+@media print{
+  @page{size:A4 landscape;margin:5mm}
+  :root,:root[data-theme]{color-scheme:light;--card:#fff;--ink:#000;--line:#000;--head:#ddd;--head-ink:#000;--input:#000;--tot:#fff;--wk:#fff;--bg:#fff;--muted:#000;--row-alt:transparent;--hover:transparent;--accent-soft:transparent;--shadow:none}
+  body{background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:10px}
+  .app,.bnav{display:none!important}
+  .print-sheet{display:block!important;zoom:.9}
+  .print-sheet h1{font-size:14px;margin:0;text-align:center}
+  .print-sheet h2{font-size:12px;margin:0 0 6px;text-align:center;letter-spacing:3px}
+  .p-head{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 12px;margin:4px 0 6px;font-size:10px}
+  .p-head div b{display:block;font-size:9px;text-transform:uppercase}
+  table.ptbl{border-collapse:collapse;width:100%;table-layout:fixed}
+  table.ptbl th,table.ptbl td{border:1px solid #000;padding:1px 3px;text-align:center;vertical-align:middle;line-height:1.15;overflow-wrap:anywhere}
+  table.ptbl th{background:#ddd;font-size:10px;font-weight:bold}
+  table.ptbl th small{display:block;font-weight:normal;font-size:9px}
+  table.ptbl tr.tot td{font-weight:bold}
+  table.ptbl td.tl{text-align:left}
+  table.ptbl td.lvcell{font-weight:bold;font-size:12px;letter-spacing:2px}
+  .p-note{font-size:9px;margin-top:4px}
+  .p-legtitle{margin-top:6px;font-weight:bold;text-align:center;font-size:10px}
+  .p-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 12px;margin-top:2px;font-size:9px;text-align:center}
+  .p-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px;font-size:9px}
+  .p-sign{text-align:center;width:200px}
+  .p-sign div{border-top:1px solid #000;margin-top:18px;padding-top:3px}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- Header Melekat -->
+  <header class="topbar">
+    <div class="top-row">
+      <div class="brand">
+        <div class="brand-sub" id="top-company">NAMA SYARIKAT</div>
+        <div class="brand-title">TIME SHEET <span id="top-user" style="font-weight:400;font-size:13px;opacity:.9"></span></div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="btn-today" type="button">Hari Ini</button>
+        <button class="icon-btn" id="btn-pdf-top" type="button">PDF</button>
+      </div>
+    </div>
+
+    <div class="wk-bar">
+      <button class="wk-btn" id="prevw" type="button" aria-label="Minggu Sebelum">◀</button>
+      <div class="wk-mid" id="wk-jump">
+        <span id="wk-range-txt">-</span>
+        <small>Ketik untuk tukar tarikh minggu</small>
+      </div>
+      <button class="wk-btn" id="nextw" type="button" aria-label="Minggu Seterusnya">▶</button>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi"><span>Jumlah Jam</span><b id="kpi-wt">0</b></div>
+      <div class="kpi"><span>Normal</span><b id="kpi-wn">0</b></div>
+      <div class="kpi"><span>Lebih Masa</span><b id="kpi-we">0</b></div>
+    </div>
+  </header>
+
+  <!-- Kandungan Tab -->
+  <main class="main">
+    <div class="warn" id="warn" hidden></div>
+
+    <!-- TAB 1: HARIAN -->
+    <section id="tab-daily"></section>
+
+    <!-- TAB 2: PROJEK -->
+    <section id="tab-projects" hidden></section>
+
+    <!-- TAB 3: RINGKASAN -->
+    <section id="tab-summary" hidden></section>
+
+    <!-- TAB 4: PROFIL & DATA -->
+    <section id="tab-settings" hidden>
+      <div class="card">
+        <div class="card-head"><span class="card-title">Maklumat Staf & Syarikat</span></div>
+        <div class="field"><label for="company">Nama Syarikat</label><input id="company" placeholder="Contoh: Perunding ABC Sdn Bhd"></div>
+        <div class="field"><label for="name">Nama Penuh</label><input id="name" placeholder="Nama anda"></div>
+        <div class="field"><label for="pos">Jawatan</label><input id="pos" placeholder="Contoh: Jurutera"></div>
+        <div class="field"><label for="dept">Jabatan</label><input id="dept" placeholder="Contoh: Struktur"></div>
+        <div class="field"><label for="docref">Doc. Ref.</label><input id="docref" placeholder="Rujukan dokumen"></div>
+        <div class="field"><label for="wk">Minggu Mula (Isnin)</label><input type="date" id="wk"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="card-title">Penampilan</span></div>
+        <div class="field">
+          <label for="theme">Tema Warna</label>
+          <select id="theme">
+            <option value="auto">Ikut Sistem (Auto)</option>
+            <option value="light">Klasik Biru</option>
+            <option value="dark">Gelap</option>
+            <option value="emerald">Zamrud</option>
+            <option value="ocean">Lautan</option>
+            <option value="amber">Hangat (Amber)</option>
+            <option value="plum">Ungu Plum</option>
+            <option value="midnight">Tengah Malam</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="card-title">Sandaran & Pengurusan Data</span></div>
+        <div class="btn-grid" style="margin-bottom:8px">
+          <button id="expbtn" class="btn btn-sec" type="button">⬇ Eksport JSON</button>
+          <button id="impbtn" class="btn btn-sec" type="button">⬆ Import JSON</button>
+          <input type="file" id="impfile" accept="application/json,.json" hidden>
+        </div>
+        <button id="pdfbtn" class="btn btn-primary" type="button" style="margin-bottom:8px">🖨 Simpan / Cetak PDF (A4 Landskap)</button>
+        <button id="clearw" class="btn btn-danger" type="button">🗑 Kosongkan Data Minggu Ini</button>
+        <p style="font-size:11px;color:var(--muted);margin:10px 0 0;text-align:center">Data disimpan automatik dalam pelayar telefon anda dan serasi dengan versi desktop.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Navigasi Bawah -->
+<nav class="bnav" aria-label="Menu utama">
+  <button class="nav-item active" data-tab="daily" type="button"><span class="ico">📅</span><span>Harian</span></button>
+  <button class="nav-item" data-tab="projects" type="button"><span class="ico">📁</span><span>Projek</span></button>
+  <button class="nav-item" data-tab="summary" type="button"><span class="ico">📊</span><span>Ringkasan</span></button>
+  <button class="nav-item" data-tab="settings" type="button"><span class="ico">⚙️</span><span>Profil</span></button>
+</nav>
+
+<!-- Templat Cetak A4 Landskap -->
+<div class="print-sheet" id="print-sheet"></div>
+
+<script>
+const KEY = 'timesheet-perunding-v4';
+const OLD_KEY = 'timesheet-perunding-v3';
+const OLDEST_KEY = 'timesheet-perunding-none';
+const THEME_KEY = 'timesheet-perunding-theme';
+const DAYS = ['ISNIN','SELASA','RABU','KHAMIS','JUMAAT','SABTU','AHAD'];
+const DAYS_SHORT = ['ISN','SEL','RAB','KHA','JUM','SAB','AHA'];
+const MON = ['JAN','FEB','MAC','APR','MEI','JUN','JUL','OGO','SEP','OKT','NOV','DIS'];
+const LEAVE_OPTS = ['','AL','ML','EL','PH'];
+const DUTY_FULL = [
+  ['','- Tugas -'],
+  ['A','A - Design Works'],
+  ['B','B - Report Writing'],
+  ['C','C - Checking Drawings'],
+  ['D','D - Drafting Works'],
+  ['E','E - Administrative Works'],
+  ['F','F - Review Design Calc'],
+  ['G','G - Research'],
+  ['H','H - Attending Meeting'],
+  ['J','J - Review Shop Drawings']
+];
+const QUICK_HOURS = ['0','4','8','9','10'];
+const MAX_DAY = 16;
+const CAP_FULL = 8;
+const CAP_HALF = 4;
+const DEFAULT_ROWS = 6;
+
+/* ---------- utiliti tarikh ---------- */
+const pad = n => String(n).padStart(2,'0');
+function toISO(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function isISO(s){ return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s); }
+function parseISO(iso){ const [y,m,d] = iso.split('-').map(Number); return new Date(y, m-1, d); }
+function mondayOf(iso){
+  const d = parseISO(iso);
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  return toISO(d);
+}
+function shiftWeek(iso, n){ const d = parseISO(iso); d.setDate(d.getDate() + 7*n); return toISO(d); }
+function todayISO(){ return toISO(new Date()); }
+function todayMonday(){ return mondayOf(todayISO()); }
+function startWeek(iso){ return isISO(iso) ? mondayOf(iso) : todayMonday(); }
+function addDays(iso, n){
+  const d = parseISO(iso); d.setDate(d.getDate() + n);
+  return {d:d.getDate(), m:MON[d.getMonth()], y:d.getFullYear(), iso:toISO(d)};
+}
+function todayDayIndex(){
+  const idx = (new Date().getDay() + 6) % 7;
+  return idx;
+}
+
+/* ---------- struktur data ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const fmt = x => x ? String(Math.round(x*100)/100) : '0';
+const fmtBlank = x => x ? String(Math.round(x*100)/100) : '';
+
+function blankRow(){ return {p:'', j:'', h:Array(7).fill(''), d:Array(7).fill(''), v:'', r:''}; }
+function blankWeek(){ return {leave:Array(7).fill(''), leaveDur:Array(7).fill('1'), rows:Array.from({length:DEFAULT_ROWS}, blankRow)}; }
+function defaultProfile(){ return {company:'', name:'', pos:'', dept:'', docref:''}; }
+
+function normWeek(w){
+  w = w || {};
+  const rows = Array.isArray(w.rows) && w.rows.length ? w.rows : [blankRow()];
+  return {
+    leave: Array.from({length:7}, (_,j) => (w.leave && w.leave[j]) || ''),
+    leaveDur: Array.from({length:7}, (_,j) => (w.leaveDur && w.leaveDur[j] === '0.5') ? '0.5' : '1'),
+    rows: rows.map(r => ({
+      p: r.p || '', j: r.j || '', v: r.v || '', r: r.r || '',
+      h: Array.from({length:7}, (_,k) => (r.h && r.h[k] != null) ? String(r.h[k]) : ''),
+      d: Array.from({length:7}, (_,k) => (r.d && r.d[k]) || '')
+    }))
+  };
+}
+
+function normalizeStore(s){
+  s = (s && typeof s === 'object') ? s : {};
+  s.profile = Object.assign(defaultProfile(), s.profile || {});
+  s.weeks = s.weeks && typeof s.weeks === 'object' ? s.weeks : {};
+  Object.keys(s.weeks).forEach(k => { s.weeks[k] = normWeek(s.weeks[k]); });
+  return s;
+}
+
+function loadStore(){
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) return normalizeStore(JSON.parse(raw));
+    const oldRaw = localStorage.getItem(OLD_KEY) || localStorage.getItem(OLDEST_KEY);
+    const old = oldRaw && JSON.parse(oldRaw);
+    if (old && Array.isArray(old.rows)) {
+      const s = normalizeStore({
+        profile:{company:old.company, name:old.name, pos:old.pos, dept:old.dept, docref:old.docref},
+        weeks:{},
+        lastWeek:old.wk
+      });
+      if (isISO(old.wk)) s.weeks[mondayOf(old.wk)] = normWeek(old);
+      return s;
+    }
+  } catch (e) {}
+  return normalizeStore({});
+}
+
+let store = loadStore();
+let wk = startWeek(store.lastWeek);
+let activeTab = 'daily';
+let activeDay = (wk === todayMonday()) ? todayDayIndex() : 0;
+let expandedProj = 0;
+
+function W(){
+  if (!store.weeks[wk]) store.weeks[wk] = blankWeek();
+  return store.weeks[wk];
+}
+function hasData(w){
+  return w.leave.some(Boolean) || w.rows.some(r =>
+    r.p.trim() || r.j.trim() || r.v.trim() || r.r.trim() ||
+    r.h.some(x => String(x).trim()) || r.d.some(Boolean));
+}
+function save(){
+  store.lastWeek = wk;
+  Object.keys(store.weeks).forEach(k => {
+    if (k !== wk && !hasData(store.weeks[k])) delete store.weeks[k];
+  });
+  try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {}
+}
+
+/* ---------- pengiraan ---------- */
+function parseHour(raw){
+  const s = String(raw ?? '').trim().replace(',', '.');
+  if (s === '') return {v:0, ok:true};
+  if (!/^(\d+(\.\d+)?|\.\d+)$/.test(s)) return {v:0, ok:false};
+  const v = parseFloat(s);
+  if (v > 24) return {v:0, ok:false};
+  return {v, ok:true};
+}
+function isFull(j){ const w = W(); return !!w.leave[j] && w.leaveDur[j] === '1'; }
+function isHalf(j){ const w = W(); return !!w.leave[j] && w.leaveDur[j] === '0.5'; }
+function hrs(i, j){ return isFull(j) ? 0 : parseHour(W().rows[i].h[j]).v; }
+const rowName = i => (W().rows[i].p || '').trim() || `Projek ${i+1}`;
+
+function computeTotals(){
+  const w = W();
+  const dayT = Array(7).fill(0);
+  const dayN = Array(7).fill(0);
+  const dayE = Array(7).fill(0);
+  const rowT = w.rows.map(() => 0);
+  const problems = new Set();
+
+  w.rows.forEach((r, i) => {
+    for (let j=0; j<7; j++){
+      const raw = r.h[j];
+      const p = parseHour(raw);
+      if (!p.ok && String(raw).trim()){
+        problems.add(`Jam tidak sah "${raw}" untuk ${rowName(i)} pada ${DAYS[j]}.`);
+      }
+      const v = isFull(j) ? 0 : p.v;
+      dayT[j] += v;
+      rowT[i] += v;
+    }
+  });
+
+  let wt = 0, wn = 0;
+  dayT.forEach((v, j) => {
+    wt += v;
+    if (v > MAX_DAY){
+      problems.add(`Jumlah jam ${DAYS[j]} ialah ${fmt(v)} (melebihi ${MAX_DAY} jam). Semak semula.`);
+    }
+    if (j < 5){
+      const nrm = Math.min(v, isHalf(j) ? CAP_HALF : CAP_FULL);
+      dayN[j] = nrm;
+      dayE[j] = v - nrm;
+      wn += nrm;
+    } else {
+      dayN[j] = 0;
+      dayE[j] = v;
+    }
+  });
+
+  return {dayT, dayN, dayE, rowT, wt, wn, we: wt - wn, problems: [...problems]};
+}
+
+/* ---------- tema & header ---------- */
+function applyTheme(t){
+  const val = t || 'auto';
+  document.documentElement.setAttribute('data-theme', val);
+  const sel = $('theme');
+  if (sel) sel.value = val;
+  try { localStorage.setItem(THEME_KEY, val); } catch (e) {}
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta){
+    const bg = getComputedStyle(document.documentElement).getPropertyValue('--head').trim();
+    if (bg) meta.setAttribute('content', bg);
+  }
+}
+
+function weekRangeStr(){
+  const s = addDays(wk, 0), e = addDays(wk, 6);
+  return `${s.d} ${s.m} ${s.y} - ${e.d} ${e.m} ${e.y}`;
+}
+
+function updateHeader(calc){
+  $('top-company').textContent = (store.profile.company || '').trim() || 'NAMA SYARIKAT';
+  const nm = (store.profile.name || '').trim();
+  $('top-user').textContent = nm ? `· ${nm}` : '';
+  $('wk-range-txt').textContent = weekRangeStr();
+  $('kpi-wt').textContent = fmt(calc.wt) + 'j';
+  $('kpi-wn').textContent = fmt(calc.wn) + 'j';
+  $('kpi-we').textContent = fmt(calc.we) + 'j';
+
+  const box = $('warn');
+  box.hidden = !calc.problems.length;
+  box.innerHTML = calc.problems.length
+    ? '<b>Semak semula:</b><ul>' + calc.problems.map(m => `<li>${esc(m)}</li>`).join('') + '</ul>'
+    : '';
+}
+
+/* ---------- papar Tab 1: HARIAN ---------- */
+function renderDaily(calc){
+  const w = W(), j = activeDay;
+  const dt = addDays(wk, j);
+  let html = '<div class="day-pills" id="day-pills">';
+  for (let d=0; d<7; d++){
+    const dx = addDays(wk, d);
+    const hasLv = !!w.leave[d];
+    const badge = isFull(d) ? w.leave[d] : (hasLv ? `${w.leave[d]}½` : `${fmt(calc.dayT[d])}j`);
+    const cls = ['dpill', d>4?'wknd':'', d===j?'active':'', hasLv?'has-lv':''].filter(Boolean).join(' ');
+    html += `<button type="button" class="${cls}" data-day="${d}">`
+      + `<span class="dn">${DAYS_SHORT[d]}</span>`
+      + `<span class="dd">${dx.d} ${dx.m}</span>`
+      + `<span class="dh">${badge}</span></button>`;
+  }
+  html += '</div>';
+
+  // Kad Cuti hari dipilih
+  html += `<div class="card"><div class="leave-bar">`
+    + `<label>${DAYS[j]} · ${dt.d} ${dt.m} ${dt.y}</label>`
+    + `<div class="leave-ctrls">`
+    + `<select data-k="lv" data-d="${j}" style="width:auto;min-width:92px">${LEAVE_OPTS.map(o => `<option value="${o}"${w.leave[j]===o?' selected':''}>${o || 'Tiada Cuti'}</option>`).join('')}</select>`
+    + (w.leave[j] ? `<select data-k="ld" data-d="${j}" style="width:auto"><option value="1"${w.leaveDur[j]==='1'?' selected':''}>1 hari</option><option value="0.5"${w.leaveDur[j]==='0.5'?' selected':''}>½ hari</option></select>` : '')
+    + `</div></div></div>`;
+
+  if (isFull(j)){
+    html += `<div class="leave-banner"><b>CUTI PENUH (${esc(w.leave[j])})</b><span>Semua jam projek untuk hari ${DAYS[j]} tidak dikira.</span></div>`;
+  } else {
+    w.rows.forEach((r, i) => {
+      const val = r.h[j];
+      const p = parseHour(val);
+      const hasVal = String(val).trim() !== '' && p.v > 0;
+      const pname = (r.p || '').trim();
+      const jname = (r.j || '').trim();
+      html += `<div class="proj-entry${hasVal?' filled':''}" data-pe="${i}">`
+        + `<div class="pe-top" data-edit-proj="${i}" style="cursor:pointer"><div>`
+        + `<div class="pe-name${pname?'':' empty'}">${pname ? esc(pname) : `Projek ${i+1} (ketik untuk namakan)`}</div>`
+        + (jname ? `<div class="pe-job">Job No: ${esc(jname)}</div>` : '')
+        + `</div><span class="badge" data-pe-badge="${i}">${fmt(calc.rowT[i])}j minggu</span></div>`
+        + `<div class="pe-ctrls">`
+        + `<input type="text" inputmode="decimal" class="pe-hrs${p.ok?'':' bad'}" data-k="h" data-i="${i}" data-d="${j}" placeholder="0 jam" value="${esc(val)}">`
+        + `<select data-k="dc" data-i="${i}" data-d="${j}">${DUTY_FULL.map(o => `<option value="${o[0]}"${r.d[j]===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select>`
+        + `</div>`
+        + `<div class="chips">`
+        + QUICK_HOURS.map(q => `<button type="button" class="chip${String(val).trim()===q?' on':''}" data-qh="${q}" data-i="${i}" data-d="${j}">${q==='0'?'Padam':q+'j'}</button>`).join('')
+        + `</div></div>`;
+    });
+    html += `<button type="button" class="btn btn-sec" data-act="addp" style="margin-bottom:10px">+ Tambah Projek</button>`;
+  }
+
+  html += `<div class="day-tot-card">`
+    + `<span>Jumlah ${DAYS[j]}: <b>${fmt(calc.dayT[j])}j</b></span>`
+    + `<span>Normal: <b>${fmt(calc.dayN[j])}j</b> · OT: <b>${fmt(calc.dayE[j])}j</b></span>`
+    + `</div>`;
+
+  $('tab-daily').innerHTML = html;
+
+  // Pastikan pill hari aktif kelihatan
+  const activeEl = $('tab-daily').querySelector('.dpill.active');
+  if (activeEl) activeEl.scrollIntoView({inline:'center', block:'nearest'});
+}
+
+/* ---------- papar Tab 2: PROJEK ---------- */
+function renderProjects(calc){
+  const w = W(), n = w.rows.length;
+  let html = '';
+  w.rows.forEach((r, i) => {
+    const isOpen = expandedProj === i;
+    const pname = (r.p || '').trim();
+    html += `<div class="card">`
+      + `<div class="pcard-summary" data-toggle-proj="${i}">`
+      + `<div><div class="card-title" data-proj-title="${i}">${i+1}. ${pname ? esc(pname) : `<span style="color:var(--muted);font-weight:500">Projek ${i+1} (belum dinamakan)</span>`}</div>`
+      + `<div class="pe-job" data-proj-job="${i}"${r.j.trim()?'':' hidden'}>${r.j.trim() ? 'Job: '+esc(r.j) : ''}</div>`
+      + `</div>`
+      + `<div style="display:flex;align-items:center;gap:6px"><span class="badge">${fmt(calc.rowT[i])}j</span><span>${isOpen?'▲':'▼'}</span></div>`
+      + `</div>`;
+
+    html += `<div class="pcard-days">`;
+    for (let d=0; d<7; d++){
+      const hv = isFull(d) ? w.leave[d] : (String(r.h[d]).trim() || '-');
+      html += `<div class="pday"><span>${DAYS_SHORT[d]}</span><b>${esc(hv)}</b></div>`;
+    }
+    html += `</div>`;
+
+    if (isOpen){
+      html += `<div class="pcard-body">`
+        + `<div class="field"><label>Nama Projek</label><input type="text" data-k="p" data-i="${i}" value="${esc(r.p)}" placeholder="Nama projek"></div>`
+        + `<div class="field"><label>Job Number</label><input type="text" data-k="j" data-i="${i}" value="${esc(r.j)}" placeholder="Contoh: J-2026-01"></div>`
+        + `<div class="field"><label>Disahkan Oleh</label><input type="text" data-k="v" data-i="${i}" value="${esc(r.v)}" placeholder="Nama penyelia"></div>`
+        + `<div class="field"><label>Remarks</label><textarea data-k="r" data-i="${i}" rows="2" placeholder="Catatan tambahan">${esc(r.r)}</textarea></div>`
+        + (n > 1 ? `<button type="button" class="btn btn-danger btn-sm" data-rm="${i}" style="margin-top:6px">🗑 Buang Projek Ini</button>` : '')
+        + `</div>`;
+    }
+    html += `</div>`;
+  });
+
+  html += `<button type="button" class="btn btn-primary" data-act="addp">+ Tambah Projek Baru</button>`;
+  $('tab-projects').innerHTML = html;
+}
+
+/* ---------- papar Tab 3: RINGKASAN ---------- */
+function renderSummary(calc){
+  const w = W();
+  let html = `<div class="card"><div class="card-head"><span class="card-title">Ringkasan Mingguan</span><span class="badge">${weekRangeStr()}</span></div>`
+    + `<div class="kpi-strip" style="margin-top:0">`
+    + `<div class="kpi" style="background:var(--row-alt)"><span>Jumlah</span><b>${fmt(calc.wt)}j</b></div>`
+    + `<div class="kpi" style="background:var(--row-alt)"><span>Normal</span><b>${fmt(calc.wn)}j</b></div>`
+    + `<div class="kpi" style="background:var(--row-alt)"><span>OT</span><b>${fmt(calc.we)}j</b></div>`
+    + `</div><p style="font-size:11px;color:var(--muted);margin:8px 0 0">Normal maks 8j/hari (4j cuti ½ hari) & 40j/minggu. Sabtu & Ahad dikira OT sepenuhnya.</p></div>`;
+
+  html += `<div class="card"><div class="card-head"><span class="card-title">Pecahan Ikut Hari</span><span style="font-size:11px;color:var(--muted)">Ketik untuk edit</span></div>`;
+  for (let d=0; d<7; d++){
+    const dx = addDays(wk, d);
+    const lv = w.leave[d] ? `${w.leave[d]} (${w.leaveDur[d]==='0.5'?'½ hari':'1 hari'})` : '';
+    const over = calc.dayT[d] > MAX_DAY;
+    html += `<div class="sum-row" data-jump-day="${d}">`
+      + `<div class="sum-day">${DAYS[d]} <small>${dx.d} ${dx.m}${lv ? ' · Cuti: '+lv : ''}</small></div>`
+      + `<div class="sum-nums"><b class="${over?'over':''}">${fmt(calc.dayT[d])}j</b>`
+      + `<div>N: ${fmt(calc.dayN[d])}j · OT: ${fmt(calc.dayE[d])}j</div></div></div>`;
+  }
+  html += `</div>`;
+
+  html += `<div class="card"><div class="card-head"><span class="card-title">Legend of Duties</span></div><div class="leg-list">`
+    + DUTY_FULL.slice(1).map(o => `<div class="leg-item"><b>${o[0]}</b><span>${o[1].slice(4)}</span></div>`).join('')
+    + `</div></div>`;
+
+  html += `<button type="button" class="btn btn-primary" data-act="print">🖨 Simpan sebagai PDF (A4 Landskap)</button>`;
+  $('tab-summary').innerHTML = html;
+}
+
+/* ---------- bina jadual cetak A4 ---------- */
+function buildPrintSheet(calc){
+  const w = W(), n = w.rows.length, p = store.profile;
+  let h = `<h1>${esc(p.company || '')}</h1><h2>TIME SHEET</h2>`
+    + `<div class="p-head">`
+    + `<div><b>Nama</b>${esc(p.name || '-')}</div>`
+    + `<div><b>Jawatan</b>${esc(p.pos || '-')}</div>`
+    + `<div><b>Jabatan</b>${esc(p.dept || '-')}</div>`
+    + `<div><b>Minggu mula</b>${esc(wk)}</div>`
+    + `<div><b>Tempoh minggu</b>${esc(weekRangeStr())}</div>`
+    + `</div>`;
+
+  h += `<table class="ptbl"><colgroup>`
+    + `<col style="width:3.5%"><col style="width:11%"><col style="width:7%">`
+    + `<col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:7%">`
+    + `<col style="width:6.5%"><col style="width:8%"><col style="width:12%">`
+    + `</colgroup><thead><tr><th>ITEM</th><th>PROJECT</th><th>JOB NUMBER</th>`;
+  for (let j=0; j<7; j++){
+    const dx = addDays(wk, j);
+    h += `<th>${DAYS[j]}<small>${dx.d} ${dx.m}</small></th>`;
+  }
+  h += `<th>JUMLAH JAM</th><th>DISAHKAN OLEH</th><th>REMARKS</th></tr></thead><tbody>`;
+
+  w.rows.forEach((r, i) => {
+    h += `<tr><td>${i+1}</td><td>${esc(r.p)}</td><td>${esc(r.j)}</td>`;
+    for (let j=0; j<7; j++){
+      if (isFull(j)){
+        if (i === 0) h += `<td rowspan="${n}" class="lvcell">${w.leave[j].split('').join('<br>')}</td>`;
+      } else {
+        const hv = fmtBlank(parseHour(r.h[j]).v);
+        const dv = r.d[j] ? `<br><small>${esc(r.d[j])}</small>` : '';
+        h += `<td>${esc(hv)}${hv?dv:''}</td>`;
+      }
+    }
+    h += `<td>${esc(fmtBlank(calc.rowT[i]))}</td><td>${esc(r.v)}</td><td>${esc(r.r)}</td></tr>`;
+  });
+
+  h += `<tr class="tot"><td colspan="3" class="tl">CUTI</td>`;
+  for (let j=0; j<7; j++) h += `<td>${w.leave[j] ? esc(w.leave[j] + (w.leaveDur[j]==='0.5'?' ½':'')) : ''}</td>`;
+  h += `<td colspan="3"></td></tr>`;
+
+  h += `<tr class="tot"><td colspan="3" class="tl">JUMLAH JAM</td>`;
+  for (let j=0; j<7; j++) h += `<td>${esc(fmtBlank(calc.dayT[j]))}</td>`;
+  h += `<td>${esc(fmtBlank(calc.wt))}</td><td colspan="2"></td></tr>`;
+
+  h += `<tr class="tot"><td colspan="3" class="tl">NORMAL</td>`;
+  for (let j=0; j<7; j++) h += `<td>${j<5 ? esc(fmtBlank(calc.dayN[j])) : ''}</td>`;
+  h += `<td>${esc(fmtBlank(calc.wn))}</td><td colspan="2"></td></tr>`;
+
+  h += `<tr class="tot"><td colspan="3" class="tl">LEBIH MASA</td>`;
+  for (let j=0; j<7; j++) h += `<td>${esc(fmtBlank(calc.dayE[j]))}</td>`;
+  h += `<td>${esc(fmtBlank(calc.we))}</td><td colspan="2"></td></tr>`;
+
+  h += `</tbody></table>`
+    + `<div class="p-note">Normal maks 8 jam sehari (4 jam jika cuti setengah hari) dan 40 jam seminggu. Sabtu dan Ahad, semua jam dikira lebih masa.</div>`
+    + `<div class="p-legtitle">LEGEND OF DUTIES</div>`
+    + `<div class="p-legend"><div>A- DESIGN WORKS</div><div>D- DRAFTING WORKS</div><div>G- RESEARCH</div><div>B- REPORT WRITING</div><div>E- ADMINISTRATIVE WORKS</div><div>H- ATTENDING MEETING</div><div>C- CHECKING DRAWINGS</div><div>F- REVIEW DESIGN CALCULATION</div><div>J- REVIEW SHOP DRAWINGS</div></div>`
+    + `<div class="p-foot"><div>Doc. Ref.: ${esc(p.docref || '-')} &nbsp;&nbsp; Rev. No.: 0</div><div class="p-sign"><div>APPROVED BY</div></div></div>`;
+
+  $('print-sheet').innerHTML = h;
+}
+
+/* ---------- kemas kini tanpa memusnahkan fokus input ---------- */
+function refreshTotalsOnly(){
+  const calc = computeTotals();
+  const w = W();
+  updateHeader(calc);
+
+  // Kemas kini lencana pill hari & kad jumlah harian secara langsung
+  const pills = $('tab-daily').querySelectorAll('.dpill');
+  pills.forEach((btn, d) => {
+    const hasLv = !!w.leave[d];
+    const badge = isFull(d) ? w.leave[d] : (hasLv ? `${w.leave[d]}½` : `${fmt(calc.dayT[d])}j`);
+    const dh = btn.querySelector('.dh');
+    if (dh) dh.textContent = badge;
+  });
+  w.rows.forEach((r, i) => {
+    const b = document.querySelector(`[data-pe-badge="${i}"]`);
+    if (b) b.textContent = `${fmt(calc.rowT[i])}j minggu`;
+    const pt = document.querySelector(`[data-proj-title="${i}"]`);
+    if (pt){
+      const pn = (r.p || '').trim();
+      pt.innerHTML = `${i+1}. ${pn ? esc(pn) : `<span style="color:var(--muted);font-weight:500">Projek ${i+1} (belum dinamakan)</span>`}`;
+    }
+    const pj = document.querySelector(`[data-proj-job="${i}"]`);
+    if (pj){
+      const jn = (r.j || '').trim();
+      pj.hidden = !jn;
+      pj.textContent = jn ? `Job: ${jn}` : '';
+    }
+  });
+  document.querySelectorAll('[data-qh]').forEach(ch => {
+    const row = w.rows[+ch.dataset.i];
+    const cur = row ? String(row.h[+ch.dataset.d] ?? '').trim() : '';
+    ch.classList.toggle('on', cur === ch.dataset.qh);
+  });
+  const dtc = $('tab-daily').querySelector('.day-tot-card');
+  if (dtc){
+    dtc.innerHTML = `<span>Jumlah ${DAYS[activeDay]}: <b>${fmt(calc.dayT[activeDay])}j</b></span>`
+      + `<span>Normal: <b>${fmt(calc.dayN[activeDay])}j</b> · OT: <b>${fmt(calc.dayE[activeDay])}j</b></span>`;
+  }
+}
+
+function renderAll(){
+  const calc = computeTotals();
+  updateHeader(calc);
+  if (activeTab === 'daily') renderDaily(calc);
+  else if (activeTab === 'projects') renderProjects(calc);
+  else if (activeTab === 'summary') renderSummary(calc);
+  buildPrintSheet(calc);
+  save();
+}
+
+function switchTab(tab){
+  activeTab = tab;
+  ['daily','projects','summary','settings'].forEach(t => {
+    $('tab-' + t).hidden = t !== tab;
+  });
+  document.querySelectorAll('.nav-item').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tab);
+  });
+  renderAll();
+  window.scrollTo(0, 0);
+}
+
+function fillProfile(){
+  $('company').value = store.profile.company || '';
+  $('name').value = store.profile.name || '';
+  $('pos').value = store.profile.pos || '';
+  $('dept').value = store.profile.dept || '';
+  $('docref').value = store.profile.docref || '';
+  $('wk').value = wk;
+}
+
+function goWeek(iso){
+  wk = startWeek(iso);
+  $('wk').value = wk;
+  W();
+  activeDay = (wk === todayMonday()) ? todayDayIndex() : 0;
+  renderAll();
+}
+
+/* ---------- peristiwa ---------- */
+document.addEventListener('click', e => {
+  const nav = e.target.closest('.nav-item');
+  if (nav){ switchTab(nav.dataset.tab); return; }
+
+  const dpill = e.target.closest('.dpill');
+  if (dpill){ activeDay = +dpill.dataset.day; renderAll(); return; }
+
+  const qh = e.target.closest('[data-qh]');
+  if (qh){
+    const i = +qh.dataset.i, d = +qh.dataset.d, val = qh.dataset.qh;
+    W().rows[i].h[d] = val === '0' ? '' : val;
+    save();
+    renderAll();
+    return;
+  }
+
+  const tp = e.target.closest('[data-toggle-proj]');
+  if (tp){
+    const idx = +tp.dataset.toggleProj;
+    expandedProj = (expandedProj === idx) ? -1 : idx;
+    renderAll();
+    return;
+  }
+
+  const ep = e.target.closest('[data-edit-proj]');
+  if (ep){
+    expandedProj = +ep.dataset.editProj;
+    switchTab('projects');
+    return;
+  }
+
+  const rm = e.target.closest('[data-rm]');
+  if (rm){
+    const w = W();
+    if (w.rows.length > 1 && confirm(`Buang ${rowName(+rm.dataset.rm)}?`)){
+      w.rows.splice(+rm.dataset.rm, 1);
+      expandedProj = Math.max(0, Math.min(expandedProj, w.rows.length - 1));
+      renderAll();
+    }
+    return;
+  }
+
+  const jd = e.target.closest('[data-jump-day]');
+  if (jd){
+    activeDay = +jd.dataset.jumpDay;
+    switchTab('daily');
+    return;
+  }
+
+  const act = e.target.closest('[data-act]');
+  if (act){
+    if (act.dataset.act === 'addp'){
+      W().rows.push(blankRow());
+      expandedProj = W().rows.length - 1;
+      renderAll();
+    } else if (act.dataset.act === 'print'){
+      window.print();
+    }
+  }
+});
+
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (['company','name','pos','dept','docref'].includes(t.id)){
+    store.profile[t.id] = t.value;
+    save();
+    refreshTotalsOnly();
+    return;
+  }
+  const k = t.dataset.k;
+  if (!k) return;
+  const r = W().rows[+t.dataset.i];
+  if (!r) return;
+  if (k === 'h'){
+    r.h[+t.dataset.d] = t.value;
+    const p = parseHour(t.value);
+    t.classList.toggle('bad', !p.ok);
+    const card = t.closest('.proj-entry');
+    if (card) card.classList.toggle('filled', String(t.value).trim() !== '' && p.v > 0);
+    save();
+    refreshTotalsOnly();
+  } else if (['p','j','v','r'].includes(k)){
+    r[k] = t.value;
+    save();
+    refreshTotalsOnly();
+  }
+});
+
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'theme'){ applyTheme(t.value); return; }
+  if (t.id === 'wk'){ if (isISO(t.value)) goWeek(t.value); return; }
+  const k = t.dataset.k;
+  const w = W();
+  if (k === 'dc'){ w.rows[+t.dataset.i].d[+t.dataset.d] = t.value; save(); buildPrintSheet(computeTotals()); }
+  else if (k === 'lv'){ w.leave[+t.dataset.d] = t.value; renderAll(); }
+  else if (k === 'ld'){ w.leaveDur[+t.dataset.d] = t.value; renderAll(); }
+});
+
+$('prevw').addEventListener('click', () => goWeek(shiftWeek(wk, -1)));
+$('nextw').addEventListener('click', () => goWeek(shiftWeek(wk, 1)));
+$('btn-today').addEventListener('click', () => {
+  wk = todayMonday();
+  $('wk').value = wk;
+  W();
+  activeDay = todayDayIndex();
+  switchTab('daily');
+});
+$('wk-jump').addEventListener('click', () => {
+  switchTab('settings');
+  setTimeout(() => $('wk').focus(), 50);
+});
+
+$('btn-pdf-top').addEventListener('click', () => window.print());
+$('pdfbtn').addEventListener('click', () => window.print());
+
+$('clearw').addEventListener('click', () => {
+  if (!confirm(`Kosongkan semua data untuk minggu bermula ${wk}?`)) return;
+  store.weeks[wk] = blankWeek();
+  renderAll();
+});
+
+const ORIG_TITLE = document.title;
+function printTitle(){
+  const safe = s => String(s || '').replace(/[\\/:*?"<>|]/g,'').replace(/\s+/g,' ').trim();
+  const who = safe(store.profile.name) || 'Tanpa Nama';
+  return safe(`Timesheet ${who} ${weekRangeStr()}`);
+}
+window.addEventListener('beforeprint', () => { buildPrintSheet(computeTotals()); document.title = printTitle(); });
+window.addEventListener('afterprint', () => { document.title = ORIG_TITLE; });
+
+$('expbtn').addEventListener('click', () => {
+  save();
+  const blob = new Blob([JSON.stringify(store, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `timesheet-backup-${todayISO()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+$('impbtn').addEventListener('click', () => $('impfile').click());
+$('impfile').addEventListener('change', async e => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  let data;
+  try {
+    data = JSON.parse(await file.text());
+    if (!data || typeof data !== 'object' || !data.profile || !data.weeks) throw new Error('format');
+  } catch (err) {
+    alert('Fail tidak sah atau rosak. Sila pilih fail sandaran JSON yang dieksport dari aplikasi ini.');
+    return;
+  }
+  if (!confirm('Gantikan semua data dalam pelayar ini dengan fail sandaran?')) return;
+  store = normalizeStore(data);
+  wk = startWeek(store.lastWeek);
+  fillProfile();
+  goWeek(wk);
+});
+
+/* ---------- mula ---------- */
+try { applyTheme(localStorage.getItem(THEME_KEY) || 'auto'); } catch (e) { applyTheme('auto'); }
+fillProfile();
+W();
+renderAll();
+</script>
+</body>
+</html>
