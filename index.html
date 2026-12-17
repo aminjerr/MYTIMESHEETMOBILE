@@ -364,9 +364,11 @@ table.ptbl td.lvcell{font-weight:bold;font-size:12px;letter-spacing:2px}
 .rm-title{font-size:14px;font-weight:700;white-space:nowrap}
 .rm-ctrls{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .rm-zoom{font-size:11px;font-weight:700;min-width:38px;text-align:center;opacity:.95}
-.rm-stage{flex:1;overflow:auto;padding:12px;-webkit-overflow-scrolling:touch;display:flex;justify-content:center;align-items:flex-start}
-.rm-scaler{position:relative;flex-shrink:0}
-.preview-paper{width:1050px;background:#fff;padding:18px 22px;border-radius:4px;box-shadow:0 12px 32px rgba(0,0,0,.45);transform-origin:top left}
+.rm-stage{position:relative;flex:1;overflow:auto;padding:12px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-x pan-y;cursor:grab}
+.rm-stage.dragging{cursor:grabbing;user-select:none}
+.rm-scaler{position:relative;flex-shrink:0;margin:0 auto}
+.preview-paper{width:1050px;background:#fff;padding:18px 22px;border-radius:4px;box-shadow:0 12px 32px rgba(0,0,0,.45);transform-origin:top left;touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none}
+.rm-hint{text-align:center;font-size:11px;color:rgba(255,255,255,.85);background:rgba(15,23,42,.72);padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.12)}
 
 /* Kawasan Cetak A4 Landskap (Tersembunyi di skrin) */
 .print-sheet{display:none}
@@ -518,6 +520,7 @@ table.ptbl td.lvcell{font-weight:bold;font-size:12px;letter-spacing:2px}
       <div class="preview-paper sheet-wrap" id="preview-paper"></div>
     </div>
   </div>
+  <div class="rm-hint" id="rm-hint">Ketik 2× atau cubit untuk zum · Leret jari kiri/kanan untuk lihat</div>
 </div>
 
 <!-- Templat Cetak A4 Landskap -->
@@ -611,6 +614,7 @@ const I18N = {
     rmTitle: 'Pratonton Laporan (A4 Landskap)',
     rmFit: 'Muat',
     rmPrint: '🖨 Simpan PDF',
+    rmHint: 'Ketik 2× atau cubit untuk zum · Leret jari kiri/kanan untuk lihat',
     saveSaved: '✓ Disimpan',
     saveSaving: '⏳ Menyimpan...',
     saveFailed: '⚠ Gagal simpan',
@@ -727,6 +731,7 @@ const I18N = {
     rmTitle: 'Report Preview (A4 Landscape)',
     rmFit: 'Fit',
     rmPrint: '🖨 Save PDF',
+    rmHint: 'Double-tap or pinch to zoom · Slide left/right to pan',
     saveSaved: '✓ Saved',
     saveSaving: '⏳ Saving...',
     saveFailed: '⚠ Save failed',
@@ -1060,6 +1065,7 @@ function applyLang(nextLang){
   $('rm-title').textContent = t.rmTitle;
   $('rm-zfit').textContent = t.rmFit;
   $('rm-print').textContent = t.rmPrint;
+  $('rm-hint').textContent = t.rmHint;
   $('clearw').textContent = t.clearBtn;
   $('lbl-autosave').textContent = t.autosaveNote;
   updateSaveUI(false);
@@ -1311,11 +1317,14 @@ function buildPrintSheet(calc){
 /* ---------- modal pratonton laporan ---------- */
 let previewZoom = 'fit';
 
-function getCurrentPreviewScale(){
+function getFitPreviewScale(){
   const stage = $('rm-stage');
   const avail = Math.max(240, (stage ? stage.clientWidth : window.innerWidth) - 24);
-  const fit = Math.min(1, avail / 1050);
-  return previewZoom === 'fit' ? fit : previewZoom;
+  return Math.min(1, avail / 1050);
+}
+
+function getCurrentPreviewScale(){
+  return previewZoom === 'fit' ? getFitPreviewScale() : previewZoom;
 }
 
 function layoutPreview(){
@@ -1330,13 +1339,55 @@ function layoutPreview(){
   $('rm-zoom-lbl').textContent = Math.round(scale * 100) + '%';
 }
 
+function setPreviewZoomAt(nextZoom, clientX, clientY){
+  const stage = $('rm-stage');
+  const scaler = $('rm-scaler');
+  if (!stage || !scaler) return;
+  const oldScale = getCurrentPreviewScale();
+  const rect = stage.getBoundingClientRect();
+  const vx = (typeof clientX === 'number') ? (clientX - rect.left) : stage.clientWidth / 2;
+  const vy = (typeof clientY === 'number') ? (clientY - rect.top) : stage.clientHeight / 2;
+  const paperX = (stage.scrollLeft + vx - scaler.offsetLeft) / oldScale;
+  const paperY = (stage.scrollTop + vy - scaler.offsetTop) / oldScale;
+
+  if (nextZoom === 'fit'){
+    previewZoom = 'fit';
+  } else {
+    const minScale = Math.min(0.28, getFitPreviewScale());
+    previewZoom = Math.max(minScale, Math.min(2.5, Math.round(nextZoom * 1000) / 1000));
+  }
+  layoutPreview();
+
+  const newScale = getCurrentPreviewScale();
+  if (previewZoom === 'fit'){
+    stage.scrollTo({left:0, top:0, behavior:'smooth'});
+  } else {
+    stage.scrollLeft = Math.max(0, paperX * newScale + scaler.offsetLeft - vx);
+    stage.scrollTop = Math.max(0, paperY * newScale + scaler.offsetTop - vy);
+  }
+}
+
+function toggleDoubleTapZoom(clientX, clientY){
+  const fit = getFitPreviewScale();
+  const cur = getCurrentPreviewScale();
+  if (previewZoom === 'fit' || cur <= fit * 1.15){
+    const target = Math.min(2.0, Math.max(1.05, fit * 2.4));
+    setPreviewZoomAt(target, clientX, clientY);
+  } else {
+    setPreviewZoomAt('fit', clientX, clientY);
+  }
+}
+
 function openPreview(){
   buildPrintSheet(computeTotals());
   $('preview-paper').innerHTML = $('print-sheet').innerHTML;
   previewZoom = 'fit';
   $('report-modal').hidden = false;
   document.body.style.overflow = 'hidden';
-  requestAnimationFrame(layoutPreview);
+  requestAnimationFrame(() => {
+    layoutPreview();
+    $('rm-stage').scrollTo(0, 0);
+  });
 }
 
 function closePreview(){
@@ -1550,18 +1601,108 @@ $('prevbtn').addEventListener('click', openPreview);
 $('pdfbtn').addEventListener('click', () => window.print());
 $('rm-close').addEventListener('click', closePreview);
 $('rm-print').addEventListener('click', () => window.print());
-$('rm-zfit').addEventListener('click', () => { previewZoom = 'fit'; layoutPreview(); });
-$('rm-zin').addEventListener('click', () => {
-  previewZoom = Math.min(1.6, Math.round((getCurrentPreviewScale() + 0.15) * 100) / 100);
-  layoutPreview();
-});
-$('rm-zout').addEventListener('click', () => {
-  previewZoom = Math.max(0.3, Math.round((getCurrentPreviewScale() - 0.15) * 100) / 100);
-  layoutPreview();
-});
-$('rm-stage').addEventListener('click', e => {
-  if (e.target === $('rm-stage')) closePreview();
-});
+$('rm-zfit').addEventListener('click', () => setPreviewZoomAt('fit'));
+$('rm-zin').addEventListener('click', () => setPreviewZoomAt(getCurrentPreviewScale() + 0.25));
+$('rm-zout').addEventListener('click', () => setPreviewZoomAt(getCurrentPreviewScale() - 0.25));
+
+(() => {
+  const stage = $('rm-stage');
+  const paper = $('preview-paper');
+  let tapStart = null, lastTap = null, pinch = null, suppressUntil = 0;
+  let drag = null, dragged = false;
+
+  const touchDist = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+
+  stage.addEventListener('touchstart', e => {
+    if (e.touches.length === 2){
+      tapStart = null;
+      const [a, b] = e.touches;
+      pinch = {
+        dist: Math.max(1, touchDist(a, b)),
+        scale: getCurrentPreviewScale()
+      };
+    } else if (e.touches.length === 1 && !pinch){
+      const pt = e.touches[0];
+      tapStart = {x: pt.clientX, y: pt.clientY, t: Date.now(), moved: false};
+    }
+  }, {passive: true});
+
+  stage.addEventListener('touchmove', e => {
+    if (e.touches.length === 2 && pinch){
+      e.preventDefault();
+      const [a, b] = e.touches;
+      const mx = (a.clientX + b.clientX) / 2;
+      const my = (a.clientY + b.clientY) / 2;
+      const next = pinch.scale * (touchDist(a, b) / pinch.dist);
+      setPreviewZoomAt(next, mx, my);
+    } else if (e.touches.length === 1 && tapStart && !tapStart.moved){
+      const pt = e.touches[0];
+      if (Math.hypot(pt.clientX - tapStart.x, pt.clientY - tapStart.y) > 12){
+        tapStart.moved = true;
+      }
+    }
+  }, {passive: false});
+
+  stage.addEventListener('touchend', e => {
+    if (pinch){
+      if (e.touches.length < 2){
+        pinch = null;
+        suppressUntil = Date.now() + 350;
+      }
+      return;
+    }
+    if (tapStart && !tapStart.moved && e.touches.length === 0 && e.changedTouches.length === 1){
+      const pt = e.changedTouches[0];
+      const now = Date.now();
+      if (now - tapStart.t < 280 && lastTap && (now - lastTap.t) < 330 && Math.hypot(pt.clientX - lastTap.x, pt.clientY - lastTap.y) < 40){
+        e.preventDefault();
+        lastTap = null;
+        suppressUntil = now + 450;
+        toggleDoubleTapZoom(pt.clientX, pt.clientY);
+      } else {
+        lastTap = {x: pt.clientX, y: pt.clientY, t: now};
+      }
+    }
+    tapStart = null;
+  });
+
+  stage.addEventListener('touchcancel', () => {
+    pinch = null;
+    tapStart = null;
+  });
+
+  paper.addEventListener('dblclick', e => {
+    if (Date.now() < suppressUntil) return;
+    e.preventDefault();
+    toggleDoubleTapZoom(e.clientX, e.clientY);
+  });
+
+  stage.addEventListener('mousedown', e => {
+    if (e.button !== 0) return;
+    drag = {x: e.clientX, y: e.clientY, sl: stage.scrollLeft, st: stage.scrollTop};
+    dragged = false;
+    stage.classList.add('dragging');
+  });
+  window.addEventListener('mousemove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    const dy = e.clientY - drag.y;
+    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) dragged = true;
+    stage.scrollLeft = drag.sl - dx;
+    stage.scrollTop = drag.st - dy;
+  });
+  window.addEventListener('mouseup', () => {
+    if (!drag) return;
+    drag = null;
+    stage.classList.remove('dragging');
+    if (dragged) suppressUntil = Date.now() + 200;
+  });
+
+  stage.addEventListener('click', e => {
+    if (Date.now() < suppressUntil) return;
+    if (e.target === stage) closePreview();
+  });
+})();
 window.addEventListener('resize', () => {
   if (!$('report-modal').hidden) layoutPreview();
 });
