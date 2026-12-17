@@ -299,6 +299,15 @@ select option{background:var(--card);color:var(--ink)}
 .hol-list{display:flex;flex-direction:column;gap:5px;margin-top:8px;font-size:12px}
 .hol-item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--row-alt);border:1px solid var(--line);border-radius:9px;padding:6px 9px}
 .hol-item b{color:var(--head);font-size:11px;white-space:nowrap}
+.fb-user{display:flex;align-items:center;gap:10px;background:var(--row-alt);border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin-bottom:10px}
+.fb-avatar{width:36px;height:36px;border-radius:50%;background:var(--head);color:var(--head-ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;overflow:hidden;flex-shrink:0}
+.fb-avatar img{width:100%;height:100%;object-fit:cover}
+.fb-umeta{min-width:0;flex:1}
+.fb-uname{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fb-uemail{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fb-guide{margin-top:8px;font-size:11px;color:var(--muted);background:var(--row-alt);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.fb-guide summary{cursor:pointer;font-weight:700;color:var(--head)}
+.fb-guide pre{margin:6px 0;padding:7px;background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:10px;overflow-x:auto;color:var(--ink)}
 .toast{position:fixed;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 18px);left:50%;transform:translateX(-50%) translateY(8px);z-index:70;background:var(--head);color:var(--head-ink);padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);pointer-events:none;opacity:0;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
@@ -536,6 +545,59 @@ table.ptbl td.lvcell{font-weight:bold;font-size:12px;letter-spacing:2px}
         <p id="lbl-autosave" style="font-size:11px;color:var(--muted);margin:0;text-align:center">Data disimpan automatik dalam pelayar telefon anda dan serasi dengan versi desktop.</p>
       </div>
 
+      <div class="card" id="cloud-card">
+        <div class="card-head">
+          <span class="card-title" id="lbl-sec-cloud">Sync Akaun Google (Firebase)</span>
+          <span class="pwa-pill" id="fb-status-badge">Belum Disambung</span>
+        </div>
+        <p class="pwa-note" id="fb-desc">Segerakkan data timesheet secara masa nyata antara telefon dan PC menggunakan Akaun Google (Firebase Auth + Firestore).</p>
+        <div id="fb-signed-in" hidden>
+          <div class="fb-user">
+            <div class="fb-avatar" id="fb-avatar">G</div>
+            <div class="fb-umeta">
+              <div class="fb-uname" id="fb-uname">-</div>
+              <div class="fb-uemail" id="fb-uemail">-</div>
+            </div>
+          </div>
+          <p class="pwa-note" id="fb-sync-meta" style="margin-bottom:8px"></p>
+          <div class="btn-grid" style="margin-bottom:8px">
+            <button id="fb-sync-btn" class="btn btn-primary" type="button">☁️ Sync Sekarang</button>
+            <button id="fb-logout-btn" class="btn btn-sec" type="button">Log Keluar</button>
+          </div>
+        </div>
+        <div id="fb-signed-out">
+          <button id="fb-login-btn" class="btn btn-primary" type="button" style="margin-bottom:8px">🔑 Log Masuk dengan Google</button>
+        </div>
+        <button id="fb-cfg-toggle" class="btn btn-sec btn-sm" type="button" style="width:100%">⚙️ Tetapan Konfigurasi Firebase</button>
+        <div id="fb-cfg-box" hidden style="margin-top:10px">
+          <div class="field">
+            <label for="fb-cfg-txt" id="lbl-fb-cfg">Konfigurasi Firebase (JSON / firebaseConfig)</label>
+            <textarea id="fb-cfg-txt" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea>
+          </div>
+          <div class="btn-grid" style="margin-bottom:6px">
+            <button id="fb-cfg-save" class="btn btn-primary btn-sm" type="button" style="width:100%">💾 Simpan Konfigurasi</button>
+            <button id="fb-cfg-clear" class="btn btn-danger btn-sm" type="button" style="width:100%">🗑 Padam</button>
+          </div>
+          <details class="fb-guide">
+            <summary id="lbl-fb-guide-title">Panduan Pantas Firebase (1 Kali Sahaja)</summary>
+            <ol id="fb-guide-steps" style="margin:6px 0 6px 16px;padding:0;line-height:1.5">
+              <li>Buka <b>console.firebase.google.com</b> → cipta projek percuma.</li>
+              <li>Aktifkan <b>Authentication → Sign-in method → Google</b> dan tambah domain <b>aminjerr.github.io</b> dalam <i>Authorized domains</i>.</li>
+              <li>Cipta <b>Firestore Database</b> dan gunakan <i>Rules</i> di bawah supaya setiap pengguna hanya akses datanya sendiri:</li>
+            </ol>
+            <pre id="fb-rules-pre">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/app/{doc} {
+      allow read, write: if request.auth != null &amp;&amp; request.auth.uid == uid;
+    }
+  }
+}</pre>
+            <button id="fb-copy-rules" class="btn btn-sec btn-sm" type="button" style="width:100%">📋 Salin Firestore Rules</button>
+          </details>
+        </div>
+      </div>
+
       <div class="card" id="pwa-card">
         <div class="card-head">
           <span class="card-title" id="lbl-sec-pwa">Aplikasi &amp; Luar Talian (PWA)</span>
@@ -715,6 +777,34 @@ const I18N = {
     holAddedToast: name => `✓ Cuti ditambah: ${name}`,
     autoResetBtn: '↺ Auto',
     phBannerSub: (d, name) => `Cuti Umum: ${name}. Semua jam projek untuk hari ${d} tidak dikira.`,
+    secCloud: 'Sync Akaun Google (Firebase)',
+    fbDesc: 'Segerakkan data timesheet secara masa nyata antara telefon dan PC menggunakan Akaun Google (Firebase Auth + Firestore).',
+    fbBadgeOff: 'Belum Disambung',
+    fbBadgeNeedCfg: 'Perlu Config',
+    fbBadgeReady: 'Sedia Log Masuk',
+    fbBadgeSyncing: '⏳ Menyegerakkan...',
+    fbBadgeSynced: '☁️ Disegerakkan',
+    fbBadgeOffline: '⚡ Luar Talian',
+    fbBadgeErr: '⚠ Ralat Sync',
+    fbLoginBtn: '🔑 Log Masuk dengan Google',
+    fbSyncBtn: '☁️ Sync Sekarang',
+    fbLogoutBtn: 'Log Keluar',
+    fbCfgToggle: '⚙️ Tetapan Konfigurasi Firebase',
+    fbCfgLabel: 'Konfigurasi Firebase (JSON / firebaseConfig)',
+    fbCfgSave: '💾 Simpan Konfigurasi',
+    fbCfgClear: '🗑 Padam',
+    fbGuideTitle: 'Panduan Pantas Firebase (1 Kali Sahaja)',
+    fbCopyRules: '📋 Salin Firestore Rules',
+    fbNeedCfgAlert: 'Sila masukkan Konfigurasi Firebase dahulu (ketik Tetapan Konfigurasi Firebase).',
+    fbBadCfgAlert: 'Konfigurasi tidak sah. Pastikan mengandungi apiKey, authDomain, dan projectId.',
+    fbCfgSavedToast: '✓ Konfigurasi Firebase disimpan',
+    fbCfgClearedToast: '✓ Konfigurasi Firebase dipadam',
+    fbPulledToast: '☁️ Data dikemas kini daripada Akaun Google',
+    fbPushedToast: '☁️ Data berjaya disegerakkan ke Google',
+    fbRulesCopiedToast: '✓ Firestore Rules disalin',
+    fbSyncMetaTime: t => `Sync awan terakhir: ${t}`,
+    fbSyncMetaPending: 'Menunggu sambungan internet untuk sync ke awan...',
+    fbGuideHtml: '<li>Buka <b>console.firebase.google.com</b> → cipta projek percuma &amp; daftar aplikasi Web.</li><li>Aktifkan <b>Authentication → Sign-in method → Google</b> dan tambah <b>aminjerr.github.io</b> dalam <i>Authorized domains</i>.</li><li>Cipta <b>Firestore Database</b> dan gunakan <i>Rules</i> di bawah supaya setiap pengguna hanya akses datanya sendiri:</li>',
     saveSaved: '✓ Disimpan',
     saveSaving: '⏳ Menyimpan...',
     saveFailed: '⚠ Gagal simpan',
@@ -871,6 +961,34 @@ const I18N = {
     holAddedToast: name => `✓ Holiday added: ${name}`,
     autoResetBtn: '↺ Auto',
     phBannerSub: (d, name) => `Public Holiday: ${name}. All project hours for ${d} are excluded.`,
+    secCloud: 'Google Account Sync (Firebase)',
+    fbDesc: 'Sync timesheet data in real time between phone and PC using your Google Account (Firebase Auth + Firestore).',
+    fbBadgeOff: 'Not Connected',
+    fbBadgeNeedCfg: 'Needs Config',
+    fbBadgeReady: 'Ready to Sign In',
+    fbBadgeSyncing: '⏳ Syncing...',
+    fbBadgeSynced: '☁️ Synced',
+    fbBadgeOffline: '⚡ Offline',
+    fbBadgeErr: '⚠ Sync Error',
+    fbLoginBtn: '🔑 Sign in with Google',
+    fbSyncBtn: '☁️ Sync Now',
+    fbLogoutBtn: 'Sign Out',
+    fbCfgToggle: '⚙️ Firebase Config Settings',
+    fbCfgLabel: 'Firebase Config (JSON / firebaseConfig)',
+    fbCfgSave: '💾 Save Config',
+    fbCfgClear: '🗑 Clear',
+    fbGuideTitle: 'Quick Firebase Setup (One-Time)',
+    fbCopyRules: '📋 Copy Firestore Rules',
+    fbNeedCfgAlert: 'Please enter your Firebase Config first (tap Firebase Config Settings).',
+    fbBadCfgAlert: 'Invalid config. Make sure it includes apiKey, authDomain, and projectId.',
+    fbCfgSavedToast: '✓ Firebase config saved',
+    fbCfgClearedToast: '✓ Firebase config cleared',
+    fbPulledToast: '☁️ Data updated from Google Account',
+    fbPushedToast: '☁️ Data synced to Google Cloud',
+    fbRulesCopiedToast: '✓ Firestore Rules copied',
+    fbSyncMetaTime: t => `Last cloud sync: ${t}`,
+    fbSyncMetaPending: 'Waiting for internet to sync to cloud...',
+    fbGuideHtml: '<li>Open <b>console.firebase.google.com</b> → create a free project &amp; register a Web App.</li><li>Enable <b>Authentication → Sign-in method → Google</b> and add <b>aminjerr.github.io</b> under <i>Authorized domains</i>.</li><li>Create a <b>Firestore Database</b> and apply the <i>Rules</i> below so each user only accesses their own data:</li>',
     saveSaved: '✓ Saved',
     saveSaving: '⏳ Saving...',
     saveFailed: '⚠ Save failed',
@@ -1145,6 +1263,7 @@ function normalizeStore(s){
   s.settings = st;
   s.weeks = s.weeks && typeof s.weeks === 'object' ? s.weeks : {};
   Object.keys(s.weeks).forEach(k => { s.weeks[k] = normWeek(s.weeks[k]); });
+  s.updatedAt = typeof s.updatedAt === 'number' ? s.updatedAt : 0;
   s.presets = Array.isArray(s.presets)
     ? s.presets.filter(x => x && typeof x === 'object' && (String(x.p || '').trim() || String(x.j || '').trim()))
       .map(x => ({p: String(x.p || ''), j: String(x.j || ''), v: String(x.v || ''), r: String(x.r || '')}))
@@ -1284,8 +1403,12 @@ function hasData(w){
     r.p.trim() || r.j.trim() || r.v.trim() || r.r.trim() ||
     r.h.some(x => String(x).trim()) || r.d.some(Boolean));
 }
-function save(immediate){
-  dirtySinceBoot = true;
+let booting = true;
+function save(immediate, fromCloud){
+  if (!fromCloud && !booting){
+    dirtySinceBoot = true;
+    store.updatedAt = Date.now();
+  }
   store.lastWeek = wk;
   Object.keys(store.weeks).forEach(k => {
     if (k !== wk && !hasData(store.weeks[k])) delete store.weeks[k];
@@ -1303,6 +1426,9 @@ function save(immediate){
     idbSave(store);
   } else {
     idbTimer = setTimeout(() => idbSave(store), 250);
+  }
+  if (!fromCloud && !booting && typeof scheduleCloudPush === 'function'){
+    scheduleCloudPush(!!immediate);
   }
 }
 
@@ -1426,6 +1552,20 @@ function applyLang(nextLang){
   $('btn-install').textContent = t.installShort;
   $('pwa-install-btn').textContent = t.installBtn;
   updatePwaUI();
+
+  $('lbl-sec-cloud').textContent = t.secCloud;
+  $('fb-desc').textContent = t.fbDesc;
+  $('fb-login-btn').textContent = t.fbLoginBtn;
+  $('fb-sync-btn').textContent = t.fbSyncBtn;
+  $('fb-logout-btn').textContent = t.fbLogoutBtn;
+  $('fb-cfg-toggle').textContent = t.fbCfgToggle;
+  $('lbl-fb-cfg').textContent = t.fbCfgLabel;
+  $('fb-cfg-save').textContent = t.fbCfgSave;
+  $('fb-cfg-clear').textContent = t.fbCfgClear;
+  $('lbl-fb-guide-title').textContent = t.fbGuideTitle;
+  $('fb-guide-steps').innerHTML = t.fbGuideHtml;
+  $('fb-copy-rules').textContent = t.fbCopyRules;
+  if (typeof updateCloudUI === 'function') updateCloudUI();
 }
 
 function applyTheme(t){
@@ -2450,14 +2590,24 @@ window.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !$('report-modal').hidden) closePreview();
 });
 
+function flushPendingSave(){
+  try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {}
+  idbSave(store);
+  if (typeof fbPendingPush !== 'undefined' && fbPendingPush && typeof pushToCloud === 'function'){
+    pushToCloud(false);
+  }
+}
+
 document.addEventListener('focusout', e => {
-  if (e.target && e.target.matches('input,select,textarea')) save(true);
+  if (e.target && e.target.matches('input[data-k],textarea[data-k],#company,#name,#pos,#dept,#docref')){
+    flushPendingSave();
+  }
 });
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden') save(true);
+  if (document.visibilityState === 'hidden') flushPendingSave();
 });
-window.addEventListener('pagehide', () => save(true));
-window.addEventListener('beforeunload', () => save(true));
+window.addEventListener('pagehide', flushPendingSave);
+window.addEventListener('beforeunload', flushPendingSave);
 
 $('clearw').addEventListener('click', () => {
   if (!confirm(L().clearConfirm(wk))) return;
@@ -2502,6 +2652,7 @@ $('impfile').addEventListener('change', async e => {
   }
   if (!confirm(L().impConfirm)) return;
   store = normalizeStore(data);
+  store.updatedAt = Date.now();
   wk = startWeek(store.lastWeek);
   fillProfile();
   goWeek(wk);
@@ -2591,6 +2742,349 @@ if ('serviceWorker' in navigator && isSecurePwaOrigin()){
   });
 }
 
+/* ---------- Firebase Auth (Google) & Cloud Firestore Sync ---------- */
+const FB_CFG_KEY = 'timesheet-perunding-fbcfg';
+const DEV_ID_KEY = 'timesheet-perunding-devid';
+const DEFAULT_FIREBASE_CONFIG = null; // Tampal objek firebaseConfig di sini jika mahu diprapasang untuk semua pengguna
+const FB_SDK_VER = '10.14.1';
+
+const DEVICE_ID = (() => {
+  try {
+    let id = localStorage.getItem(DEV_ID_KEY);
+    if (!id){
+      id = 'dev-' + Math.random().toString(36).slice(2, 10);
+      localStorage.setItem(DEV_ID_KEY, id);
+    }
+    return id;
+  } catch (e) { return 'dev-local'; }
+})();
+
+let fbSdk = null;
+let fbApp = null;
+let fbAuth = null;
+let fbDb = null;
+let fbUser = null;
+let fbUnsub = null;
+let fbSyncState = 'idle'; // idle | syncing | synced | offline | error
+let fbLastSyncAt = null;
+let fbLastErr = '';
+let fbPendingPush = false;
+let fbPushTimer = null;
+
+function parseFirebaseConfig(raw){
+  const txt = String(raw || '').trim();
+  if (!txt) return null;
+  try {
+    const obj = JSON.parse(txt);
+    if (obj && obj.apiKey && obj.authDomain && obj.projectId) return obj;
+  } catch (e) {}
+  const fields = ['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId','measurementId'];
+  const out = {};
+  fields.forEach(k => {
+    const m = txt.match(new RegExp(`["']?${k}["']?\\s*:\\s*["']([^"']+)["']`));
+    if (m) out[k] = m[1].trim();
+  });
+  return (out.apiKey && out.authDomain && out.projectId) ? out : null;
+}
+
+function getFirebaseConfig(){
+  if (DEFAULT_FIREBASE_CONFIG && DEFAULT_FIREBASE_CONFIG.apiKey) return DEFAULT_FIREBASE_CONFIG;
+  try {
+    const raw = localStorage.getItem(FB_CFG_KEY);
+    return raw ? parseFirebaseConfig(raw) : null;
+  } catch (e) { return null; }
+}
+
+function updateCloudUI(){
+  const t = L();
+  const badge = $('fb-status-badge');
+  const inBox = $('fb-signed-in');
+  const outBox = $('fb-signed-out');
+  const metaEl = $('fb-sync-meta');
+  if (!badge || !inBox || !outBox) return;
+
+  const cfg = getFirebaseConfig();
+  inBox.hidden = !fbUser;
+  outBox.hidden = !!fbUser;
+
+  if (!cfg){
+    badge.className = 'pwa-pill';
+    badge.textContent = t.fbBadgeNeedCfg;
+  } else if (!navigator.onLine){
+    badge.className = 'pwa-pill off';
+    badge.textContent = t.fbBadgeOffline;
+  } else if (!fbUser){
+    badge.className = 'pwa-pill';
+    badge.textContent = t.fbBadgeReady;
+  } else if (fbSyncState === 'syncing'){
+    badge.className = 'pwa-pill';
+    badge.textContent = t.fbBadgeSyncing;
+  } else if (fbSyncState === 'error'){
+    badge.className = 'pwa-pill off';
+    badge.textContent = t.fbBadgeErr;
+  } else if (fbSyncState === 'synced'){
+    badge.className = 'pwa-pill ok';
+    badge.textContent = t.fbBadgeSynced;
+  } else {
+    badge.className = 'pwa-pill';
+    badge.textContent = t.fbBadgeOff;
+  }
+
+  if (fbUser){
+    $('fb-uname').textContent = fbUser.displayName || 'Google User';
+    $('fb-uemail').textContent = fbUser.email || fbUser.uid;
+    const av = $('fb-avatar');
+    if (av){
+      av.innerHTML = fbUser.photoURL
+        ? `<img src="${esc(fbUser.photoURL)}" alt="">`
+        : esc((fbUser.displayName || fbUser.email || 'G')[0].toUpperCase());
+    }
+    if (metaEl){
+      if (fbLastErr){
+        metaEl.style.color = 'var(--danger)';
+        metaEl.textContent = fbLastErr;
+      } else if (!navigator.onLine && fbPendingPush){
+        metaEl.style.color = 'var(--muted)';
+        metaEl.textContent = t.fbSyncMetaPending;
+      } else if (fbLastSyncAt){
+        metaEl.style.color = 'var(--ok)';
+        metaEl.textContent = t.fbSyncMetaTime(formatTimeShort(fbLastSyncAt));
+      } else {
+        metaEl.textContent = '';
+      }
+    }
+  }
+}
+
+async function ensureFirebase(){
+  const cfg = getFirebaseConfig();
+  if (!cfg) return null;
+  if (fbApp && fbAuth && fbDb) return {app: fbApp, auth: fbAuth, db: fbDb, sdk: fbSdk};
+  const base = `https://www.gstatic.com/firebasejs/${FB_SDK_VER}`;
+  const [appMod, authMod, fsMod] = await Promise.all([
+    import(`${base}/firebase-app.js`),
+    import(`${base}/firebase-auth.js`),
+    import(`${base}/firebase-firestore.js`)
+  ]);
+  fbSdk = {app: appMod, auth: authMod, fs: fsMod};
+  fbApp = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(cfg);
+  fbAuth = authMod.getAuth(fbApp);
+  fbDb = fsMod.getFirestore(fbApp);
+
+  authMod.onAuthStateChanged(fbAuth, user => {
+    fbUser = user || null;
+    fbLastErr = '';
+    if (fbUnsub){ fbUnsub(); fbUnsub = null; }
+    if (fbUser){
+      startCloudListener();
+    } else {
+      fbSyncState = 'idle';
+      updateCloudUI();
+    }
+  });
+
+  try { await authMod.getRedirectResult(fbAuth); } catch (e) {}
+  return {app: fbApp, auth: fbAuth, db: fbDb, sdk: fbSdk};
+}
+
+function cleanStoreForCloud(){
+  const copy = normalizeStore(JSON.parse(JSON.stringify(store)));
+  copy.updatedAt = store.updatedAt || Date.now();
+  return copy;
+}
+
+async function pushToCloud(showNotify){
+  if (!fbUser || !fbDb || !fbSdk) return;
+  if (!navigator.onLine){
+    fbPendingPush = true;
+    fbSyncState = 'offline';
+    updateCloudUI();
+    return;
+  }
+  fbSyncState = 'syncing';
+  fbLastErr = '';
+  updateCloudUI();
+  try {
+    const ref = fbSdk.fs.doc(fbDb, 'users', fbUser.uid, 'app', 'timesheet');
+    const payload = {
+      updatedAt: store.updatedAt || Date.now(),
+      deviceId: DEVICE_ID,
+      store: cleanStoreForCloud()
+    };
+    await fbSdk.fs.setDoc(ref, payload);
+    fbPendingPush = false;
+    fbSyncState = 'synced';
+    fbLastSyncAt = new Date();
+    updateCloudUI();
+    if (showNotify) showToast(L().fbPushedToast);
+  } catch (err) {
+    fbSyncState = 'error';
+    fbPendingPush = true;
+    fbLastErr = err && err.message ? err.message : 'Firestore error';
+    updateCloudUI();
+  }
+}
+
+function scheduleCloudPush(immediate){
+  if (!fbUser) return;
+  fbPendingPush = true;
+  clearTimeout(fbPushTimer);
+  if (immediate){
+    pushToCloud(false);
+  } else {
+    fbPushTimer = setTimeout(() => pushToCloud(false), 1200);
+  }
+}
+
+function startCloudListener(){
+  if (!fbUser || !fbDb || !fbSdk) return;
+  const ref = fbSdk.fs.doc(fbDb, 'users', fbUser.uid, 'app', 'timesheet');
+  fbSyncState = 'syncing';
+  updateCloudUI();
+
+  fbUnsub = fbSdk.fs.onSnapshot(ref, snap => {
+    if (!snap.exists()){
+      if (!store.updatedAt) store.updatedAt = Date.now();
+      pushToCloud(false);
+      return;
+    }
+    const data = snap.data();
+    const remoteAt = (data && typeof data.updatedAt === 'number') ? data.updatedAt : 0;
+    const localAt = store.updatedAt || 0;
+    const hasLocalMeaningful = Object.keys(store.weeks || {}).some(k => hasData(store.weeks[k]))
+      || Object.values(store.profile || {}).some(v => String(v || '').trim());
+
+    if (remoteAt > localAt && data.store){
+      if (data.deviceId === DEVICE_ID && localAt > 0){
+        fbSyncState = 'synced';
+        fbLastSyncAt = new Date();
+        updateCloudUI();
+        return;
+      }
+      store = normalizeStore(data.store);
+      store.updatedAt = remoteAt;
+      wk = startWeek(store.lastWeek);
+      syncAllWeeksCalendar();
+      fillProfile();
+      save(true, true);
+      const calc = computeTotals();
+      updateHeader(calc);
+      updateDatalists();
+      renderCalendarUI();
+      if (activeTab === 'daily') renderDaily(calc);
+      else if (activeTab === 'projects') renderProjects(calc);
+      else if (activeTab === 'summary') renderSummary(calc);
+      buildPrintSheet(calc);
+      fbPendingPush = false;
+      fbSyncState = 'synced';
+      fbLastSyncAt = new Date();
+      updateCloudUI();
+      showToast(L().fbPulledToast);
+    } else if (localAt > remoteAt || (remoteAt === 0 && hasLocalMeaningful)){
+      pushToCloud(false);
+    } else {
+      fbSyncState = 'synced';
+      fbLastSyncAt = new Date();
+      updateCloudUI();
+    }
+  }, err => {
+    fbSyncState = 'error';
+    fbLastErr = err && err.message ? err.message : 'Listener error';
+    updateCloudUI();
+  });
+}
+
+$('fb-cfg-toggle').addEventListener('click', () => {
+  const box = $('fb-cfg-box');
+  box.hidden = !box.hidden;
+  if (!box.hidden){
+    try { $('fb-cfg-txt').value = localStorage.getItem(FB_CFG_KEY) || ''; } catch (e) {}
+  }
+});
+
+$('fb-cfg-save').addEventListener('click', async () => {
+  const raw = $('fb-cfg-txt').value;
+  const parsed = parseFirebaseConfig(raw);
+  const t = L();
+  if (!parsed){
+    alert(t.fbBadCfgAlert);
+    return;
+  }
+  try { localStorage.setItem(FB_CFG_KEY, JSON.stringify(parsed, null, 2)); } catch (e) {}
+  fbApp = null; fbAuth = null; fbDb = null;
+  $('fb-cfg-box').hidden = true;
+  updateCloudUI();
+  showToast(t.fbCfgSavedToast);
+  if (navigator.onLine){
+    try { await ensureFirebase(); } catch (e) {}
+  }
+});
+
+$('fb-cfg-clear').addEventListener('click', () => {
+  try { localStorage.removeItem(FB_CFG_KEY); } catch (e) {}
+  $('fb-cfg-txt').value = '';
+  if (fbUnsub){ fbUnsub(); fbUnsub = null; }
+  fbApp = null; fbAuth = null; fbDb = null; fbUser = null;
+  fbSyncState = 'idle';
+  updateCloudUI();
+  showToast(L().fbCfgClearedToast);
+});
+
+$('fb-copy-rules').addEventListener('click', async () => {
+  const txt = $('fb-rules-pre').textContent;
+  try {
+    await navigator.clipboard.writeText(txt);
+    showToast(L().fbRulesCopiedToast);
+  } catch (e) {}
+});
+
+$('fb-login-btn').addEventListener('click', async () => {
+  const t = L();
+  if (!getFirebaseConfig()){
+    $('fb-cfg-box').hidden = false;
+    alert(t.fbNeedCfgAlert);
+    return;
+  }
+  try {
+    const fb = await ensureFirebase();
+    if (!fb) return;
+    const provider = new fb.sdk.auth.GoogleAuthProvider();
+    provider.setCustomParameters({prompt: 'select_account'});
+    try {
+      await fb.sdk.auth.signInWithPopup(fb.auth, provider);
+    } catch (popErr) {
+      const code = popErr && popErr.code ? popErr.code : '';
+      if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment'){
+        await fb.sdk.auth.signInWithRedirect(fb.auth, provider);
+      } else {
+        throw popErr;
+      }
+    }
+  } catch (err) {
+    fbSyncState = 'error';
+    fbLastErr = err && err.message ? err.message : 'Sign-in failed';
+    updateCloudUI();
+    showToast(fbLastErr);
+  }
+});
+
+$('fb-sync-btn').addEventListener('click', async () => {
+  if (!fbUser) return;
+  if (!store.updatedAt) store.updatedAt = Date.now();
+  await pushToCloud(true);
+});
+
+$('fb-logout-btn').addEventListener('click', async () => {
+  if (!fbAuth || !fbSdk) return;
+  try { await fbSdk.auth.signOut(fbAuth); } catch (e) {}
+});
+
+window.addEventListener('online', () => {
+  updateCloudUI();
+  if (fbUser && fbPendingPush) pushToCloud(false);
+});
+window.addEventListener('offline', updateCloudUI);
+
 /* ---------- mula ---------- */
 const hadLocalData = (() => {
   try { return !!(localStorage.getItem(KEY) || localStorage.getItem(OLD_KEY) || localStorage.getItem(OLDEST_KEY)); } catch (e) { return false; }
@@ -2601,7 +3095,12 @@ try { applyTheme(localStorage.getItem(THEME_KEY) || 'auto'); } catch (e) { apply
 fillProfile();
 W();
 renderAll();
+booting = false;
 dirtySinceBoot = false;
+if (getFirebaseConfig() && navigator.onLine){
+  ensureFirebase().catch(() => {});
+}
+updateCloudUI();
 
 if (!hadLocalData){
   idbLoad().then(backup => {
