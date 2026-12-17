@@ -206,11 +206,44 @@ select option{background:var(--card);color:var(--ink)}
 .nav-item.active{color:var(--head)}
 .nav-item.active .ico{transform:scale(1.08)}
 
-/* Status PWA */
+/* Status PWA & Autosave */
 .pwa-note{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.45}
 .pwa-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--head)}
 .pwa-pill.ok{background:rgba(21,128,61,.14);color:var(--ok)}
 .pwa-pill.off{background:rgba(220,38,38,.14);color:var(--danger)}
+.save-pill{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:600;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.16);color:var(--head-ink);vertical-align:middle;margin-left:6px;letter-spacing:0;transition:background-color .2s}
+.save-pill.saving{background:rgba(251,191,36,.32)}
+.save-pill.err{background:rgba(220,38,38,.75)}
+
+/* Gaya Bersama Helaian Laporan A4 Landskap (Pratonton & Cetak) */
+.sheet-wrap{font-family:Arial,Helvetica,sans-serif;font-size:10px;color:#000}
+.sheet-wrap h1{font-size:14px;margin:0;text-align:center}
+.sheet-wrap h2{font-size:12px;margin:0 0 6px;text-align:center;letter-spacing:3px}
+.p-head{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 12px;margin:4px 0 6px;font-size:10px}
+.p-head div b{display:block;font-size:9px;text-transform:uppercase}
+table.ptbl{border-collapse:collapse;width:100%;table-layout:fixed}
+table.ptbl th,table.ptbl td{border:1px solid #000;padding:1px 3px;text-align:center;vertical-align:middle;line-height:1.15;overflow-wrap:anywhere;color:#000}
+table.ptbl th{background:#ddd;font-size:10px;font-weight:bold}
+table.ptbl th small{display:block;font-weight:normal;font-size:9px}
+table.ptbl tr.tot td{font-weight:bold}
+table.ptbl td.tl{text-align:left}
+table.ptbl td.lvcell{font-weight:bold;font-size:12px;letter-spacing:2px}
+.p-note{font-size:9px;margin-top:4px}
+.p-legtitle{margin-top:6px;font-weight:bold;text-align:center;font-size:10px}
+.p-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 12px;margin-top:2px;font-size:9px;text-align:center}
+.p-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px;font-size:9px}
+.p-sign{text-align:center;width:200px}
+.p-sign div{border-top:1px solid #000;margin-top:18px;padding-top:3px}
+
+/* Modal Pratonton Laporan */
+.report-modal{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.92);display:flex;flex-direction:column}
+.rm-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;background:var(--head);color:var(--head-ink);box-shadow:0 2px 10px rgba(0,0,0,.25);flex-wrap:wrap}
+.rm-title{font-size:14px;font-weight:700;white-space:nowrap}
+.rm-ctrls{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.rm-zoom{font-size:11px;font-weight:700;min-width:38px;text-align:center;opacity:.95}
+.rm-stage{flex:1;overflow:auto;padding:12px;-webkit-overflow-scrolling:touch;display:flex;justify-content:center;align-items:flex-start}
+.rm-scaler{position:relative;flex-shrink:0}
+.preview-paper{width:1050px;background:#fff;padding:18px 22px;border-radius:4px;box-shadow:0 12px 32px rgba(0,0,0,.45);transform-origin:top left}
 
 /* Kawasan Cetak A4 Landskap (Tersembunyi di skrin) */
 .print-sheet{display:none}
@@ -219,25 +252,8 @@ select option{background:var(--card);color:var(--ink)}
   @page{size:A4 landscape;margin:5mm}
   :root,:root[data-theme]{color-scheme:light;--card:#fff;--ink:#000;--line:#000;--head:#ddd;--head-ink:#000;--input:#000;--tot:#fff;--wk:#fff;--bg:#fff;--muted:#000;--row-alt:transparent;--hover:transparent;--accent-soft:transparent;--shadow:none}
   body{background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:10px}
-  .app,.bnav{display:none!important}
+  .app,.bnav,.report-modal{display:none!important}
   .print-sheet{display:block!important;zoom:.9}
-  .print-sheet h1{font-size:14px;margin:0;text-align:center}
-  .print-sheet h2{font-size:12px;margin:0 0 6px;text-align:center;letter-spacing:3px}
-  .p-head{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 12px;margin:4px 0 6px;font-size:10px}
-  .p-head div b{display:block;font-size:9px;text-transform:uppercase}
-  table.ptbl{border-collapse:collapse;width:100%;table-layout:fixed}
-  table.ptbl th,table.ptbl td{border:1px solid #000;padding:1px 3px;text-align:center;vertical-align:middle;line-height:1.15;overflow-wrap:anywhere}
-  table.ptbl th{background:#ddd;font-size:10px;font-weight:bold}
-  table.ptbl th small{display:block;font-weight:normal;font-size:9px}
-  table.ptbl tr.tot td{font-weight:bold}
-  table.ptbl td.tl{text-align:left}
-  table.ptbl td.lvcell{font-weight:bold;font-size:12px;letter-spacing:2px}
-  .p-note{font-size:9px;margin-top:4px}
-  .p-legtitle{margin-top:6px;font-weight:bold;text-align:center;font-size:10px}
-  .p-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 12px;margin-top:2px;font-size:9px;text-align:center}
-  .p-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px;font-size:9px}
-  .p-sign{text-align:center;width:200px}
-  .p-sign div{border-top:1px solid #000;margin-top:18px;padding-top:3px}
 }
 </style>
 </head>
@@ -249,13 +265,13 @@ select option{background:var(--card);color:var(--ink)}
     <div class="top-row">
       <div class="brand">
         <div class="brand-sub" id="top-company">NAMA SYARIKAT</div>
-        <div class="brand-title">TIME SHEET <span id="top-user" style="font-weight:400;font-size:13px;opacity:.9"></span></div>
+        <div class="brand-title">TIME SHEET <span id="top-user" style="font-weight:400;font-size:13px;opacity:.9"></span><span class="save-pill" id="save-badge">✓ Disimpan</span></div>
       </div>
       <div class="top-actions">
         <button class="icon-btn" id="btn-install" type="button" hidden>📲 Pasang</button>
         <button class="icon-btn" id="btn-lang" type="button" aria-label="Tukar bahasa">🌐 EN</button>
         <button class="icon-btn" id="btn-today" type="button">Hari Ini</button>
-        <button class="icon-btn" id="btn-pdf-top" type="button">PDF</button>
+        <button class="icon-btn" id="btn-pdf-top" type="button">📄 Laporan</button>
       </div>
     </div>
 
@@ -331,9 +347,13 @@ select option{background:var(--card);color:var(--ink)}
           <button id="impbtn" class="btn btn-sec" type="button">⬆ Import JSON</button>
           <input type="file" id="impfile" accept="application/json,.json" hidden>
         </div>
-        <button id="pdfbtn" class="btn btn-primary" type="button" style="margin-bottom:8px">🖨 Simpan / Cetak PDF (A4 Landskap)</button>
+        <div class="btn-grid" style="margin-bottom:8px">
+          <button id="prevbtn" class="btn btn-sec" type="button">👁 Pratonton Laporan</button>
+          <button id="pdfbtn" class="btn btn-primary" type="button">🖨 Cetak / PDF</button>
+        </div>
         <button id="clearw" class="btn btn-danger" type="button">🗑 Kosongkan Data Minggu Ini</button>
-        <p id="lbl-autosave" style="font-size:11px;color:var(--muted);margin:10px 0 0;text-align:center">Data disimpan automatik dalam pelayar telefon anda dan serasi dengan versi desktop.</p>
+        <p id="save-detail" style="font-size:11px;font-weight:600;color:var(--ok);margin:10px 0 4px;text-align:center"></p>
+        <p id="lbl-autosave" style="font-size:11px;color:var(--muted);margin:0;text-align:center">Data disimpan automatik dalam pelayar telefon anda dan serasi dengan versi desktop.</p>
       </div>
 
       <div class="card" id="pwa-card">
@@ -356,8 +376,28 @@ select option{background:var(--card);color:var(--ink)}
   <button class="nav-item" data-tab="settings" type="button"><span class="ico">⚙️</span><span id="nav-settings">Profil</span></button>
 </nav>
 
+<!-- Modal Pratonton Laporan A4 Landskap -->
+<div class="report-modal" id="report-modal" hidden role="dialog" aria-modal="true" aria-labelledby="rm-title">
+  <div class="rm-bar">
+    <span class="rm-title" id="rm-title">Pratonton Laporan (A4)</span>
+    <div class="rm-ctrls">
+      <button class="icon-btn" id="rm-zout" type="button" aria-label="Zum keluar">−</button>
+      <span class="rm-zoom" id="rm-zoom-lbl">100%</span>
+      <button class="icon-btn" id="rm-zin" type="button" aria-label="Zum masuk">+</button>
+      <button class="icon-btn" id="rm-zfit" type="button">Muat</button>
+      <button class="icon-btn" id="rm-print" type="button">🖨 PDF</button>
+      <button class="icon-btn" id="rm-close" type="button" aria-label="Tutup">✕</button>
+    </div>
+  </div>
+  <div class="rm-stage" id="rm-stage">
+    <div class="rm-scaler" id="rm-scaler">
+      <div class="preview-paper sheet-wrap" id="preview-paper"></div>
+    </div>
+  </div>
+</div>
+
 <!-- Templat Cetak A4 Landskap -->
-<div class="print-sheet" id="print-sheet"></div>
+<div class="print-sheet sheet-wrap" id="print-sheet"></div>
 
 <script>
 const KEY = 'timesheet-perunding-v4';
@@ -440,7 +480,18 @@ const I18N = {
     tapEdit: 'Ketik untuk edit',
     leavePrefix: 'Cuti',
     legendTitle: 'Legend of Duties',
-    pdfBtn: '🖨 Simpan sebagai PDF (A4 Landskap)',
+    pdfBtn: '🖨 Cetak / PDF',
+    previewBtn: '👁 Pratonton Laporan',
+    previewSummaryBtn: '👁 Pratonton & Cetak Laporan (A4 Landskap)',
+    topReportBtn: '📄 Laporan',
+    rmTitle: 'Pratonton Laporan (A4 Landskap)',
+    rmFit: 'Muat',
+    rmPrint: '🖨 Simpan PDF',
+    saveSaved: '✓ Disimpan',
+    saveSaving: '⏳ Menyimpan...',
+    saveFailed: '⚠ Gagal simpan',
+    saveDetail: (time, count) => `Disimpan automatik pada ${time} · ${count} minggu disimpan (localStorage + IndexedDB)`,
+    saveErrDetail: 'Amaran: Ruang storan pelayar penuh atau disekat. Sila eksport JSON sebagai sandaran.',
     secProfile: 'Maklumat Staf & Syarikat',
     lblCompany: 'Nama Syarikat', phCompany: 'Contoh: Perunding ABC Sdn Bhd',
     lblName: 'Nama Penuh', phName: 'Nama anda',
@@ -544,7 +595,18 @@ const I18N = {
     tapEdit: 'Tap to edit',
     leavePrefix: 'Leave',
     legendTitle: 'Legend of Duties',
-    pdfBtn: '🖨 Save as PDF (A4 Landscape)',
+    pdfBtn: '🖨 Print / PDF',
+    previewBtn: '👁 Preview Report',
+    previewSummaryBtn: '👁 Preview & Print Report (A4 Landscape)',
+    topReportBtn: '📄 Report',
+    rmTitle: 'Report Preview (A4 Landscape)',
+    rmFit: 'Fit',
+    rmPrint: '🖨 Save PDF',
+    saveSaved: '✓ Saved',
+    saveSaving: '⏳ Saving...',
+    saveFailed: '⚠ Save failed',
+    saveDetail: (time, count) => `Auto-saved at ${time} · ${count} week(s) stored (localStorage + IndexedDB)`,
+    saveErrDetail: 'Warning: Browser storage is full or blocked. Please export JSON as backup.',
     secProfile: 'Staff & Company Info',
     lblCompany: 'Company Name', phCompany: 'Example: ABC Consultants Sdn Bhd',
     lblName: 'Full Name', phName: 'Your name',
@@ -667,11 +729,79 @@ function loadStore(){
   return normalizeStore({});
 }
 
+const IDB_NAME = 'timesheet-perunding-db';
+const IDB_STORE = 'kv';
 let store = loadStore();
 let wk = startWeek(store.lastWeek);
 let activeTab = 'daily';
 let activeDay = (wk === todayMonday()) ? todayDayIndex() : 0;
 let expandedProj = 0;
+let dirtySinceBoot = false;
+let lastSavedAt = null;
+let saveOk = true;
+let idbTimer = null;
+
+function openIdb(){
+  return new Promise((resolve, reject) => {
+    if (!('indexedDB' in window)) return reject(new Error('no-idb'));
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function idbSave(data){
+  try {
+    const db = await openIdb();
+    const tx = db.transaction(IDB_STORE, 'readwrite');
+    tx.objectStore(IDB_STORE).put(JSON.stringify(data), KEY);
+    await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = rej; });
+    db.close();
+  } catch (e) {}
+}
+async function idbLoad(){
+  try {
+    const db = await openIdb();
+    const tx = db.transaction(IDB_STORE, 'readonly');
+    const req = tx.objectStore(IDB_STORE).get(KEY);
+    const raw = await new Promise((res, rej) => { req.onsuccess = () => res(req.result); req.onerror = rej; });
+    db.close();
+    return raw ? normalizeStore(JSON.parse(raw)) : null;
+  } catch (e) { return null; }
+}
+function formatTimeShort(d){
+  return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+}
+function updateSaveUI(saving){
+  const t = L();
+  const badge = $('save-badge');
+  const detail = $('save-detail');
+  if (badge){
+    if (!saveOk){
+      badge.className = 'save-pill err';
+      badge.textContent = t.saveFailed;
+    } else if (saving){
+      badge.className = 'save-pill saving';
+      badge.textContent = t.saveSaving;
+    } else {
+      badge.className = 'save-pill';
+      badge.textContent = t.saveSaved;
+    }
+  }
+  if (detail){
+    const savedWeeks = Object.keys(store.weeks).filter(k => hasData(store.weeks[k])).length;
+    if (!saveOk){
+      detail.style.color = 'var(--danger)';
+      detail.textContent = t.saveErrDetail;
+    } else if (lastSavedAt){
+      detail.style.color = 'var(--ok)';
+      detail.textContent = t.saveDetail(formatTimeShort(lastSavedAt), savedWeeks);
+    }
+  }
+}
 
 function W(){
   if (!store.weeks[wk]) store.weeks[wk] = blankWeek();
@@ -682,12 +812,26 @@ function hasData(w){
     r.p.trim() || r.j.trim() || r.v.trim() || r.r.trim() ||
     r.h.some(x => String(x).trim()) || r.d.some(Boolean));
 }
-function save(){
+function save(immediate){
+  dirtySinceBoot = true;
   store.lastWeek = wk;
   Object.keys(store.weeks).forEach(k => {
     if (k !== wk && !hasData(store.weeks[k])) delete store.weeks[k];
   });
-  try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {}
+  try {
+    localStorage.setItem(KEY, JSON.stringify(store));
+    saveOk = true;
+    lastSavedAt = new Date();
+  } catch (e) {
+    saveOk = false;
+  }
+  updateSaveUI(false);
+  clearTimeout(idbTimer);
+  if (immediate){
+    idbSave(store);
+  } else {
+    idbTimer = setTimeout(() => idbSave(store), 250);
+  }
 }
 
 /* ---------- pengiraan ---------- */
@@ -784,9 +928,15 @@ function applyLang(nextLang){
   $('lbl-sec-data').textContent = t.secData;
   $('expbtn').textContent = t.expBtn;
   $('impbtn').textContent = t.impBtn;
+  $('prevbtn').textContent = t.previewBtn;
   $('pdfbtn').textContent = t.pdfBtn;
+  $('btn-pdf-top').textContent = t.topReportBtn;
+  $('rm-title').textContent = t.rmTitle;
+  $('rm-zfit').textContent = t.rmFit;
+  $('rm-print').textContent = t.rmPrint;
   $('clearw').textContent = t.clearBtn;
   $('lbl-autosave').textContent = t.autosaveNote;
+  updateSaveUI(false);
 
   $('lbl-sec-pwa').textContent = t.secPwa;
   $('btn-install').textContent = t.installShort;
@@ -961,11 +1111,11 @@ function renderSummary(calc){
     + t.dutyOpts.slice(1).map(o => `<div class="leg-item"><b>${o[0]}</b><span>${o[1].slice(4)}</span></div>`).join('')
     + `</div></div>`;
 
-  html += `<button type="button" class="btn btn-primary" data-act="print">${t.pdfBtn}</button>`;
+  html += `<button type="button" class="btn btn-primary" data-act="preview">${t.previewSummaryBtn}</button>`;
   $('tab-summary').innerHTML = html;
 }
 
-/* ---------- bina jadual cetak A4 ---------- */
+/* ---------- bina jadual cetak & pratonton A4 ---------- */
 function buildPrintSheet(calc){
   const w = W(), n = w.rows.length, p = store.profile, t = L();
   let h = `<h1>${esc(p.company || '')}</h1><h2>TIME SHEET</h2>`
@@ -1025,6 +1175,46 @@ function buildPrintSheet(calc){
     + `<div class="p-foot"><div>Doc. Ref.: ${esc(p.docref || '-')} &nbsp;&nbsp; Rev. No.: 0</div><div class="p-sign"><div>${t.printApproved}</div></div></div>`;
 
   $('print-sheet').innerHTML = h;
+  if (!$('report-modal').hidden){
+    $('preview-paper').innerHTML = h;
+    layoutPreview();
+  }
+}
+
+/* ---------- modal pratonton laporan ---------- */
+let previewZoom = 'fit';
+
+function getCurrentPreviewScale(){
+  const stage = $('rm-stage');
+  const avail = Math.max(240, (stage ? stage.clientWidth : window.innerWidth) - 24);
+  const fit = Math.min(1, avail / 1050);
+  return previewZoom === 'fit' ? fit : previewZoom;
+}
+
+function layoutPreview(){
+  const modal = $('report-modal');
+  const paper = $('preview-paper');
+  const scaler = $('rm-scaler');
+  if (!modal || modal.hidden || !paper || !scaler) return;
+  const scale = getCurrentPreviewScale();
+  paper.style.transform = `scale(${scale})`;
+  scaler.style.width = Math.ceil(1050 * scale) + 'px';
+  scaler.style.height = Math.ceil(paper.scrollHeight * scale) + 'px';
+  $('rm-zoom-lbl').textContent = Math.round(scale * 100) + '%';
+}
+
+function openPreview(){
+  buildPrintSheet(computeTotals());
+  $('preview-paper').innerHTML = $('print-sheet').innerHTML;
+  previewZoom = 'fit';
+  $('report-modal').hidden = false;
+  document.body.style.overflow = 'hidden';
+  requestAnimationFrame(layoutPreview);
+}
+
+function closePreview(){
+  $('report-modal').hidden = true;
+  document.body.style.overflow = '';
 }
 
 /* ---------- kemas kini tanpa memusnahkan fokus input ---------- */
@@ -1162,6 +1352,8 @@ document.addEventListener('click', e => {
       W().rows.push(blankRow());
       expandedProj = W().rows.length - 1;
       renderAll();
+    } else if (act.dataset.act === 'preview'){
+      openPreview();
     } else if (act.dataset.act === 'print'){
       window.print();
     }
@@ -1226,8 +1418,38 @@ $('wk-jump').addEventListener('click', () => {
   setTimeout(() => $('wk').focus(), 50);
 });
 
-$('btn-pdf-top').addEventListener('click', () => window.print());
+$('btn-pdf-top').addEventListener('click', openPreview);
+$('prevbtn').addEventListener('click', openPreview);
 $('pdfbtn').addEventListener('click', () => window.print());
+$('rm-close').addEventListener('click', closePreview);
+$('rm-print').addEventListener('click', () => window.print());
+$('rm-zfit').addEventListener('click', () => { previewZoom = 'fit'; layoutPreview(); });
+$('rm-zin').addEventListener('click', () => {
+  previewZoom = Math.min(1.6, Math.round((getCurrentPreviewScale() + 0.15) * 100) / 100);
+  layoutPreview();
+});
+$('rm-zout').addEventListener('click', () => {
+  previewZoom = Math.max(0.3, Math.round((getCurrentPreviewScale() - 0.15) * 100) / 100);
+  layoutPreview();
+});
+$('rm-stage').addEventListener('click', e => {
+  if (e.target === $('rm-stage')) closePreview();
+});
+window.addEventListener('resize', () => {
+  if (!$('report-modal').hidden) layoutPreview();
+});
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('report-modal').hidden) closePreview();
+});
+
+document.addEventListener('focusout', e => {
+  if (e.target && e.target.matches('input,select,textarea')) save(true);
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') save(true);
+});
+window.addEventListener('pagehide', () => save(true));
+window.addEventListener('beforeunload', () => save(true));
 
 $('clearw').addEventListener('click', () => {
   if (!confirm(L().clearConfirm(wk))) return;
@@ -1362,11 +1584,32 @@ if ('serviceWorker' in navigator && isSecurePwaOrigin()){
 }
 
 /* ---------- mula ---------- */
+const hadLocalData = (() => {
+  try { return !!(localStorage.getItem(KEY) || localStorage.getItem(OLD_KEY) || localStorage.getItem(OLDEST_KEY)); } catch (e) { return false; }
+})();
+
 try { applyLang(localStorage.getItem(LANG_KEY) || 'ms'); } catch (e) { applyLang('ms'); }
 try { applyTheme(localStorage.getItem(THEME_KEY) || 'auto'); } catch (e) { applyTheme('auto'); }
 fillProfile();
 W();
 renderAll();
+dirtySinceBoot = false;
+
+if (!hadLocalData){
+  idbLoad().then(backup => {
+    if (!backup || dirtySinceBoot) return;
+    const hasBackup = Object.keys(backup.weeks || {}).some(k => hasData(backup.weeks[k]))
+      || Object.values(backup.profile || {}).some(v => String(v || '').trim());
+    if (!hasBackup) return;
+    store = backup;
+    wk = startWeek(store.lastWeek);
+    fillProfile();
+    goWeek(wk);
+  });
+}
+if (navigator.storage && navigator.storage.persist){
+  navigator.storage.persist().catch(() => {});
+}
 </script>
 </body>
 </html>
