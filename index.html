@@ -134,7 +134,8 @@
 :root[data-theme="liquid-glass"] .proj-entry,
 :root[data-theme="liquid-glass"] .dpill,
 :root[data-theme="liquid-glass"] .day-tot-card,
-:root[data-theme="liquid-glass"] .warn{
+:root[data-theme="liquid-glass"] .warn,
+:root[data-theme="liquid-glass"] .qf-btn{
   backdrop-filter:blur(20px) saturate(180%);
   -webkit-backdrop-filter:blur(20px) saturate(180%);
   border-radius:20px;
@@ -280,6 +281,20 @@ select option{background:var(--card);color:var(--ink)}
 .chip{background:var(--row-alt);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer}
 .chip:active{transform:scale(.95)}
 .chip.on{background:var(--head);color:var(--head-ink);border-color:var(--head)}
+
+/* Auto Key-In & Isi Pantas */
+.qf-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.qf-btn{flex:1 1 auto;background:var(--card);border:1px solid var(--line);color:var(--head);border-radius:11px;padding:8px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;box-shadow:var(--shadow);white-space:nowrap}
+.qf-btn:active{transform:scale(.97)}
+.preset-box{margin-bottom:12px;padding:9px 10px;border-radius:11px;background:var(--accent-soft);border:1px dashed var(--head)}
+.preset-lbl{font-size:11px;font-weight:700;color:var(--head);text-transform:uppercase;letter-spacing:.3px}
+.preset-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.preset-chip{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;max-width:100%}
+.preset-chip:active{transform:scale(.96)}
+.preset-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:210px}
+.preset-del{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--row-alt);color:var(--muted);font-size:11px;line-height:1;margin-left:2px}
+.toast{position:fixed;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 18px);left:50%;transform:translateX(-50%) translateY(8px);z-index:70;background:var(--head);color:var(--head-ink);padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);pointer-events:none;opacity:0;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* Butang */
 .btn{font:inherit;font-size:14px;font-weight:700;border-radius:12px;padding:12px 14px;cursor:pointer;border:none;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:opacity .15s,transform .1s}
@@ -526,6 +541,13 @@ table.ptbl td.lvcell{font-weight:bold;font-size:12px;letter-spacing:2px}
 <!-- Templat Cetak A4 Landskap -->
 <div class="print-sheet sheet-wrap" id="print-sheet"></div>
 
+<!-- Cadangan Autocomplete & Toast -->
+<datalist id="dl-proj"></datalist>
+<datalist id="dl-job"></datalist>
+<datalist id="dl-appr"></datalist>
+<datalist id="dl-rem"></datalist>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
 const KEY = 'timesheet-perunding-v4';
 const OLD_KEY = 'timesheet-perunding-v3';
@@ -615,6 +637,23 @@ const I18N = {
     rmFit: 'Muat',
     rmPrint: '🖨 Simpan PDF',
     rmHint: 'Ketik 2× atau cubit untuk zum · Leret jari kiri/kanan untuk lihat',
+    qfCopyPrevDay: '📋 Salin Hari Sebelum',
+    qfFillWeekdays: '🔁 Ulang Isnin–Jumaat',
+    qfLoadPrevWeek: '📥 Salin Projek Minggu Lepas',
+    autoFillTitle: '⚡ Auto Isi Projek Tersimpan (ketik untuk isi):',
+    savePresetBtn: '⭐ Simpan Auto',
+    presetSavedToast: name => `⭐ "${name}" disimpan untuk auto key-in`,
+    presetNeedName: 'Sila isi Nama Projek atau Job Number dahulu.',
+    presetAppliedToast: name => `✓ Auto isi: ${name}`,
+    copyDayNone: 'Tiada rekod jam hari sebelumnya untuk disalin.',
+    copyDayConfirm: src => `Gantikan jam hari ini dengan data daripada ${src}?`,
+    copyDayToast: src => `✓ Disalin daripada ${src}`,
+    fillWkNone: 'Masukkan sekurang-kurangnya 1 jam atau tugas pada hari ini dahulu.',
+    fillWkConfirm: 'Isi/gantikan jam untuk semua hari bekerja (Isnin–Jumaat)?',
+    fillWkToast: n => `✓ Diulang ke ${n} hari bekerja`,
+    copyWkNone: 'Tiada senarai projek dalam minggu lain untuk disalin.',
+    copyWkConfirm: w => `Salin senarai projek daripada minggu ${w}?`,
+    copyWkToast: (n, w) => `✓ ${n} projek disalin daripada minggu ${w}`,
     saveSaved: '✓ Disimpan',
     saveSaving: '⏳ Menyimpan...',
     saveFailed: '⚠ Gagal simpan',
@@ -732,6 +771,23 @@ const I18N = {
     rmFit: 'Fit',
     rmPrint: '🖨 Save PDF',
     rmHint: 'Double-tap or pinch to zoom · Slide left/right to pan',
+    qfCopyPrevDay: '📋 Copy Prev Day',
+    qfFillWeekdays: '🔁 Repeat Mon–Fri',
+    qfLoadPrevWeek: '📥 Copy Last Week Projects',
+    autoFillTitle: '⚡ Auto-Fill Saved Projects (tap to fill):',
+    savePresetBtn: '⭐ Save Auto-Fill',
+    presetSavedToast: name => `⭐ "${name}" saved for auto key-in`,
+    presetNeedName: 'Please enter a Project Name or Job Number first.',
+    presetAppliedToast: name => `✓ Auto-filled: ${name}`,
+    copyDayNone: 'No previous day hours found to copy.',
+    copyDayConfirm: src => `Replace today's hours with data from ${src}?`,
+    copyDayToast: src => `✓ Copied from ${src}`,
+    fillWkNone: 'Enter at least 1 hour or duty on this day first.',
+    fillWkConfirm: 'Fill/replace hours for all weekdays (Mon–Fri)?',
+    fillWkToast: n => `✓ Repeated across ${n} weekday(s)`,
+    copyWkNone: 'No saved project list found in another week.',
+    copyWkConfirm: w => `Copy project list from week ${w}?`,
+    copyWkToast: (n, w) => `✓ ${n} project(s) copied from week ${w}`,
     saveSaved: '✓ Saved',
     saveSaving: '⏳ Saving...',
     saveFailed: '⚠ Save failed',
@@ -838,6 +894,10 @@ function normalizeStore(s){
   s.profile = Object.assign(defaultProfile(), s.profile || {});
   s.weeks = s.weeks && typeof s.weeks === 'object' ? s.weeks : {};
   Object.keys(s.weeks).forEach(k => { s.weeks[k] = normWeek(s.weeks[k]); });
+  s.presets = Array.isArray(s.presets)
+    ? s.presets.filter(x => x && typeof x === 'object' && (String(x.p || '').trim() || String(x.j || '').trim()))
+      .map(x => ({p: String(x.p || ''), j: String(x.j || ''), v: String(x.v || ''), r: String(x.r || '')}))
+    : [];
   return s;
 }
 
@@ -1117,6 +1177,219 @@ function leaveOptLabel(code){
   return code === 'OFF' ? 'OFF DAY' : code;
 }
 
+/* ---------- Auto Key-In: templat, salin & autocomplete ---------- */
+let toastTimer = null;
+function showToast(msg){
+  const el = $('toast');
+  if (!el || !msg) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+function collectProjectMemory(){
+  const pairs = [];
+  const seenPairs = new Set();
+  const projNames = new Set();
+  const jobNos = new Set();
+  const approvers = new Set();
+  const remarks = new Set();
+
+  const pushEntry = (item, pinned, presetIdx) => {
+    const p = (item.p || '').trim();
+    const j = (item.j || '').trim();
+    const v = (item.v || '').trim();
+    const r = (item.r || '').trim();
+    if (p) projNames.add(p);
+    if (j) jobNos.add(j);
+    if (v) approvers.add(v);
+    if (r) remarks.add(r);
+    if (!p && !j) return;
+    const key = p.toLowerCase() + '|' + j.toLowerCase();
+    if (seenPairs.has(key)) return;
+    seenPairs.add(key);
+    pairs.push({p, j, v, r, pinned, presetIdx});
+  };
+
+  (store.presets || []).forEach((pr, idx) => pushEntry(pr, true, idx));
+  const weekKeys = Object.keys(store.weeks || {}).sort().reverse();
+  weekKeys.forEach(k => {
+    const w = store.weeks[k];
+    if (!w || !Array.isArray(w.rows)) return;
+    w.rows.forEach(row => pushEntry(row, false, -1));
+  });
+
+  return {
+    pairs: pairs.slice(0, 16),
+    projNames: [...projNames].slice(0, 40),
+    jobNos: [...jobNos].slice(0, 40),
+    approvers: [...approvers].slice(0, 25),
+    remarks: [...remarks].slice(0, 25)
+  };
+}
+
+function updateDatalists(){
+  const mem = collectProjectMemory();
+  const fill = (id, arr) => {
+    const el = $(id);
+    if (el) el.innerHTML = arr.map(v => `<option value="${esc(v)}">`).join('');
+  };
+  fill('dl-proj', mem.projNames);
+  fill('dl-job', mem.jobNos);
+  fill('dl-appr', mem.approvers);
+  fill('dl-rem', mem.remarks);
+}
+
+function findPrevWeekWithProjects(){
+  const keys = Object.keys(store.weeks || {}).filter(k => k !== wk);
+  const older = keys.filter(k => k < wk).sort().reverse();
+  const newer = keys.filter(k => k > wk).sort();
+  for (const k of [...older, ...newer]){
+    const w = store.weeks[k];
+    if (w && w.rows && w.rows.some(r => (r.p || '').trim() || (r.j || '').trim())) return k;
+  }
+  return null;
+}
+
+function copyPrevDay(){
+  const w = W(), j = activeDay, t = L();
+  let srcWeek = w, srcDay = -1, srcLabel = '';
+
+  for (let d = j - 1; d >= 0; d--){
+    if (!isFull(d) && w.rows.some(r => String(r.h[d] || '').trim() || r.d[d])){
+      srcDay = d;
+      srcLabel = t.days[d];
+      break;
+    }
+  }
+  if (srcDay < 0){
+    const prevWeeks = Object.keys(store.weeks || {}).filter(k => k < wk).sort().reverse();
+    for (const k of prevWeeks){
+      const pw = store.weeks[k];
+      if (!pw || !pw.rows) continue;
+      for (const d of [4, 3, 2, 1, 0, 6, 5]){
+        const full = !!pw.leave[d] && pw.leaveDur[d] === '1';
+        if (!full && pw.rows.some(r => String(r.h[d] || '').trim() || r.d[d])){
+          srcWeek = pw;
+          srcDay = d;
+          srcLabel = `${t.days[d]} (${k})`;
+          break;
+        }
+      }
+      if (srcDay >= 0) break;
+    }
+  }
+
+  if (srcDay < 0){
+    showToast(t.copyDayNone);
+    return;
+  }
+  const hasExisting = w.rows.some(r => String(r.h[j] || '').trim() || r.d[j]);
+  if (hasExisting && !confirm(t.copyDayConfirm(srcLabel))) return;
+
+  while (w.rows.length < srcWeek.rows.length) w.rows.push(blankRow());
+  w.rows.forEach((r, idx) => {
+    const sr = srcWeek.rows[idx];
+    r.h[j] = sr ? (sr.h[srcDay] || '') : '';
+    r.d[j] = sr ? (sr.d[srcDay] || '') : '';
+    if (srcWeek !== w && sr){
+      if (!(r.p || '').trim() && sr.p) r.p = sr.p;
+      if (!(r.j || '').trim() && sr.j) r.j = sr.j;
+      if (!(r.v || '').trim() && sr.v) r.v = sr.v;
+    }
+  });
+  renderAll();
+  showToast(t.copyDayToast(srcLabel));
+}
+
+function fillWeekdays(){
+  const w = W(), j = activeDay, t = L();
+  const hasSource = w.rows.some(r => String(r.h[j] || '').trim() || r.d[j]);
+  if (!hasSource){
+    showToast(t.fillWkNone);
+    return;
+  }
+  const targets = [0, 1, 2, 3, 4].filter(d => d !== j && !isFull(d));
+  if (!targets.length) return;
+  const hasOther = targets.some(d => w.rows.some(r => String(r.h[d] || '').trim() || r.d[d]));
+  if (hasOther && !confirm(t.fillWkConfirm)) return;
+
+  targets.forEach(d => {
+    w.rows.forEach(r => {
+      r.h[d] = r.h[j] || '';
+      r.d[d] = r.d[j] || '';
+    });
+  });
+  renderAll();
+  showToast(t.fillWkToast(targets.length));
+}
+
+function copyPrevWeekProjects(){
+  const srcKey = findPrevWeekWithProjects();
+  const t = L();
+  if (!srcKey){
+    showToast(t.copyWkNone);
+    return;
+  }
+  const w = W();
+  const hasNamed = w.rows.some(r => (r.p || '').trim() || (r.j || '').trim());
+  if (hasNamed && !confirm(t.copyWkConfirm(srcKey))) return;
+
+  const srcRows = store.weeks[srcKey].rows.filter(r => (r.p || '').trim() || (r.j || '').trim() || (r.v || '').trim() || (r.r || '').trim());
+  if (!srcRows.length){
+    showToast(t.copyWkNone);
+    return;
+  }
+  while (w.rows.length < srcRows.length) w.rows.push(blankRow());
+  srcRows.forEach((sr, i) => {
+    w.rows[i].p = sr.p || '';
+    w.rows[i].j = sr.j || '';
+    w.rows[i].v = sr.v || '';
+    w.rows[i].r = sr.r || '';
+  });
+  renderAll();
+  showToast(t.copyWkToast(srcRows.length, srcKey));
+}
+
+function saveRowAsPreset(i){
+  const r = W().rows[i], t = L();
+  if (!r) return;
+  const p = (r.p || '').trim(), j = (r.j || '').trim();
+  if (!p && !j){
+    showToast(t.presetNeedName);
+    return;
+  }
+  const entry = {p: r.p || '', j: r.j || '', v: r.v || '', r: r.r || ''};
+  const key = p.toLowerCase() + '|' + j.toLowerCase();
+  store.presets = (store.presets || []).filter(x =>
+    ((x.p || '').trim().toLowerCase() + '|' + (x.j || '').trim().toLowerCase()) !== key
+  );
+  store.presets.unshift(entry);
+  store.presets = store.presets.slice(0, 20);
+  renderAll();
+  showToast(t.presetSavedToast(p || j));
+}
+
+function applyPresetToRow(i, pairIdx){
+  const r = W().rows[i], t = L();
+  const mem = collectProjectMemory();
+  const pr = mem.pairs[pairIdx];
+  if (!r || !pr) return;
+  r.p = pr.p;
+  r.j = pr.j;
+  r.v = pr.v;
+  r.r = pr.r;
+  renderAll();
+  showToast(t.presetAppliedToast(pr.p || pr.j));
+}
+
+function removePreset(presetIdx){
+  if (!Array.isArray(store.presets)) return;
+  store.presets.splice(presetIdx, 1);
+  renderAll();
+}
+
 /* ---------- papar Tab 1: HARIAN ---------- */
 function renderDaily(calc){
   const w = W(), j = activeDay, t = L();
@@ -1146,6 +1419,13 @@ function renderDaily(calc){
     const bannerTitle = w.leave[j] === 'OFF' ? t.offBannerTitle : t.leaveBannerTitle(w.leave[j]);
     html += `<div class="leave-banner"><b>${esc(bannerTitle)}</b><span>${esc(t.leaveBannerSub(t.days[j]))}</span></div>`;
   } else {
+    const hasAnyNamed = w.rows.some(r => (r.p || '').trim() || (r.j || '').trim());
+    const hasPrevWeek = !hasAnyNamed && !!findPrevWeekWithProjects();
+    html += `<div class="qf-bar">`
+      + `<button type="button" class="qf-btn" data-act="copy-prev-day">${t.qfCopyPrevDay}</button>`
+      + `<button type="button" class="qf-btn" data-act="fill-weekdays">${t.qfFillWeekdays}</button>`
+      + (hasPrevWeek ? `<button type="button" class="qf-btn" data-act="copy-prev-week-proj">${t.qfLoadPrevWeek}</button>` : '')
+      + `</div>`;
     w.rows.forEach((r, i) => {
       const val = r.h[j];
       const p = parseHour(val);
@@ -1182,6 +1462,7 @@ function renderDaily(calc){
 /* ---------- papar Tab 2: PROJEK ---------- */
 function renderProjects(calc){
   const w = W(), n = w.rows.length, t = L();
+  const mem = collectProjectMemory();
   let html = '';
   w.rows.forEach((r, i) => {
     const isOpen = expandedProj === i;
@@ -1202,17 +1483,33 @@ function renderProjects(calc){
     html += `</div>`;
 
     if (isOpen){
-      html += `<div class="pcard-body">`
-        + `<div class="field"><label>${t.projNameLbl}</label><input type="text" data-k="p" data-i="${i}" value="${esc(r.p)}" placeholder="${esc(t.projNamePh)}"></div>`
-        + `<div class="field"><label>${t.jobNoLbl}</label><input type="text" data-k="j" data-i="${i}" value="${esc(r.j)}" placeholder="${esc(t.jobNoPh)}"></div>`
-        + `<div class="field"><label>${t.approvedLbl}</label><input type="text" data-k="v" data-i="${i}" value="${esc(r.v)}" placeholder="${esc(t.approvedPh)}"></div>`
+      html += `<div class="pcard-body">`;
+      if (mem.pairs.length){
+        html += `<div class="preset-box"><div class="preset-lbl">${t.autoFillTitle}</div><div class="preset-chips">`
+          + mem.pairs.map((pr, idx) => {
+            const lbl = pr.p && pr.j ? `${pr.p} · ${pr.j}` : (pr.p || pr.j);
+            return `<button type="button" class="preset-chip" data-apply-preset="${idx}" data-row="${i}">`
+              + `<span>${pr.pinned ? '⭐ ' : ''}${esc(lbl)}</span>`
+              + (pr.pinned ? `<span class="preset-del" data-del-preset="${pr.presetIdx}" aria-label="Buang">×</span>` : '')
+              + `</button>`;
+          }).join('')
+          + `</div></div>`;
+      }
+      html += `<div class="field"><label>${t.projNameLbl}</label><input type="text" list="dl-proj" data-k="p" data-i="${i}" value="${esc(r.p)}" placeholder="${esc(t.projNamePh)}"></div>`
+        + `<div class="field"><label>${t.jobNoLbl}</label><input type="text" list="dl-job" data-k="j" data-i="${i}" value="${esc(r.j)}" placeholder="${esc(t.jobNoPh)}"></div>`
+        + `<div class="field"><label>${t.approvedLbl}</label><input type="text" list="dl-appr" data-k="v" data-i="${i}" value="${esc(r.v)}" placeholder="${esc(t.approvedPh)}"></div>`
         + `<div class="field"><label>${t.remarksLbl}</label><textarea data-k="r" data-i="${i}" rows="2" placeholder="${esc(t.remarksPh)}">${esc(r.r)}</textarea></div>`
-        + (n > 1 ? `<button type="button" class="btn btn-danger btn-sm" data-rm="${i}" style="margin-top:6px">${t.rmProjBtn}</button>` : '')
-        + `</div>`;
+        + `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">`
+        + `<button type="button" class="btn btn-sec btn-sm" data-save-preset="${i}">${t.savePresetBtn}</button>`
+        + (n > 1 ? `<button type="button" class="btn btn-danger btn-sm" data-rm="${i}">${t.rmProjBtn}</button>` : '')
+        + `</div></div>`;
     }
     html += `</div>`;
   });
 
+  if (findPrevWeekWithProjects()){
+    html += `<button type="button" class="btn btn-sec" data-act="copy-prev-week-proj" style="margin-bottom:8px">${t.qfLoadPrevWeek}</button>`;
+  }
   html += `<button type="button" class="btn btn-primary" data-act="addp">${t.addProjNew}</button>`;
   $('tab-projects').innerHTML = html;
 }
@@ -1438,6 +1735,7 @@ function refreshTotalsOnly(){
 function renderAll(){
   const calc = computeTotals();
   updateHeader(calc);
+  updateDatalists();
   if (activeTab === 'daily') renderDaily(calc);
   else if (activeTab === 'projects') renderProjects(calc);
   else if (activeTab === 'summary') renderSummary(calc);
@@ -1524,12 +1822,37 @@ document.addEventListener('click', e => {
     return;
   }
 
+  const dp = e.target.closest('[data-del-preset]');
+  if (dp){
+    e.stopPropagation();
+    removePreset(+dp.dataset.delPreset);
+    return;
+  }
+
+  const ap = e.target.closest('[data-apply-preset]');
+  if (ap){
+    applyPresetToRow(+ap.dataset.row, +ap.dataset.applyPreset);
+    return;
+  }
+
+  const sp = e.target.closest('[data-save-preset]');
+  if (sp){
+    saveRowAsPreset(+sp.dataset.savePreset);
+    return;
+  }
+
   const act = e.target.closest('[data-act]');
   if (act){
     if (act.dataset.act === 'addp'){
       W().rows.push(blankRow());
       expandedProj = W().rows.length - 1;
       renderAll();
+    } else if (act.dataset.act === 'copy-prev-day'){
+      copyPrevDay();
+    } else if (act.dataset.act === 'fill-weekdays'){
+      fillWeekdays();
+    } else if (act.dataset.act === 'copy-prev-week-proj'){
+      copyPrevWeekProjects();
     } else if (act.dataset.act === 'preview'){
       openPreview();
     } else if (act.dataset.act === 'print'){
