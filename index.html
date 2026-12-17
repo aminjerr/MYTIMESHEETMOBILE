@@ -6,9 +6,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Time Sheet">
 <meta name="theme-color" content="#1f4e79">
 <title>Time Sheet Mingguan (Mobile)</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231f4e79'/><text x='32' y='42' font-size='30' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='bold'>TS</text></svg>">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <style>
 :root{
   color-scheme:light dark;
@@ -202,6 +206,12 @@ select option{background:var(--card);color:var(--ink)}
 .nav-item.active{color:var(--head)}
 .nav-item.active .ico{transform:scale(1.08)}
 
+/* Status PWA */
+.pwa-note{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.45}
+.pwa-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--head)}
+.pwa-pill.ok{background:rgba(21,128,61,.14);color:var(--ok)}
+.pwa-pill.off{background:rgba(220,38,38,.14);color:var(--danger)}
+
 /* Kawasan Cetak A4 Landskap (Tersembunyi di skrin) */
 .print-sheet{display:none}
 
@@ -242,6 +252,7 @@ select option{background:var(--card);color:var(--ink)}
         <div class="brand-title">TIME SHEET <span id="top-user" style="font-weight:400;font-size:13px;opacity:.9"></span></div>
       </div>
       <div class="top-actions">
+        <button class="icon-btn" id="btn-install" type="button" hidden>📲 Pasang</button>
         <button class="icon-btn" id="btn-lang" type="button" aria-label="Tukar bahasa">🌐 EN</button>
         <button class="icon-btn" id="btn-today" type="button">Hari Ini</button>
         <button class="icon-btn" id="btn-pdf-top" type="button">PDF</button>
@@ -323,6 +334,15 @@ select option{background:var(--card);color:var(--ink)}
         <button id="pdfbtn" class="btn btn-primary" type="button" style="margin-bottom:8px">🖨 Simpan / Cetak PDF (A4 Landskap)</button>
         <button id="clearw" class="btn btn-danger" type="button">🗑 Kosongkan Data Minggu Ini</button>
         <p id="lbl-autosave" style="font-size:11px;color:var(--muted);margin:10px 0 0;text-align:center">Data disimpan automatik dalam pelayar telefon anda dan serasi dengan versi desktop.</p>
+      </div>
+
+      <div class="card" id="pwa-card">
+        <div class="card-head">
+          <span class="card-title" id="lbl-sec-pwa">Aplikasi &amp; Luar Talian (PWA)</span>
+          <span class="pwa-pill" id="pwa-net-badge">Online</span>
+        </div>
+        <p class="pwa-note" id="pwa-status-msg"></p>
+        <button id="pwa-install-btn" class="btn btn-primary" type="button" hidden>📲 Pasang Aplikasi ke Skrin Utama</button>
       </div>
     </section>
   </main>
@@ -451,7 +471,18 @@ const I18N = {
     printMeta: ['Nama','Jawatan','Jabatan','Minggu mula','Tempoh minggu'],
     printRows: ['CUTI','JUMLAH JAM','NORMAL','LEBIH MASA'],
     printNote: 'Normal maks 8 jam sehari (4 jam jika cuti setengah hari) dan 40 jam seminggu. Sabtu dan Ahad, semua jam dikira lebih masa.',
-    printApproved: 'APPROVED BY'
+    printApproved: 'APPROVED BY',
+    secPwa: 'Aplikasi & Luar Talian (PWA)',
+    installShort: '📲 Pasang',
+    installBtn: '📲 Pasang Aplikasi ke Skrin Utama',
+    pwaInstalled: 'Aplikasi sudah dipasang dalam mod kendiri (standalone) dan sedia digunakan luar talian.',
+    pwaReadyInstall: 'Aplikasi sedia dipasang ke skrin utama telefon atau komputer untuk akses pantas dan luar talian.',
+    pwaIosHint: 'Di Safari iOS: ketik ikon Kongsi (⬆) di bar pelayar, kemudian pilih "Add to Home Screen".',
+    pwaBrowserHint: 'Gunakan menu pelayar (⋮) → "Pasang aplikasi" / "Add to Home Screen" untuk memasang sebagai aplikasi.',
+    pwaFileHint: 'Dibuka sebagai fail tempatan (file://). Hidangkan melalui HTTPS atau localhost untuk mengaktifkan pemasangan PWA dan cache luar talian.',
+    pwaBadgeOnline: '✓ Sedia Luar Talian',
+    pwaBadgeOffline: '⚡ Luar Talian',
+    pwaBadgeBasic: 'Dalam Talian'
   },
   en: {
     pageTitle: 'Weekly Time Sheet (Mobile)',
@@ -544,7 +575,18 @@ const I18N = {
     printMeta: ['Name','Position','Department','Week start','Week period'],
     printRows: ['LEAVE','TOTAL HOURS','NORMAL','OVERTIME'],
     printNote: 'Normal max 8 hours/day (4 hours on half-day leave) and 40 hours/week. Saturday and Sunday count fully as overtime.',
-    printApproved: 'APPROVED BY'
+    printApproved: 'APPROVED BY',
+    secPwa: 'App & Offline (PWA)',
+    installShort: '📲 Install',
+    installBtn: '📲 Install App to Home Screen',
+    pwaInstalled: 'App is installed in standalone mode and ready for offline use.',
+    pwaReadyInstall: 'Ready to install on your phone or desktop home screen for fast offline access.',
+    pwaIosHint: 'On iOS Safari: tap the Share icon (⬆) in the browser bar, then choose "Add to Home Screen".',
+    pwaBrowserHint: 'Use your browser menu (⋮) → "Install app" / "Add to Home Screen" to install this app.',
+    pwaFileHint: 'Opened as a local file (file://). Serve over HTTPS or localhost to enable full PWA installation and offline caching.',
+    pwaBadgeOnline: '✓ Offline Ready',
+    pwaBadgeOffline: '⚡ Offline',
+    pwaBadgeBasic: 'Online'
   }
 };
 
@@ -745,6 +787,11 @@ function applyLang(nextLang){
   $('pdfbtn').textContent = t.pdfBtn;
   $('clearw').textContent = t.clearBtn;
   $('lbl-autosave').textContent = t.autosaveNote;
+
+  $('lbl-sec-pwa').textContent = t.secPwa;
+  $('btn-install').textContent = t.installShort;
+  $('pwa-install-btn').textContent = t.installBtn;
+  updatePwaUI();
 }
 
 function applyTheme(t){
@@ -1229,6 +1276,90 @@ $('impfile').addEventListener('change', async e => {
   fillProfile();
   goWeek(wk);
 });
+
+/* ---------- PWA: pemasangan & service worker ---------- */
+let deferredInstallPrompt = null;
+let swReady = false;
+
+function isStandaloneMode(){
+  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
+function isIosSafari(){
+  const ua = window.navigator.userAgent || '';
+  return /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+}
+function isSecurePwaOrigin(){
+  return location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+}
+
+function updatePwaUI(){
+  const t = L();
+  const topBtn = $('btn-install');
+  const cardBtn = $('pwa-install-btn');
+  const msgEl = $('pwa-status-msg');
+  const badge = $('pwa-net-badge');
+  if (!topBtn || !cardBtn || !msgEl || !badge) return;
+
+  const standalone = isStandaloneMode();
+  const canPrompt = !!deferredInstallPrompt && !standalone;
+  topBtn.hidden = !canPrompt;
+  cardBtn.hidden = !canPrompt;
+
+  if (!navigator.onLine){
+    badge.className = 'pwa-pill off';
+    badge.textContent = t.pwaBadgeOffline;
+  } else if (swReady){
+    badge.className = 'pwa-pill ok';
+    badge.textContent = t.pwaBadgeOnline;
+  } else {
+    badge.className = 'pwa-pill';
+    badge.textContent = t.pwaBadgeBasic;
+  }
+
+  if (standalone){
+    msgEl.textContent = t.pwaInstalled;
+  } else if (canPrompt){
+    msgEl.textContent = t.pwaReadyInstall;
+  } else if (!isSecurePwaOrigin()){
+    msgEl.textContent = t.pwaFileHint;
+  } else if (isIosSafari()){
+    msgEl.textContent = t.pwaIosHint;
+  } else {
+    msgEl.textContent = t.pwaBrowserHint;
+  }
+}
+
+async function triggerInstall(){
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  try { await deferredInstallPrompt.userChoice; } catch (e) {}
+  deferredInstallPrompt = null;
+  updatePwaUI();
+}
+
+$('btn-install').addEventListener('click', triggerInstall);
+$('pwa-install-btn').addEventListener('click', triggerInstall);
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  updatePwaUI();
+});
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  updatePwaUI();
+});
+window.addEventListener('online', updatePwaUI);
+window.addEventListener('offline', updatePwaUI);
+
+if ('serviceWorker' in navigator && isSecurePwaOrigin()){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready).then(() => {
+      swReady = true;
+      updatePwaUI();
+    }).catch(() => {});
+  });
+}
 
 /* ---------- mula ---------- */
 try { applyLang(localStorage.getItem(LANG_KEY) || 'ms'); } catch (e) { applyLang('ms'); }
