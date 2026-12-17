@@ -74,6 +74,129 @@
   --row-alt:#151e2e;--hover:#1e293b;--accent-soft:rgba(56,189,248,.16);
   --danger:#fb7185;--ok:#4ade80;--shadow:0 8px 22px rgba(0,0,0,.5);
 }
+:root[data-theme="liquid-glass"]{
+  color-scheme:light;
+  --bg:#dce9f8;
+  --card:rgba(255,255,255,.52);
+  --ink:#0f172a;
+  --muted:#475569;
+  --line:rgba(255,255,255,.76);
+  --head:#0071e3;
+  --head-ink:#ffffff;
+  --input:#0051b3;
+  --tot:rgba(254,243,199,.68);
+  --wk:rgba(226,232,240,.52);
+  --row-alt:rgba(255,255,255,.56);
+  --hover:rgba(255,255,255,.75);
+  --accent-soft:rgba(0,113,227,.13);
+  --danger:#dc2626;
+  --ok:#15803d;
+  --shadow:0 10px 28px rgba(15,23,42,.10),inset 0 1px 0 rgba(255,255,255,.88),inset 0 -1px 0 rgba(255,255,255,.28);
+}
+:root[data-theme="liquid-glass"] body{
+  background:
+    radial-gradient(120% 70% at 8% 0%,rgba(125,211,252,.65) 0%,transparent 55%),
+    radial-gradient(95% 70% at 96% 12%,rgba(196,181,253,.55) 0%,transparent 52%),
+    radial-gradient(100% 75% at 50% 100%,rgba(165,243,252,.58) 0%,transparent 58%),
+    linear-gradient(160deg,#e7f0fb 0%,#eef2ff 50%,#dff4fb 100%);
+  background-attachment:fixed;
+}
+:root[data-theme="liquid-glass"] .topbar{
+  background:rgba(255,255,255,.46);
+  color:var(--ink);
+  backdrop-filter:blur(26px) saturate(195%);
+  -webkit-backdrop-filter:blur(26px) saturate(195%);
+  border-bottom:1px solid rgba(255,255,255,.78);
+  box-shadow:0 8px 24px rgba(15,23,42,.08),inset 0 -1px 0 rgba(255,255,255,.45);
+}
+:root[data-theme="liquid-glass"] .topbar .icon-btn,
+:root[data-theme="liquid-glass"] .topbar .save-pill{
+  background:rgba(255,255,255,.58);
+  color:var(--ink);
+  border:1px solid rgba(255,255,255,.82);
+  box-shadow:0 2px 8px rgba(15,23,42,.06),inset 0 1px 0 rgba(255,255,255,.9);
+}
+:root[data-theme="liquid-glass"] .topbar .save-pill.saving{background:rgba(253,224,71,.55)}
+:root[data-theme="liquid-glass"] .topbar .save-pill.err{background:rgba(248,113,113,.65);color:#7f1d1d}
+:root[data-theme="liquid-glass"] .topbar .wk-bar{
+  background:rgba(255,255,255,.42);
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.82);
+}
+:root[data-theme="liquid-glass"] .topbar .wk-btn{color:var(--ink)}
+:root[data-theme="liquid-glass"] .topbar .wk-btn:active{background:rgba(255,255,255,.55)}
+:root[data-theme="liquid-glass"] .topbar .kpi{
+  background:rgba(255,255,255,.50);
+  border:1px solid rgba(255,255,255,.78);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
+}
+:root[data-theme="liquid-glass"] .card,
+:root[data-theme="liquid-glass"] .proj-entry,
+:root[data-theme="liquid-glass"] .dpill,
+:root[data-theme="liquid-glass"] .day-tot-card,
+:root[data-theme="liquid-glass"] .warn{
+  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  border-radius:20px;
+}
+:root[data-theme="liquid-glass"] .dpill.active{
+  background:linear-gradient(145deg,rgba(10,132,255,.92),rgba(0,113,227,.92));
+  border-color:rgba(255,255,255,.85);
+  box-shadow:0 8px 18px rgba(0,113,227,.28),inset 0 1px 0 rgba(255,255,255,.6);
+}
+:root[data-theme="liquid-glass"] input,
+:root[data-theme="liquid-glass"] select,
+:root[data-theme="liquid-glass"] textarea{
+  background:rgba(255,255,255,.56);
+  border:1px solid rgba(255,255,255,.82);
+  box-shadow:inset 0 1px 2px rgba(15,23,42,.05);
+}
+:root[data-theme="liquid-glass"] input:focus,
+:root[data-theme="liquid-glass"] select:focus,
+:root[data-theme="liquid-glass"] textarea:focus{
+  background:rgba(255,255,255,.84);
+  border-color:rgba(0,113,227,.65);
+}
+:root[data-theme="liquid-glass"] .chip{
+  background:rgba(255,255,255,.56);
+  border-color:rgba(255,255,255,.84);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
+}
+:root[data-theme="liquid-glass"] .chip.on,
+:root[data-theme="liquid-glass"] .btn-primary{
+  background:linear-gradient(145deg,rgba(10,132,255,.94),rgba(0,113,227,.94));
+  box-shadow:0 6px 16px rgba(0,113,227,.26),inset 0 1px 0 rgba(255,255,255,.45);
+}
+:root[data-theme="liquid-glass"] .btn-sec{
+  background:rgba(255,255,255,.60);
+  border-color:rgba(255,255,255,.85);
+  box-shadow:0 4px 12px rgba(15,23,42,.06),inset 0 1px 0 rgba(255,255,255,.9);
+}
+:root[data-theme="liquid-glass"] .bnav{
+  bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  width:calc(100% - 24px);
+  max-width:496px;
+  height:var(--nav-h);
+  padding:4px 6px;
+  border-radius:28px;
+  background:rgba(255,255,255,.54);
+  border:1px solid rgba(255,255,255,.84);
+  backdrop-filter:blur(26px) saturate(200%);
+  -webkit-backdrop-filter:blur(26px) saturate(200%);
+  box-shadow:0 12px 32px rgba(15,23,42,.15),inset 0 1px 0 rgba(255,255,255,.9);
+}
+:root[data-theme="liquid-glass"] .nav-item{
+  border-radius:22px;
+  margin:2px;
+  transition:background-color .18s,color .18s,transform .15s;
+}
+:root[data-theme="liquid-glass"] .nav-item.active{
+  background:rgba(255,255,255,.68);
+  box-shadow:0 2px 10px rgba(15,23,42,.08),inset 0 1px 0 rgba(255,255,255,.95);
+}
+:root[data-theme="liquid-glass"] .app{
+  padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 28px);
+}
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -251,7 +374,7 @@ table.ptbl td.lvcell{font-weight:bold;font-size:12px;letter-spacing:2px}
 @media print{
   @page{size:A4 landscape;margin:5mm}
   :root,:root[data-theme]{color-scheme:light;--card:#fff;--ink:#000;--line:#000;--head:#ddd;--head-ink:#000;--input:#000;--tot:#fff;--wk:#fff;--bg:#fff;--muted:#000;--row-alt:transparent;--hover:transparent;--accent-soft:transparent;--shadow:none}
-  body{background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:10px}
+  body{background:#fff!important;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:10px}
   .app,.bnav,.report-modal{display:none!important}
   .print-sheet{display:block!important;zoom:.9}
 }
@@ -336,6 +459,7 @@ table.ptbl td.lvcell{font-weight:bold;font-size:12px;letter-spacing:2px}
             <option value="amber">Hangat (Amber)</option>
             <option value="plum">Ungu Plum</option>
             <option value="midnight">Tengah Malam</option>
+            <option value="liquid-glass">Liquid Glass (iOS 26)</option>
           </select>
         </div>
       </div>
@@ -504,7 +628,8 @@ const I18N = {
     lblTheme: 'Tema Warna',
     themes: {
       auto:'Ikut Sistem (Auto)', light:'Klasik Biru', dark:'Gelap', emerald:'Zamrud',
-      ocean:'Lautan', amber:'Hangat (Amber)', plum:'Ungu Plum', midnight:'Tengah Malam'
+      ocean:'Lautan', amber:'Hangat (Amber)', plum:'Ungu Plum', midnight:'Tengah Malam',
+      'liquid-glass':'Liquid Glass (iOS 26)'
     },
     secData: 'Sandaran & Pengurusan Data',
     expBtn: '⬇ Eksport JSON',
@@ -619,7 +744,8 @@ const I18N = {
     lblTheme: 'Color Theme',
     themes: {
       auto:'Follow System (Auto)', light:'Classic Blue', dark:'Dark', emerald:'Emerald',
-      ocean:'Ocean', amber:'Warm Amber', plum:'Plum Purple', midnight:'Midnight'
+      ocean:'Ocean', amber:'Warm Amber', plum:'Plum Purple', midnight:'Midnight',
+      'liquid-glass':'Liquid Glass (iOS 26)'
     },
     secData: 'Backup & Data Management',
     expBtn: '⬇ Export JSON',
@@ -952,7 +1078,8 @@ function applyTheme(t){
   try { localStorage.setItem(THEME_KEY, val); } catch (e) {}
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta){
-    const bg = getComputedStyle(document.documentElement).getPropertyValue('--head').trim();
+    const cs = getComputedStyle(document.documentElement);
+    const bg = (val === 'liquid-glass' ? cs.getPropertyValue('--bg') : cs.getPropertyValue('--head')).trim();
     if (bg) meta.setAttribute('content', bg);
   }
 }
