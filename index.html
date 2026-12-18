@@ -475,9 +475,50 @@ table.ptbl tr.sum-last td:not(.p-empty-corner){border-bottom:2px solid #000}
   @page{size:A4 landscape;margin:6mm}
   :root,:root[data-theme],:root[data-resolved-mode]{color-scheme:light;--card:#fff;--ink:#000;--line:#000;--head:#fff;--head-ink:#000;--input:#000;--tot:#fff;--wk:#fff;--bg:#fff;--muted:#000;--row-alt:transparent;--hover:transparent;--accent-soft:transparent;--shadow:none;--blur:none}
   body{background:#fff!important;background-image:none!important;color:#000!important;font-family:Arial,Helvetica,sans-serif!important;font-size:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .app,.bnav,.pc-nav,.report-modal{display:none!important}
+  .app,.bnav,.pc-nav,.report-modal,.welcome-screen,.pwa-banner{display:none!important}
   .print-sheet{display:block!important;zoom:.94}
 }
+
+/* Skrin Selamat Datang MYCUTI */
+:root[data-welcome="open"] .app,:root[data-welcome="open"] .bnav{visibility:hidden}
+:root[data-welcome="open"] .welcome-screen{display:flex!important}
+.welcome-screen{position:fixed;inset:0;z-index:80;background:var(--bg);background-image:var(--bg-grad);background-attachment:fixed;color:var(--ink);overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(28px + env(safe-area-inset-bottom,0px));opacity:1;transition:opacity .28s ease}
+.welcome-screen.closing{opacity:0;pointer-events:none}
+.ws-wrap{width:100%;max-width:860px;margin:auto;display:flex;flex-direction:column;gap:16px}
+.ws-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ws-brand{display:flex;align-items:center;gap:10px}
+.ws-logo{width:44px;height:44px;border-radius:calc(var(--radius) * 0.85);background:var(--head);color:var(--head-ink);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);flex-shrink:0}
+.ws-brand-name{font-family:var(--font-head);font-size:20px;font-weight:900;letter-spacing:.6px;line-height:1.1}
+.ws-brand-sub{font-size:11px;color:var(--muted);font-weight:600}
+.ws-lang-btn{background:var(--card);color:var(--ink);border:var(--card-bd);border-radius:calc(var(--radius) * 0.7);padding:7px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;box-shadow:var(--shadow)}
+.ws-hero{background:var(--card);border:var(--card-bd);border-radius:var(--radius);box-shadow:var(--shadow);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);padding:20px;display:grid;grid-template-columns:1fr;gap:18px;align-items:center}
+@media (min-width:720px){.ws-hero{grid-template-columns:1.15fr .85fr;padding:28px}}
+.ws-pill{display:inline-flex;align-items:center;gap:6px;background:var(--accent-soft);color:var(--input);font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;margin-bottom:8px;letter-spacing:.3px}
+.ws-title{font-family:var(--font-head);font-size:26px;font-weight:900;line-height:1.18;margin:0 0 8px}
+@media (min-width:720px){.ws-title{font-size:32px}}
+.ws-intro{font-size:14px;color:var(--muted);line-height:1.55;margin:0 0 16px}
+.ws-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 22px;border:none;border-radius:calc(var(--radius) * 0.8);background:var(--head);color:var(--head-ink);font:inherit;font-size:15px;font-weight:800;cursor:pointer;box-shadow:var(--shadow);transition:transform .12s,opacity .15s}
+@media (min-width:520px){.ws-cta{width:auto;min-width:220px}}
+.ws-cta:active{transform:scale(.97)}
+.ws-illus{display:flex;justify-content:center;align-items:center}
+.ws-illus svg{width:100%;max-width:290px;height:auto;display:block}
+.ws-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:520px){.ws-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:820px){.ws-grid{grid-template-columns:repeat(4,1fr)}}
+.ws-feat{background:var(--card);border:var(--card-bd);border-radius:var(--radius);box-shadow:var(--shadow);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);padding:14px;display:flex;flex-direction:column;gap:6px}
+.ws-feat-ico{width:34px;height:34px;border-radius:calc(var(--radius) * 0.65);background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:17px}
+.ws-feat b{font-size:13px;font-family:var(--font-head)}
+.ws-feat span{font-size:11.5px;color:var(--muted);line-height:1.4}
+
+/* Banner Pemasangan PWA (Dashboard Sahaja) */
+.pwa-banner{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 12px);width:calc(100% - 24px);max-width:496px;z-index:45;background:var(--card);border:var(--card-bd);border-radius:var(--radius);box-shadow:0 12px 30px rgba(0,0,0,.22);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+:root[data-view="pc"] .pwa-banner{bottom:18px;max-width:540px}
+.pwa-b-info{display:flex;align-items:center;gap:10px;min-width:0}
+.pwa-b-ico{width:36px;height:36px;border-radius:10px;background:var(--head);color:var(--head-ink);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.pwa-b-txt{min-width:0}
+.pwa-b-txt b{display:block;font-size:13px;line-height:1.2}
+.pwa-b-txt span{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pwa-b-acts{display:flex;gap:6px;flex-shrink:0}
 
 .fb-guide{margin-top:8px;font-size:11px;color:var(--muted);background:var(--row-alt);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .fb-guide summary{cursor:pointer;font-weight:700;color:var(--head)}
@@ -593,11 +634,90 @@ table.mtbl tfoot td.tl{text-align:left;padding-left:8px}
     document.documentElement.setAttribute('data-theme', t);
     document.documentElement.setAttribute('data-mode', m);
     document.documentElement.setAttribute('data-resolved-mode', rm);
+    if (!localStorage.getItem('mycuti-welcome-done-v1')){
+      document.documentElement.setAttribute('data-welcome', 'open');
+    }
   } catch (e) {}
 })();
 </script>
 </head>
 <body>
+
+<!-- Skrin Selamat Datang MYCUTI -->
+<section class="welcome-screen" id="welcome-screen" hidden aria-label="Selamat Datang ke MYCUTI">
+  <div class="ws-wrap">
+    <div class="ws-top">
+      <div class="ws-brand">
+        <div class="ws-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="4"/>
+            <path d="M16 2v4M8 2v4M3 10h18"/>
+            <path d="m9 16 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="ws-brand-name">MYCUTI</div>
+          <div class="ws-brand-sub" id="ws-tagline">Pengurusan Timesheet &amp; Cuti Pintar</div>
+        </div>
+      </div>
+      <button class="ws-lang-btn" id="ws-lang-btn" type="button">🌐 EN</button>
+    </div>
+
+    <div class="ws-hero">
+      <div>
+        <div class="ws-pill" id="ws-pill">✨ PWA Luar Talian · Mod Telefon &amp; PC</div>
+        <h1 class="ws-title" id="ws-title">Rekod Jam Kerja &amp; Cuti Mingguan Lebih Pantas.</h1>
+        <p class="ws-intro" id="ws-intro">MYCUTI membantu anda merekod jam projek harian, mengira Normal &amp; Lebih Masa secara automatik mengikut kalendar cuti Malaysia, menyegerak dengan Google, serta menjana laporan PDF Classic &amp; Excel (.xlsx).</p>
+        <button class="ws-cta" id="welcome-start-btn" type="button">Mula Sekarang →</button>
+      </div>
+      <div class="ws-illus" aria-hidden="true">
+        <svg viewBox="0 0 280 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="14" width="248" height="182" rx="18" fill="var(--row-alt)" stroke="var(--line)" stroke-width="2"/>
+          <rect x="30" y="28" width="220" height="36" rx="10" fill="var(--head)"/>
+          <circle cx="50" cy="46" r="8" fill="var(--head-ink)" fill-opacity=".28"/>
+          <rect x="66" y="40" width="90" height="12" rx="6" fill="var(--head-ink)" fill-opacity=".9"/>
+          <rect x="196" y="38" width="42" height="16" rx="8" fill="var(--tot)"/>
+          <rect x="30" y="76" width="68" height="52" rx="10" fill="var(--card)" stroke="var(--line)"/>
+          <rect x="40" y="88" width="40" height="8" rx="4" fill="var(--muted)" fill-opacity=".45"/>
+          <rect x="40" y="104" width="48" height="14" rx="5" fill="var(--input)"/>
+          <rect x="106" y="76" width="68" height="52" rx="10" fill="var(--card)" stroke="var(--line)"/>
+          <rect x="116" y="88" width="40" height="8" rx="4" fill="var(--muted)" fill-opacity=".45"/>
+          <rect x="116" y="104" width="48" height="14" rx="5" fill="var(--ok)"/>
+          <rect x="182" y="76" width="68" height="52" rx="10" fill="var(--card)" stroke="var(--line)"/>
+          <rect x="192" y="88" width="40" height="8" rx="4" fill="var(--muted)" fill-opacity=".45"/>
+          <rect x="192" y="104" width="48" height="14" rx="5" fill="var(--tot)"/>
+          <rect x="30" y="140" width="220" height="42" rx="10" fill="var(--card)" stroke="var(--line)"/>
+          <rect x="42" y="152" width="118" height="8" rx="4" fill="var(--ink)" fill-opacity=".75"/>
+          <rect x="42" y="166" width="76" height="6" rx="3" fill="var(--muted)" fill-opacity=".45"/>
+          <circle cx="228" cy="161" r="11" fill="var(--ok)" fill-opacity=".2"/>
+          <path d="m223 161 3 3 7-7" stroke="var(--ok)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="ws-grid" id="ws-features">
+      <div class="ws-feat"><div class="ws-feat-ico">📅</div><b id="ws-f1-t">Kiraan Automatik</b><span id="ws-f1-d">Normal, Lebih Masa (OT), OFF DAY &amp; Cuti Umum Malaysia dikira serta-merta.</span></div>
+      <div class="ws-feat"><div class="ws-feat-ico">📄</div><b id="ws-f2-t">PDF Classic &amp; Excel</b><span id="ws-f2-d">Jana borang rasmi A4 Landskap serta fail .xlsx lengkap dengan formula.</span></div>
+      <div class="ws-feat"><div class="ws-feat-ico">☁️</div><b id="ws-f3-t">Sync &amp; Luar Talian</b><span id="ws-f3-d">Segerak data antara telefon dan PC melalui Google atau guna tanpa internet.</span></div>
+      <div class="ws-feat"><div class="ws-feat-ico">🎨</div><b id="ws-f4-t">12 Tema Moden</b><span id="ws-f4-d">Pilih 12 gaya moden dengan sokongan Mod Cerah, Gelap &amp; Sistem.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Banner Pemasangan PWA (Hanya di Dashboard) -->
+<div class="pwa-banner" id="pwa-install-banner" hidden role="region" aria-label="Pasang Aplikasi MYCUTI">
+  <div class="pwa-b-info">
+    <div class="pwa-b-ico">📲</div>
+    <div class="pwa-b-txt">
+      <b id="pwa-b-title">Pasang MYCUTI</b>
+      <span id="pwa-b-sub">Akses lebih pantas &amp; luar talian dari skrin utama</span>
+    </div>
+  </div>
+  <div class="pwa-b-acts">
+    <button class="btn btn-primary btn-sm" id="pwa-banner-install" type="button">Pasang</button>
+    <button class="btn btn-sec btn-sm" id="pwa-banner-dismiss" type="button">Nanti</button>
+  </div>
+</div>
 
 <div class="app">
   <!-- Header Melekat -->
@@ -814,6 +934,7 @@ service cloud.firestore {
         </div>
         <p class="pwa-note" id="pwa-status-msg"></p>
         <button id="pwa-install-btn" class="btn btn-primary" type="button" hidden>📲 Pasang Aplikasi ke Skrin Utama</button>
+        <button id="btn-revisit-welcome" class="btn btn-sec btn-sm" type="button" style="width:100%;margin-top:8px">✨ Papar Skrin Selamat Datang (MYCUTI)</button>
       </div>
     </section>
   </main>
@@ -881,6 +1002,9 @@ const LANG_KEY = 'timesheet-perunding-lang';
 const VIEW_MODE_KEY = 'timesheet-perunding-view-mode';
 const REPORT_STYLE_KEY = 'timesheet-perunding-report-style';
 const MODERN_THEME_KEY = 'timesheet-perunding-modern-theme';
+const WELCOME_KEY = 'mycuti-welcome-done-v1';
+const INSTALL_DISMISS_KEY = 'mycuti-install-dismissed-at';
+const INSTALL_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
 const LEAVE_OPTS = [
   ['','noLeave'],
   ['AL','AL'],
@@ -1749,6 +1873,27 @@ function applyLang(nextLang){
   if ($('lbl-mode')) $('lbl-mode').textContent = t.lblMode;
   $('lbl-theme').textContent = t.lblTheme;
   renderThemeGallery();
+  if ($('ws-lang-btn')) $('ws-lang-btn').textContent = t.toggleLangBtn;
+  if ($('ws-tagline')) $('ws-tagline').textContent = lang === 'en' ? 'Smart Timesheet & Leave Manager' : 'Pengurusan Timesheet & Cuti Pintar';
+  if ($('ws-pill')) $('ws-pill').textContent = lang === 'en' ? '✨ Offline PWA · Mobile & PC Modes' : '✨ PWA Luar Talian · Mod Telefon & PC';
+  if ($('ws-title')) $('ws-title').textContent = lang === 'en' ? 'Track Work Hours & Weekly Leave Faster.' : 'Rekod Jam Kerja & Cuti Mingguan Lebih Pantas.';
+  if ($('ws-intro')) $('ws-intro').textContent = lang === 'en'
+    ? 'MYCUTI helps you log daily project hours, auto-calculate Normal & Overtime with Malaysian holidays, sync via Google, and export Classic PDF & Excel (.xlsx) reports.'
+    : 'MYCUTI membantu anda merekod jam projek harian, mengira Normal & Lebih Masa secara automatik mengikut kalendar cuti Malaysia, menyegerak dengan Google, serta menjana laporan PDF Classic & Excel (.xlsx).';
+  if ($('welcome-start-btn')) $('welcome-start-btn').textContent = lang === 'en' ? 'Mula Sekarang →' : 'Mula Sekarang →';
+  if ($('ws-f1-t')) $('ws-f1-t').textContent = lang === 'en' ? 'Auto Calculation' : 'Kiraan Automatik';
+  if ($('ws-f1-d')) $('ws-f1-d').textContent = lang === 'en' ? 'Normal, OT, OFF DAY & Malaysia public holidays calculated instantly.' : 'Normal, Lebih Masa (OT), OFF DAY & Cuti Umum Malaysia dikira serta-merta.';
+  if ($('ws-f2-t')) $('ws-f2-t').textContent = lang === 'en' ? 'Classic PDF & Excel' : 'PDF Classic & Excel';
+  if ($('ws-f2-d')) $('ws-f2-d').textContent = lang === 'en' ? 'Generate official A4 Landscape forms and formula-ready .xlsx files.' : 'Jana borang rasmi A4 Landskap serta fail .xlsx lengkap dengan formula.';
+  if ($('ws-f3-t')) $('ws-f3-t').textContent = lang === 'en' ? 'Cloud Sync & Offline' : 'Sync & Luar Talian';
+  if ($('ws-f3-d')) $('ws-f3-d').textContent = lang === 'en' ? 'Sync between phone and PC via Google or work offline anytime.' : 'Segerak data antara telefon dan PC melalui Google atau guna tanpa internet.';
+  if ($('ws-f4-t')) $('ws-f4-t').textContent = lang === 'en' ? '12 Modern Themes' : '12 Tema Moden';
+  if ($('ws-f4-d')) $('ws-f4-d').textContent = lang === 'en' ? 'Choose from 12 modern themes with Light, Dark & System modes.' : 'Pilih 12 gaya moden dengan sokongan Mod Cerah, Gelap & Sistem.';
+  if ($('btn-revisit-welcome')) $('btn-revisit-welcome').textContent = lang === 'en' ? '✨ Show Welcome Screen (MYCUTI)' : '✨ Papar Skrin Selamat Datang (MYCUTI)';
+  if ($('pwa-b-title')) $('pwa-b-title').textContent = lang === 'en' ? 'Install MYCUTI' : 'Pasang MYCUTI';
+  if ($('pwa-b-sub')) $('pwa-b-sub').textContent = lang === 'en' ? 'Faster access & offline support from home screen' : 'Akses lebih pantas & luar talian dari skrin utama';
+  if ($('pwa-banner-install')) $('pwa-banner-install').textContent = lang === 'en' ? 'Install' : 'Pasang';
+  if ($('pwa-banner-dismiss')) $('pwa-banner-dismiss').textContent = lang === 'en' ? 'Later' : 'Nanti';
 
   $('lbl-sec-data').textContent = t.secData;
   $('lbl-sec-cal').textContent = t.secCal;
@@ -3578,22 +3723,82 @@ function updatePwaUI(){
 
 async function triggerInstall(){
   if (!deferredInstallPrompt) return;
+  if ($('pwa-install-banner')) $('pwa-install-banner').hidden = true;
   deferredInstallPrompt.prompt();
   try { await deferredInstallPrompt.userChoice; } catch (e) {}
   deferredInstallPrompt = null;
   updatePwaUI();
 }
 
+function isWelcomeOpen(){
+  const ws = $('welcome-screen');
+  return !!ws && !ws.hidden;
+}
+
+function evaluateInstallPrompt(){
+  const banner = $('pwa-install-banner');
+  if (!banner) return;
+  if (isWelcomeOpen() || isStandaloneMode() || !deferredInstallPrompt){
+    banner.hidden = true;
+    return;
+  }
+  let dismissedAt = 0;
+  try { dismissedAt = Number(localStorage.getItem(INSTALL_DISMISS_KEY) || 0); } catch (e) {}
+  if (dismissedAt && (Date.now() - dismissedAt) < INSTALL_COOLDOWN_MS){
+    banner.hidden = true;
+    return;
+  }
+  banner.hidden = false;
+}
+
+function dismissInstallPrompt(){
+  if ($('pwa-install-banner')) $('pwa-install-banner').hidden = true;
+  try { localStorage.setItem(INSTALL_DISMISS_KEY, String(Date.now())); } catch (e) {}
+}
+
+function openWelcomeScreen(){
+  const ws = $('welcome-screen');
+  if (!ws) return;
+  if ($('pwa-install-banner')) $('pwa-install-banner').hidden = true;
+  ws.classList.remove('closing');
+  ws.hidden = false;
+  document.documentElement.setAttribute('data-welcome', 'open');
+  ws.scrollTo(0, 0);
+}
+
+function completeWelcomeScreen(){
+  const ws = $('welcome-screen');
+  try { localStorage.setItem(WELCOME_KEY, '1'); } catch (e) {}
+  document.documentElement.removeAttribute('data-welcome');
+  if (ws && !ws.hidden){
+    ws.classList.add('closing');
+    setTimeout(() => {
+      ws.hidden = true;
+      ws.classList.remove('closing');
+      evaluateInstallPrompt();
+    }, 240);
+  } else {
+    evaluateInstallPrompt();
+  }
+}
+
 $('btn-install').addEventListener('click', triggerInstall);
 $('pwa-install-btn').addEventListener('click', triggerInstall);
+if ($('pwa-banner-install')) $('pwa-banner-install').addEventListener('click', triggerInstall);
+if ($('pwa-banner-dismiss')) $('pwa-banner-dismiss').addEventListener('click', dismissInstallPrompt);
+if ($('welcome-start-btn')) $('welcome-start-btn').addEventListener('click', completeWelcomeScreen);
+if ($('btn-revisit-welcome')) $('btn-revisit-welcome').addEventListener('click', openWelcomeScreen);
+if ($('ws-lang-btn')) $('ws-lang-btn').addEventListener('click', () => { applyLang(lang === 'ms' ? 'en' : 'ms'); renderAll(); });
 
 window.addEventListener('beforeinstallprompt', e => {
   e.preventDefault();
   deferredInstallPrompt = e;
   updatePwaUI();
+  if (!isWelcomeOpen()) evaluateInstallPrompt();
 });
 window.addEventListener('appinstalled', () => {
   deferredInstallPrompt = null;
+  if ($('pwa-install-banner')) $('pwa-install-banner').hidden = true;
   updatePwaUI();
 });
 window.addEventListener('online', updatePwaUI);
@@ -3983,6 +4188,10 @@ W();
 renderAll();
 booting = false;
 dirtySinceBoot = false;
+try {
+  if (!localStorage.getItem(WELCOME_KEY)) openWelcomeScreen();
+  else setTimeout(evaluateInstallPrompt, 900);
+} catch (e) { openWelcomeScreen(); }
 if (getFirebaseConfig() && navigator.onLine){
   ensureFirebase().catch(() => {});
 }
