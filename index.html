@@ -411,10 +411,17 @@ select option{background:var(--card);color:var(--ink)}
 .tg-prev-dot{width:14px;height:10px;border-radius:4px}
 .tg-name{font-size:12px;font-weight:800;line-height:1.2}
 .tg-desc{font-size:10px;color:var(--muted);line-height:1.25}
+.tg-collapse{border:1px solid var(--line);border-radius:10px;background:var(--row-alt);padding:8px 10px}
+.tg-collapse summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink)}
+.tg-collapse summary::-webkit-details-marker{display:none}
+.tg-collapse summary::after{content:'▾';font-size:12px;color:var(--muted);transition:transform .15s}
+.tg-collapse[open] summary::after{transform:rotate(180deg)}
+.tg-collapse[open] summary{margin-bottom:10px}
+.tg-cur-pill{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--input);margin-left:auto}
 .tg-badge{display:inline-block;align-self:flex-start;font-size:9px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--head);color:var(--head-ink)}
 
 /* Navigasi Bawah */
-.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;z-index:30;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom,0px);height:calc(var(--nav-h) + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;z-index:30;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom,0px);height:calc(var(--nav-h) + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgba(0,0,0,.08)}
 .nav-item{background:none;border:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;font-size:11px;font-weight:600;cursor:pointer;padding:6px 2px}
 .nav-item .ico{font-size:19px;line-height:1.1}
 .nav-item.active{color:var(--head)}
@@ -797,7 +804,8 @@ table.prtbl tfoot td.tl{text-align:left;padding-left:7px}
       <button class="pc-nav-btn active" data-tab="daily" type="button">📅 <span id="pc-nav-daily">Jadual Mingguan</span></button>
       <button class="pc-nav-btn" data-tab="projects" type="button">📁 <span id="pc-nav-projects">Projek</span></button>
       <button class="pc-nav-btn" data-tab="summary" type="button">📊 <span id="pc-nav-summary">Ringkasan</span></button>
-      <button class="pc-nav-btn" data-tab="settings" type="button">⚙️ <span id="pc-nav-settings">Profil</span></button>
+      <button class="pc-nav-btn" data-tab="profile" type="button">👤 <span id="pc-nav-profile">Profil</span></button>
+      <button class="pc-nav-btn" data-tab="settings" type="button">⚙️ <span id="pc-nav-settings">Tetapan</span></button>
     </nav>
   </header>
 
@@ -814,8 +822,8 @@ table.prtbl tfoot td.tl{text-align:left;padding-left:7px}
     <!-- TAB 3: RINGKASAN -->
     <section id="tab-summary" hidden></section>
 
-    <!-- TAB 4: PROFIL & DATA -->
-    <section id="tab-settings" hidden>
+    <!-- TAB 4: PROFIL (Maklumat Staf & Syarikat Sahaja) -->
+    <section id="tab-profile" hidden>
       <div class="card">
         <div class="card-head"><span class="card-title" id="lbl-sec-profile">Maklumat Staf & Syarikat</span></div>
         <div class="field"><label for="company" id="lbl-company">Nama Syarikat</label><input id="company" placeholder="Contoh: Perunding ABC Sdn Bhd"></div>
@@ -825,6 +833,10 @@ table.prtbl tfoot td.tl{text-align:left;padding-left:7px}
         <div class="field"><label for="docref" id="lbl-docref">Doc. Ref.</label><input id="docref" placeholder="Rujukan dokumen"></div>
         <div class="field"><label for="wk" id="lbl-wk">Minggu Mula (Isnin)</label><input type="date" id="wk"></div>
       </div>
+    </section>
+
+    <!-- TAB 5: TETAPAN -->
+    <section id="tab-settings" hidden>
 
       <div class="card">
         <div class="card-head"><span class="card-title" id="lbl-sec-appear">Penampilan & Bahasa</span></div>
@@ -843,10 +855,10 @@ table.prtbl tfoot td.tl{text-align:left;padding-left:7px}
             <button class="mode-btn active" data-app-mode="system" type="button">🖥 System</button>
           </div>
         </div>
-        <div class="field">
-          <label id="lbl-theme">Galeri Tema Aplikasi (12 Tema Moden)</label>
+        <details class="tg-collapse" id="app-theme-details">
+          <summary><span id="lbl-theme">Galeri Tema Aplikasi (12 Tema)</span><span class="tg-cur-pill" id="cur-app-theme-pill">Bento Grid</span></summary>
           <div class="theme-gallery" id="theme-gallery"></div>
-        </div>
+        </details>
       </div>
 
       <div class="card">
@@ -894,7 +906,10 @@ table.prtbl tfoot td.tl{text-align:left;padding-left:7px}
             <label id="lbl-rep-style">Tema Laporan PDF (11 Pilihan)</label>
             <button class="pdf-reset-btn" data-reset-pdf-classic type="button">↺ Reset Classic</button>
           </div>
-          <div class="pdf-tg" id="pdf-theme-gallery"></div>
+          <details class="tg-collapse" id="pdf-theme-details">
+            <summary><span id="lbl-pdf-collapse">Pilih Tema Laporan PDF</span><span class="tg-cur-pill" id="cur-pdf-theme-pill">Classic (Original)</span></summary>
+            <div class="pdf-tg" id="pdf-theme-gallery"></div>
+          </details>
         </div>
         <div class="btn-grid" style="margin-bottom:8px">
           <button id="prevbtn" class="btn btn-sec" type="button">👁 Pratonton Laporan</button>
@@ -977,7 +992,8 @@ service cloud.firestore {
   <button class="nav-item active" data-tab="daily" type="button"><span class="ico">📅</span><span id="nav-daily">Harian</span></button>
   <button class="nav-item" data-tab="projects" type="button"><span class="ico">📁</span><span id="nav-projects">Projek</span></button>
   <button class="nav-item" data-tab="summary" type="button"><span class="ico">📊</span><span id="nav-summary">Ringkasan</span></button>
-  <button class="nav-item" data-tab="settings" type="button"><span class="ico">⚙️</span><span id="nav-settings">Profil</span></button>
+  <button class="nav-item" data-tab="profile" type="button"><span class="ico">👤</span><span id="nav-profile">Profil</span></button>
+  <button class="nav-item" data-tab="settings" type="button"><span class="ico">⚙️</span><span id="nav-settings">Tetapan</span></button>
 </nav>
 
 <!-- Modal Pratonton Laporan A4 Landskap -->
@@ -1053,7 +1069,7 @@ const I18N = {
     kpiTotal: 'Jumlah Jam',
     kpiNormal: 'Normal',
     kpiOt: 'Lebih Masa',
-    nav: ['Harian','Projek','Ringkasan','Profil'],
+    nav: ['Harian','Projek','Ringkasan','Profil','Tetapan'],
     defaultCompany: 'NAMA SYARIKAT',
     noLeave: 'Tiada Cuti',
     fullDay: '1 hari',
@@ -1234,7 +1250,7 @@ const I18N = {
     kpiTotal: 'Total Hours',
     kpiNormal: 'Normal',
     kpiOt: 'Overtime',
-    nav: ['Daily','Projects','Summary','Profile'],
+    nav: ['Daily','Projects','Summary','Profile','Settings'],
     defaultCompany: 'COMPANY NAME',
     noLeave: 'No Leave',
     fullDay: 'Full day',
@@ -1872,11 +1888,13 @@ function applyLang(nextLang){
   $('nav-daily').textContent = t.nav[0];
   $('nav-projects').textContent = t.nav[1];
   $('nav-summary').textContent = t.nav[2];
-  $('nav-settings').textContent = t.nav[3];
+  if ($('nav-profile')) $('nav-profile').textContent = t.nav[3];
+  $('nav-settings').textContent = t.nav[4];
   if ($('pc-nav-daily')) $('pc-nav-daily').textContent = lang === 'en' ? 'Weekly Sheet' : 'Jadual Mingguan';
   if ($('pc-nav-projects')) $('pc-nav-projects').textContent = t.nav[1];
   if ($('pc-nav-summary')) $('pc-nav-summary').textContent = t.nav[2];
-  if ($('pc-nav-settings')) $('pc-nav-settings').textContent = t.nav[3];
+  if ($('pc-nav-profile')) $('pc-nav-profile').textContent = t.nav[3];
+  if ($('pc-nav-settings')) $('pc-nav-settings').textContent = t.nav[4];
   updateViewModeBtn();
 
   $('lbl-sec-profile').textContent = t.secProfile;
@@ -1893,6 +1911,7 @@ function applyLang(nextLang){
   if ($('lbl-mode')) $('lbl-mode').textContent = t.lblMode;
   $('lbl-theme').textContent = t.lblTheme;
   if ($('lbl-rep-style')) $('lbl-rep-style').textContent = lang === 'en' ? 'PDF Report Theme (11 Styles)' : 'Tema Laporan PDF (11 Pilihan)';
+  if ($('lbl-pdf-collapse')) $('lbl-pdf-collapse').textContent = lang === 'en' ? 'Choose PDF Report Theme' : 'Pilih Tema Laporan PDF';
   document.querySelectorAll('[data-reset-pdf-classic]').forEach(b => { b.textContent = lang === 'en' ? '↺ Reset Classic' : '↺ Reset Classic'; });
   renderThemeGallery();
   renderPdfThemeGallery();
@@ -2023,6 +2042,8 @@ function renderPdfThemeGallery(){
   document.querySelectorAll('[data-reset-pdf-classic]').forEach(btn => {
     btn.disabled = pdfTheme === 'classic';
   });
+  const activePdf = PDF_THEMES.find(x => x.id === pdfTheme);
+  if ($('cur-pdf-theme-pill') && activePdf) $('cur-pdf-theme-pill').textContent = activePdf.name;
 }
 
 function applyPdfTheme(theme, skipBuild){
@@ -2073,6 +2094,8 @@ function renderThemeGallery(){
       + (active ? `<span class="tg-badge">${esc(t.activeBadge)}</span>` : '')
       + `</button>`;
   }).join('');
+  const activeObj = APP_THEMES.find(x => x.id === appTheme);
+  if ($('cur-app-theme-pill') && activeObj) $('cur-app-theme-pill').textContent = activeObj.name;
 }
 
 function applyAppMode(mode){
@@ -2983,8 +3006,9 @@ function renderAll(){
 
 function switchTab(tab){
   activeTab = tab;
-  ['daily','projects','summary','settings'].forEach(t => {
-    $('tab-' + t).hidden = t !== tab;
+  ['daily','projects','summary','profile','settings'].forEach(t => {
+    const el = $('tab-' + t);
+    if (el) el.hidden = t !== tab;
   });
   document.querySelectorAll('.nav-item, .pc-nav-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.tab === tab);
@@ -3898,20 +3922,35 @@ function dismissInstallPrompt(){
   try { localStorage.setItem(INSTALL_DISMISS_KEY, String(Date.now())); } catch (e) {}
 }
 
-function openWelcomeScreen(){
+let welcomeRevisit = false;
+let welcomeHistoryPushed = false;
+
+function openWelcomeScreen(fromSettings){
   const ws = $('welcome-screen');
   if (!ws) return;
+  welcomeRevisit = !!fromSettings;
   if ($('pwa-install-banner')) $('pwa-install-banner').hidden = true;
   ws.classList.remove('closing');
   ws.hidden = false;
   document.documentElement.setAttribute('data-welcome', 'open');
   ws.scrollTo(0, 0);
+  if (!welcomeHistoryPushed){
+    try {
+      history.pushState({ mytsWelcome: true }, '');
+      welcomeHistoryPushed = true;
+    } catch (e) {}
+  }
 }
 
-function completeWelcomeScreen(){
+function completeWelcomeScreen(fromPop){
   const ws = $('welcome-screen');
   try { localStorage.setItem(WELCOME_KEY, '1'); } catch (e) {}
   document.documentElement.removeAttribute('data-welcome');
+  welcomeRevisit = false;
+  if (!fromPop && welcomeHistoryPushed){
+    try { history.replaceState({ mytsDash: true }, ''); } catch (e) {}
+  }
+  welcomeHistoryPushed = false;
   if (ws && !ws.hidden){
     ws.classList.add('closing');
     setTimeout(() => {
@@ -3924,12 +3963,31 @@ function completeWelcomeScreen(){
   }
 }
 
+window.addEventListener('popstate', () => {
+  if (isWelcomeOpen()){
+    welcomeHistoryPushed = false;
+    if (welcomeRevisit){
+      completeWelcomeScreen(true);
+    } else {
+      try {
+        history.pushState({ mytsWelcome: true }, '');
+        welcomeHistoryPushed = true;
+      } catch (e) {}
+      completeWelcomeScreen(true);
+    }
+    return;
+  }
+  if ($('report-modal') && !$('report-modal').hidden){
+    closePreview();
+  }
+});
+
 $('btn-install').addEventListener('click', triggerInstall);
 $('pwa-install-btn').addEventListener('click', triggerInstall);
 if ($('pwa-banner-install')) $('pwa-banner-install').addEventListener('click', triggerInstall);
 if ($('pwa-banner-dismiss')) $('pwa-banner-dismiss').addEventListener('click', dismissInstallPrompt);
-if ($('welcome-start-btn')) $('welcome-start-btn').addEventListener('click', completeWelcomeScreen);
-if ($('btn-revisit-welcome')) $('btn-revisit-welcome').addEventListener('click', openWelcomeScreen);
+if ($('welcome-start-btn')) $('welcome-start-btn').addEventListener('click', () => completeWelcomeScreen(false));
+if ($('btn-revisit-welcome')) $('btn-revisit-welcome').addEventListener('click', () => openWelcomeScreen(true));
 if ($('ws-lang-btn')) $('ws-lang-btn').addEventListener('click', () => { applyLang(lang === 'ms' ? 'en' : 'ms'); renderAll(); });
 
 window.addEventListener('beforeinstallprompt', e => {
@@ -4330,9 +4388,9 @@ renderAll();
 booting = false;
 dirtySinceBoot = false;
 try {
-  if (!localStorage.getItem(WELCOME_KEY) && !localStorage.getItem('mycuti-welcome-done-v1')) openWelcomeScreen();
+  if (!localStorage.getItem(WELCOME_KEY) && !localStorage.getItem('mycuti-welcome-done-v1')) openWelcomeScreen(false);
   else setTimeout(evaluateInstallPrompt, 900);
-} catch (e) { openWelcomeScreen(); }
+} catch (e) { openWelcomeScreen(false); }
 if (getFirebaseConfig() && navigator.onLine){
   ensureFirebase().catch(() => {});
 }
