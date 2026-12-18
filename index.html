@@ -476,6 +476,59 @@ table.pc-grid tfoot tr.pc-ft-main td{background:var(--tot);color:#1e293b}
 table.pc-grid tfoot td.tl{text-align:left;padding-left:10px}
 .pc-del-btn{background:transparent;border:none;color:var(--danger);cursor:pointer;font-size:14px;padding:4px 6px;border-radius:6px}
 .pc-del-btn:hover{background:rgba(220,38,38,.12)}
+
+/* Pemilih Format Laporan (Classic vs Moden) */
+.rm-style-switch,.rep-style-bar{display:inline-flex;background:rgba(0,0,0,.22);border-radius:9px;padding:2px;gap:2px}
+.rep-style-bar{background:var(--row-alt);border:1px solid var(--line);display:flex;width:100%}
+.rm-st-btn,.rep-st-btn{border:none;background:transparent;color:var(--head-ink);font:inherit;font-size:11px;font-weight:700;padding:5px 10px;border-radius:7px;cursor:pointer;transition:background-color .15s,color .15s}
+.rm-st-btn.active{background:#fff;color:var(--head)}
+.rep-st-btn{flex:1;color:var(--muted);padding:7px 10px;font-size:12px}
+.rep-st-btn.active{background:var(--head);color:var(--head-ink)}
+
+/* Templat Laporan PDF Versi Moden */
+.rm-theme-sel{background:rgba(255,255,255,.18);color:var(--head-ink);border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:4px 6px;font:inherit;font-size:11px;font-weight:600;cursor:pointer}
+.rm-theme-sel option{color:#0f172a;background:#fff}
+.modern-sheet{--m-banner-bg:#eff6ff;--m-banner-bd:#bfdbfe;--m-banner-ink:#1e3a8a;--m-pill-bg:#dbeafe;--m-pill-bd:#93c5fd;--m-th-bg:#dbeafe;--m-th-ink:#1e3a8a;--m-th-bd:#93c5fd;--m-wknd-th:#e2e8f0;--m-wknd-ink:#334155;--m-duty-bg:#eff6ff;--m-duty-ink:#1d4ed8;--m-duty-bd:#bfdbfe;--m-tot-bg:#fef9c3;--m-tot-ink:#713f12;--m-pri:#1e3a8a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#0f172a;font-size:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.modern-sheet[data-mtheme="emerald"]{--m-banner-bg:#ecfdf5;--m-banner-bd:#a7f3d0;--m-banner-ink:#065f46;--m-pill-bg:#d1fae5;--m-pill-bd:#6ee7b7;--m-th-bg:#d1fae5;--m-th-ink:#065f46;--m-th-bd:#6ee7b7;--m-wknd-th:#e2e8f0;--m-wknd-ink:#334155;--m-duty-bg:#ecfdf5;--m-duty-ink:#047857;--m-duty-bd:#a7f3d0;--m-tot-bg:#fef9c3;--m-tot-ink:#713f12;--m-pri:#065f46}
+.modern-sheet[data-mtheme="ocean"]{--m-banner-bg:#ecfeff;--m-banner-bd:#a5f3fc;--m-banner-ink:#155e75;--m-pill-bg:#cffafe;--m-pill-bd:#67e8f9;--m-th-bg:#cffafe;--m-th-ink:#155e75;--m-th-bd:#67e8f9;--m-wknd-th:#e2e8f0;--m-wknd-ink:#334155;--m-duty-bg:#ecfeff;--m-duty-ink:#0e7490;--m-duty-bd:#a5f3fc;--m-tot-bg:#fef9c3;--m-tot-ink:#713f12;--m-pri:#155e75}
+.modern-sheet[data-mtheme="plum"]{--m-banner-bg:#f5f3ff;--m-banner-bd:#ddd6fe;--m-banner-ink:#4c1d95;--m-pill-bg:#ede9fe;--m-pill-bd:#c4b5fd;--m-th-bg:#ede9fe;--m-th-ink:#4c1d95;--m-th-bd:#c4b5fd;--m-wknd-th:#e2e8f0;--m-wknd-ink:#334155;--m-duty-bg:#f5f3ff;--m-duty-ink:#6d28d9;--m-duty-bd:#ddd6fe;--m-tot-bg:#fef9c3;--m-tot-ink:#713f12;--m-pri:#4c1d95}
+.modern-sheet[data-mtheme="amber"]{--m-banner-bg:#fffbeb;--m-banner-bd:#fde68a;--m-banner-ink:#78350f;--m-pill-bg:#fef3c7;--m-pill-bd:#fcd34d;--m-th-bg:#fef3c7;--m-th-ink:#78350f;--m-th-bd:#fcd34d;--m-wknd-th:#e7e5e4;--m-wknd-ink:#44403c;--m-duty-bg:#fffbeb;--m-duty-ink:#b45309;--m-duty-bd:#fde68a;--m-tot-bg:#fde68a;--m-tot-ink:#78350f;--m-pri:#78350f}
+.modern-sheet[data-mtheme="grayscale"]{--m-banner-bg:#ffffff;--m-banner-bd:#111827;--m-banner-ink:#000000;--m-pill-bg:#f3f4f6;--m-pill-bd:#9ca3af;--m-th-bg:#e5e7eb;--m-th-ink:#000000;--m-th-bd:#111827;--m-wknd-th:#d1d5db;--m-wknd-ink:#111827;--m-duty-bg:#f3f4f6;--m-duty-ink:#111827;--m-duty-bd:#9ca3af;--m-tot-bg:#e5e7eb;--m-tot-ink:#000000;--m-pri:#000000;filter:grayscale(100%)}
+.m-banner{background:var(--m-banner-bg);color:var(--m-banner-ink);border:1.5px solid var(--m-banner-bd);border-radius:10px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.m-banner-co{font-size:15px;font-weight:800;letter-spacing:.4px}
+.m-banner-sub{font-size:11px;opacity:.85;margin-top:2px;letter-spacing:1.2px;font-weight:700}
+.m-banner-right{text-align:right}
+.m-wk-pill{display:inline-block;background:var(--m-pill-bg);border:1px solid var(--m-pill-bd);color:var(--m-banner-ink);padding:4px 10px;border-radius:999px;font-size:10.5px;font-weight:700}
+.m-pg{font-size:9px;opacity:.8;margin-top:4px}
+.m-meta-grid{display:grid;grid-template-columns:1.5fr 1.2fr .9fr .8fr;gap:8px;margin-bottom:10px}
+.m-meta-box{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:6px 9px}
+.m-meta-box span{display:block;font-size:8px;text-transform:uppercase;color:#64748b;font-weight:700;letter-spacing:.4px}
+.m-meta-box b{display:block;font-size:10.5px;color:#0f172a;margin-top:1px}
+.m-tbl-wrap{border:1px solid #cbd5e1;border-radius:9px;overflow:hidden;margin-bottom:10px}
+table.mtbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9.5px}
+table.mtbl th,table.mtbl td{border-bottom:1px solid #e2e8f0;border-right:1px solid #e2e8f0;padding:4px 4px;text-align:center;vertical-align:middle;overflow-wrap:anywhere}
+table.mtbl th:last-child,table.mtbl td:last-child{border-right:none}
+table.mtbl thead th{background:var(--m-th-bg);color:var(--m-th-ink);font-weight:800;font-size:9px;padding:6px 4px;border-bottom:2px solid var(--m-th-bd)}
+table.mtbl thead th.m-wknd{background:var(--m-wknd-th);color:var(--m-wknd-ink)}
+table.mtbl thead th small{display:block;font-weight:500;opacity:.85;font-size:8.5px}
+table.mtbl tbody tr:nth-child(even){background:#f8fafc}
+table.mtbl td.m-proj{text-align:left;padding-left:6px;font-weight:600;color:#0f172a}
+table.mtbl td.m-job{color:#475569;font-size:9px}
+table.mtbl td.m-wknd-cell{background:#f1f5f9}
+table.mtbl td.m-lv-cell{background:var(--m-tot-bg);color:var(--m-tot-ink);font-weight:800;font-size:9.5px;letter-spacing:1px}
+.m-hr{font-weight:700;color:#0f172a;font-size:10px}
+.m-duty{display:inline-block;margin-top:2px;background:var(--m-duty-bg);color:var(--m-duty-ink);border:1px solid var(--m-duty-bd);border-radius:4px;padding:0 4px;font-size:8px;font-weight:700}
+table.mtbl td.m-tot-col{background:var(--m-tot-bg);font-weight:800;color:var(--m-tot-ink);font-size:10px}
+table.mtbl tfoot tr td{background:#f1f5f9;font-weight:700;border-top:1px solid #cbd5e1;border-bottom:none;padding:5px 4px}
+table.mtbl tfoot tr.m-ft-tot td{background:#e2e8f0;color:#0f172a;font-size:10px}
+table.mtbl tfoot td.tl{text-align:left;padding-left:8px}
+.m-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.m-leg-card{flex:1;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:7px 10px}
+.m-leg-title{font-size:8.5px;font-weight:800;color:var(--m-pri);margin-bottom:4px;letter-spacing:.4px}
+.m-leg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 10px;font-size:8.5px;color:#334155}
+.m-sign-box{width:170px;text-align:center;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:24px 10px 7px;font-size:8.5px;color:#475569;font-weight:700}
+.m-sign-box div{border-top:1px solid #64748b;padding-top:3px}
+.m-doc-line{display:flex;justify-content:space-between;margin-top:6px;font-size:8.5px;color:#64748b}
 </style>
 </head>
 <body>
@@ -612,6 +665,21 @@ table.pc-grid tfoot td.tl{text-align:left;padding-left:10px}
           <button id="impbtn" class="btn btn-sec" type="button">⬆ Import JSON</button>
           <input type="file" id="impfile" accept="application/json,.json" hidden>
         </div>
+        <div class="field" style="margin-bottom:8px">
+          <label id="lbl-rep-style">Format Laporan PDF</label>
+          <div class="rep-style-bar" role="group" aria-label="Format Laporan PDF">
+            <button class="rep-st-btn active" data-rstyle="classic" type="button">Classic</button>
+            <button class="rep-st-btn" data-rstyle="modern" type="button">Moden</button>
+          </div>
+          <select id="set-mtheme" data-mtheme-sel style="margin-top:6px" hidden aria-label="Tema Laporan Moden">
+            <option value="navy">Tema Moden: Biru Light</option>
+            <option value="emerald">Tema Moden: Zamrud Light</option>
+            <option value="ocean">Tema Moden: Lautan Light</option>
+            <option value="plum">Tema Moden: Ungu Light</option>
+            <option value="amber">Tema Moden: Amber Light</option>
+            <option value="grayscale">Tema Moden: Hitam Putih (Grayscale)</option>
+          </select>
+        </div>
         <div class="btn-grid" style="margin-bottom:8px">
           <button id="prevbtn" class="btn btn-sec" type="button">👁 Pratonton Laporan</button>
           <button id="pdfbtn" class="btn btn-primary" type="button">🖨 Cetak / PDF</button>
@@ -699,6 +767,18 @@ service cloud.firestore {
   <div class="rm-bar">
     <span class="rm-title" id="rm-title">Pratonton Laporan (A4)</span>
     <div class="rm-ctrls">
+      <div class="rm-style-switch" role="group" aria-label="Format Laporan">
+        <button class="rm-st-btn active" data-rstyle="classic" type="button">Classic</button>
+        <button class="rm-st-btn" data-rstyle="modern" type="button">Moden</button>
+      </div>
+      <select class="rm-theme-sel" id="rm-mtheme" data-mtheme-sel hidden aria-label="Tema Laporan Moden">
+        <option value="navy">Biru Light</option>
+        <option value="emerald">Zamrud Light</option>
+        <option value="ocean">Lautan Light</option>
+        <option value="plum">Ungu Light</option>
+        <option value="amber">Amber Light</option>
+        <option value="grayscale">Hitam Putih</option>
+      </select>
       <button class="icon-btn" id="rm-zout" type="button" aria-label="Zum keluar">−</button>
       <span class="rm-zoom" id="rm-zoom-lbl">100%</span>
       <button class="icon-btn" id="rm-zin" type="button" aria-label="Zum masuk">+</button>
@@ -732,6 +812,8 @@ const OLDEST_KEY = 'timesheet-perunding-none';
 const THEME_KEY = 'timesheet-perunding-theme';
 const LANG_KEY = 'timesheet-perunding-lang';
 const VIEW_MODE_KEY = 'timesheet-perunding-view-mode';
+const REPORT_STYLE_KEY = 'timesheet-perunding-report-style';
+const MODERN_THEME_KEY = 'timesheet-perunding-modern-theme';
 const LEAVE_OPTS = [
   ['','noLeave'],
   ['AL','AL'],
@@ -1373,6 +1455,8 @@ let store = loadStore();
 let wk = startWeek(store.lastWeek);
 let activeTab = 'daily';
 let viewMode = 'mobile';
+let reportStyle = 'classic';
+let modernTheme = 'navy';
 let activeDay = (wk === todayMonday()) ? todayDayIndex() : 0;
 let expandedProj = 0;
 let dirtySinceBoot = false;
@@ -1672,6 +1756,28 @@ function applyViewMode(mode, skipRender){
   if (!skipRender) renderAll();
 }
 
+function applyReportStyle(style, skipBuild){
+  reportStyle = (style === 'modern') ? 'modern' : 'classic';
+  try { localStorage.setItem(REPORT_STYLE_KEY, reportStyle); } catch (e) {}
+  document.querySelectorAll('[data-rstyle]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.rstyle === reportStyle);
+  });
+  document.querySelectorAll('[data-mtheme-sel]').forEach(sel => {
+    sel.hidden = reportStyle !== 'modern';
+  });
+  if (!skipBuild) buildPrintSheet(computeTotals());
+}
+
+function applyModernTheme(theme, skipBuild){
+  const allowed = ['navy','emerald','ocean','plum','amber','grayscale'];
+  modernTheme = allowed.includes(theme) ? theme : 'navy';
+  try { localStorage.setItem(MODERN_THEME_KEY, modernTheme); } catch (e) {}
+  document.querySelectorAll('[data-mtheme-sel]').forEach(sel => {
+    sel.value = modernTheme;
+  });
+  if (!skipBuild) buildPrintSheet(computeTotals());
+}
+
 function applyTheme(t){
   const val = t || 'auto';
   document.documentElement.setAttribute('data-theme', val);
@@ -1938,6 +2044,10 @@ function renderPcSheet(calc){
     + (hasPrevWeek ? `<button type="button" class="btn btn-sec btn-sm" data-act="copy-prev-week-proj">${t.qfLoadPrevWeek}</button>` : '')
     + `</div>`
     + `<div class="pc-toolbar-right">`
+    + `<div class="rep-style-bar" style="width:auto" role="group" aria-label="Format Laporan PDF">`
+    + `<button class="rep-st-btn${reportStyle==='classic'?' active':''}" data-rstyle="classic" type="button">Classic</button>`
+    + `<button class="rep-st-btn${reportStyle==='modern'?' active':''}" data-rstyle="modern" type="button">Moden</button>`
+    + `</div>`
     + `<button type="button" class="btn btn-sec btn-sm" data-act="preview">${t.previewBtn}</button>`
     + `<button type="button" class="btn btn-primary btn-sm" data-act="print">${t.pdfBtn}</button>`
     + `</div></div>`;
@@ -2165,12 +2275,94 @@ function renderSummary(calc){
     + t.dutyOpts.slice(1).map(o => `<div class="leg-item"><b>${o[0]}</b><span>${o[1].slice(4)}</span></div>`).join('')
     + `</div></div>`;
 
+  html += `<div class="rep-style-bar" style="margin-bottom:8px" role="group" aria-label="Format Laporan PDF">`
+    + `<button class="rep-st-btn${reportStyle==='classic'?' active':''}" data-rstyle="classic" type="button">📄 Classic</button>`
+    + `<button class="rep-st-btn${reportStyle==='modern'?' active':''}" data-rstyle="modern" type="button">✨ Moden</button>`
+    + `</div>`;
   html += `<button type="button" class="btn btn-primary" data-act="preview">${t.previewSummaryBtn}</button>`;
   $('tab-summary').innerHTML = html;
 }
 
 /* ---------- bina jadual cetak & pratonton A4 ---------- */
 function buildPrintSheet(calc){
+  const h = (reportStyle === 'modern') ? buildModernPrintSheet(calc) : buildClassicPrintSheet(calc);
+  $('print-sheet').innerHTML = h;
+  if (!$('report-modal').hidden){
+    $('preview-paper').innerHTML = h;
+    layoutPreview();
+  }
+}
+
+function buildModernPrintSheet(calc){
+  const w = W(), n = w.rows.length, p = store.profile, t = L();
+  let h = `<div class="modern-sheet" data-mtheme="${esc(modernTheme)}">`
+    + `<div class="m-banner">`
+    + `<div><div class="m-banner-co">${esc((p.company || 'PERUNDING JPT SDN BHD').toUpperCase())}</div><div class="m-banner-sub">WEEKLY TIME SHEET</div></div>`
+    + `<div class="m-banner-right"><div class="m-wk-pill">${esc(weekRangeStr())}</div><div class="m-pg">Page No. &nbsp;&nbsp;&nbsp;&nbsp;</div></div>`
+    + `</div>`
+    + `<div class="m-meta-grid">`
+    + `<div class="m-meta-box"><span>${esc(t.printMeta[0])}</span><b>${esc(p.name || '-')}</b></div>`
+    + `<div class="m-meta-box"><span>${esc(t.printMeta[1])}</span><b>${esc(p.pos || '-')}</b></div>`
+    + `<div class="m-meta-box"><span>${esc(t.printMeta[2])}</span><b>${esc(p.dept || '-')}</b></div>`
+    + `<div class="m-meta-box"><span>Doc. Ref.</span><b>${esc(p.docref || 'JPT/TS')}</b></div>`
+    + `</div>`;
+
+  h += `<div class="m-tbl-wrap"><table class="mtbl"><colgroup>`
+    + `<col style="width:4%"><col style="width:21%"><col style="width:7.5%">`
+    + `<col style="width:6%"><col style="width:6%"><col style="width:6%"><col style="width:6%"><col style="width:6%"><col style="width:6%"><col style="width:6%">`
+    + `<col style="width:6.5%"><col style="width:8%"><col style="width:11%">`
+    + `</colgroup><thead><tr>`
+    + `<th>#</th><th>${esc(t.printCols[1])}</th><th>${esc(t.printCols[2])}</th>`;
+  for (let j=0; j<7; j++){
+    const dx = addDays(wk, j);
+    h += `<th class="${j>4?'m-wknd':''}">${esc(t.daysShort[j])}<small>${dx.d} ${esc(dx.m)}</small></th>`;
+  }
+  h += `<th>${esc(t.printCols[3])}</th><th>${esc(t.printCols[4])}</th><th>${esc(t.printCols[5])}</th></tr></thead><tbody>`;
+
+  w.rows.forEach((r, i) => {
+    h += `<tr><td>${i+1}</td><td class="m-proj">${esc(r.p)}</td><td class="m-job">${esc(r.j)}</td>`;
+    for (let j=0; j<7; j++){
+      if (isFull(j)){
+        if (i === 0){
+          const lvTxt = w.leave[j] === 'OFF' ? 'OFF DAY' : w.leave[j];
+          h += `<td rowspan="${n}" class="m-lv-cell">${esc(lvTxt).split('').join('<br>')}</td>`;
+        }
+      } else {
+        const val = parseHour(r.h[j]).v;
+        const dc = r.d[j] ? `<br><span class="m-duty">${esc(r.d[j])}</span>` : '';
+        h += `<td class="${j>4?'m-wknd-cell':''}">${val > 0 ? `<span class="m-hr">${val.toFixed(1)}</span>` : ''}${dc}</td>`;
+      }
+    }
+    h += `<td class="m-tot-col">${calc.rowT[i].toFixed(1)}</td><td><b>${esc(r.v)}</b></td><td>${esc(r.r)}</td></tr>`;
+  });
+
+  h += `</tbody><tfoot>`
+    + `<tr><td colspan="3" class="tl">${esc(t.kpiNormal)}</td>`
+    + Array.from({length:7}, (_, j) => isFull(j) ? `<td>-</td>` : `<td>${j<5 ? calc.dayN[j].toFixed(1) : '-'}</td>`).join('')
+    + `<td>${calc.wn.toFixed(1)}</td><td colspan="2"></td></tr>`
+    + `<tr><td colspan="3" class="tl">${esc(t.kpiOt)}</td>`
+    + Array.from({length:7}, (_, j) => isFull(j) ? `<td>-</td>` : `<td>${calc.dayE[j].toFixed(1)}</td>`).join('')
+    + `<td>${calc.we.toFixed(1)}</td><td colspan="2"></td></tr>`
+    + `<tr class="m-ft-tot"><td colspan="3" class="tl">${esc(t.kpiTotal)}</td>`
+    + Array.from({length:7}, (_, j) => isFull(j) ? `<td>-</td>` : `<td>${calc.dayT[j].toFixed(1)}</td>`).join('')
+    + `<td>${calc.wt.toFixed(1)}</td><td colspan="2"></td></tr>`
+    + `</tfoot></table></div>`;
+
+  h += `<div class="m-foot">`
+    + `<div class="m-leg-card"><div class="m-leg-title">LEGEND OF DUTIES</div>`
+    + `<div class="m-leg-grid">`
+    + `<div><b>A</b> - Design Works</div><div><b>D</b> - Drafting Works</div><div><b>G</b> - Research</div>`
+    + `<div><b>B</b> - Report Writing</div><div><b>E</b> - Administrative Works</div><div><b>H</b> - Attending Meeting</div>`
+    + `<div><b>C</b> - Checking Drawings</div><div><b>F</b> - Review Design Calc.</div><div><b>J</b> - Review Shop Drawings</div>`
+    + `</div></div>`
+    + `<div class="m-sign-box"><div>${esc(t.printApproved)}</div></div>`
+    + `</div>`
+    + `<div class="m-doc-line"><span>Doc. Ref.: ${esc(p.docref || 'JPT/TS')} · Rev. No.: 0</span><span>${esc(t.printNote)}</span></div>`
+    + `</div>`;
+  return h;
+}
+
+function buildClassicPrintSheet(calc){
   const w = W(), n = w.rows.length, p = store.profile;
   const EN_MON_TITLE = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const EN_MON_UP = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
@@ -2192,7 +2384,7 @@ function buildPrintSheet(calc){
     + `<tr><td class="p-meta-lbl">Department:</td><td class="p-meta-val">${esc(p.dept || '')}</td></tr>`
     + `<tr><td class="p-meta-lbl">Week Ending:</td><td class="p-meta-val bold">${esc(weekEndingStr)}</td></tr>`
     + `</table>`
-    + `<div class="p-page-no">Page No. <b>1</b></div>`
+    + `<div class="p-page-no">Page No. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div>`
     + `</div>`;
 
   h += `<table class="ptbl"><colgroup>`
@@ -2282,12 +2474,7 @@ function buildPrintSheet(calc){
     + `<div class="p-sign"><div>APPROVED BY</div></div>`
     + `</div>`
     + `<div class="p-doc-foot"><div class="p-doc-ref">Doc. Ref.: ${esc(p.docref || 'JPT/TS')}</div><div class="p-rev-no">Rev. No.: 0</div></div>`;
-
-  $('print-sheet').innerHTML = h;
-  if (!$('report-modal').hidden){
-    $('preview-paper').innerHTML = h;
-    layoutPreview();
-  }
+  return h;
 }
 
 /* ---------- modal pratonton laporan ---------- */
@@ -2500,6 +2687,9 @@ function goWeek(iso){
 
 /* ---------- peristiwa ---------- */
 document.addEventListener('click', e => {
+  const rs = e.target.closest('[data-rstyle]');
+  if (rs){ applyReportStyle(rs.dataset.rstyle); return; }
+
   const nav = e.target.closest('.nav-item, .pc-nav-btn');
   if (nav){ switchTab(nav.dataset.tab); return; }
 
@@ -2640,6 +2830,7 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.id === 'theme'){ applyTheme(t.value); return; }
+  if (t.dataset.mthemeSel !== undefined){ applyModernTheme(t.value); return; }
   if (t.id === 'lang'){ applyLang(t.value); renderAll(); return; }
   if (t.id === 'wk'){ if (isISO(t.value)) goWeek(t.value); return; }
   if (t.id === 'set-region'){
@@ -3367,6 +3558,8 @@ $('btn-view-mode').addEventListener('click', () => {
 try { applyLang(localStorage.getItem(LANG_KEY) || 'ms'); } catch (e) { applyLang('ms'); }
 try { applyTheme(localStorage.getItem(THEME_KEY) || 'auto'); } catch (e) { applyTheme('auto'); }
 try { applyViewMode(localStorage.getItem(VIEW_MODE_KEY) || 'mobile', true); } catch (e) { applyViewMode('mobile', true); }
+try { applyReportStyle(localStorage.getItem(REPORT_STYLE_KEY) || 'classic', true); } catch (e) { applyReportStyle('classic', true); }
+try { applyModernTheme(localStorage.getItem(MODERN_THEME_KEY) || 'navy', true); } catch (e) { applyModernTheme('navy', true); }
 fillProfile();
 W();
 renderAll();
