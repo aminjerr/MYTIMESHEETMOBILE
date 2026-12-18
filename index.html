@@ -247,12 +247,21 @@ html,body{margin:0;padding:0;background:var(--bg);background-image:var(--bg-grad
 
 /* Top Header melekat */
 .topbar{position:sticky;top:0;z-index:20;background:var(--head);color:var(--head-ink);padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
-.top-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.top-row{display:flex;flex-direction:column;align-items:stretch;gap:6px}
 .brand{min-width:0}
 .brand-sub{font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.3px}
-.brand-title{font-size:16px;font-weight:700;letter-spacing:.5px}
-.top-actions{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.brand-title{font-size:15px;font-weight:700;letter-spacing:.4px;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden}
+#top-user{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1;font-weight:400;font-size:12.5px;opacity:.9}
+.top-actions{display:flex;gap:5px;align-items:center;flex-wrap:nowrap}
+.top-actions .icon-btn{flex:1 1 0;text-align:center;white-space:nowrap;padding:6px 6px;font-size:11.5px}
+:root[data-view="pc"] .top-row{flex-direction:row;justify-content:space-between;align-items:center;gap:10px}
+:root[data-view="pc"] .top-actions{flex-shrink:0}
+:root[data-view="pc"] .top-actions .icon-btn{flex:0 0 auto;padding:7px 10px;font-size:12px}
 .icon-btn{background:rgba(255,255,255,.16);color:var(--head-ink);border:none;border-radius:10px;padding:7px 10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+@keyframes wkSlideNext{from{opacity:.4;transform:translateX(22px)}to{opacity:1;transform:translateX(0)}}
+@keyframes wkSlidePrev{from{opacity:.4;transform:translateX(-22px)}to{opacity:1;transform:translateX(0)}}
+.wk-anim-next{animation:wkSlideNext .22s ease-out}
+.wk-anim-prev{animation:wkSlidePrev .22s ease-out}
 .icon-btn:active{transform:scale(.96)}
 
 /* Pemilih minggu dalam header */
@@ -725,7 +734,7 @@ table.mtbl tfoot td.tl{text-align:left;padding-left:8px}
     <div class="top-row">
       <div class="brand">
         <div class="brand-sub" id="top-company">NAMA SYARIKAT</div>
-        <div class="brand-title">TIME SHEET <span id="top-user" style="font-weight:400;font-size:13px;opacity:.9"></span><span class="save-pill" id="save-badge">✓ Disimpan</span></div>
+        <div class="brand-title">TIME SHEET <span id="top-user"></span><span class="save-pill" id="save-badge">✓ Disimpan</span></div>
       </div>
       <div class="top-actions">
         <button class="icon-btn" id="btn-install" type="button" hidden>📲 Pasang</button>
@@ -1028,7 +1037,7 @@ const I18N = {
     unit: 'j',
     toggleLangBtn: '🌐 EN',
     todayBtn: 'Hari Ini',
-    wkHint: 'Ketik untuk tukar tarikh minggu',
+    wkHint: 'Ketik untuk tukar tarikh · Leret kiri/kanan tukar minggu',
     kpiTotal: 'Jumlah Jam',
     kpiNormal: 'Normal',
     kpiOt: 'Lebih Masa',
@@ -1209,7 +1218,7 @@ const I18N = {
     unit: 'h',
     toggleLangBtn: '🌐 BM',
     todayBtn: 'Today',
-    wkHint: 'Tap to change week date',
+    wkHint: 'Tap to change date · Swipe left/right to switch week',
     kpiTotal: 'Total Hours',
     kpiNormal: 'Normal',
     kpiOt: 'Overtime',
@@ -2942,13 +2951,52 @@ function fillProfile(){
   renderCalendarUI();
 }
 
-function goWeek(iso){
+function goWeek(iso, dir){
   wk = startWeek(iso);
   $('wk').value = wk;
   W();
   activeDay = (wk === todayMonday()) ? todayDayIndex() : 0;
   renderAll();
+  if (dir === 'next' || dir === 'prev'){
+    const cls = dir === 'next' ? 'wk-anim-next' : 'wk-anim-prev';
+    [$('wk-jump'), document.querySelector('.main')].forEach(el => {
+      if (!el) return;
+      el.classList.remove('wk-anim-next', 'wk-anim-prev');
+      void el.offsetWidth;
+      el.classList.add(cls);
+    });
+  }
 }
+
+(function initWeekSwipe(){
+  let sx = 0, sy = 0, tracking = false;
+  const onStart = e => {
+    if (!e.touches || e.touches.length !== 1) return;
+    if (e.target.closest('.day-pills, .pc-table-wrap, input, select, textarea, .theme-gallery')) return;
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+    tracking = true;
+  };
+  const onEnd = e => {
+    if (!tracking || !e.changedTouches || !e.changedTouches.length) return;
+    tracking = false;
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6){
+      goWeek(shiftWeek(wk, dx < 0 ? 1 : -1), dx < 0 ? 'next' : 'prev');
+    }
+  };
+  const wkBar = document.querySelector('.wk-bar');
+  const mainEl = document.querySelector('.main');
+  if (wkBar){
+    wkBar.addEventListener('touchstart', onStart, {passive:true});
+    wkBar.addEventListener('touchend', onEnd, {passive:true});
+  }
+  if (mainEl){
+    mainEl.addEventListener('touchstart', onStart, {passive:true});
+    mainEl.addEventListener('touchend', onEnd, {passive:true});
+  }
+})();
 
 /* ---------- peristiwa ---------- */
 document.addEventListener('click', e => {
@@ -3188,8 +3236,8 @@ $('btn-lang').addEventListener('click', () => {
   renderAll();
 });
 
-$('prevw').addEventListener('click', () => goWeek(shiftWeek(wk, -1)));
-$('nextw').addEventListener('click', () => goWeek(shiftWeek(wk, 1)));
+$('prevw').addEventListener('click', () => goWeek(shiftWeek(wk, -1), 'prev'));
+$('nextw').addEventListener('click', () => goWeek(shiftWeek(wk, 1), 'next'));
 $('btn-today').addEventListener('click', () => {
   wk = todayMonday();
   $('wk').value = wk;
