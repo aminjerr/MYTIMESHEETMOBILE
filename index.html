@@ -684,6 +684,7 @@ table.mtbl tfoot td.tl{text-align:left;padding-left:8px}
           <button id="prevbtn" class="btn btn-sec" type="button">👁 Pratonton Laporan</button>
           <button id="pdfbtn" class="btn btn-primary" type="button">🖨 Cetak / PDF</button>
         </div>
+        <button id="xlsxbtn" class="btn btn-sec" type="button" style="margin-bottom:8px" data-act="export-xlsx">📊 Eksport Excel (.xlsx)</button>
         <button id="clearw" class="btn btn-danger" type="button">🗑 Kosongkan Data Minggu Ini</button>
         <p id="save-detail" style="font-size:11px;font-weight:600;color:var(--ok);margin:10px 0 4px;text-align:center"></p>
         <p id="lbl-autosave" style="font-size:11px;color:var(--muted);margin:0;text-align:center">Data disimpan automatik dalam pelayar telefon anda dan serasi dengan versi desktop.</p>
@@ -784,6 +785,7 @@ service cloud.firestore {
       <button class="icon-btn" id="rm-zin" type="button" aria-label="Zum masuk">+</button>
       <button class="icon-btn" id="rm-zfit" type="button">Muat</button>
       <button class="icon-btn" id="rm-print" type="button">🖨 PDF</button>
+      <button class="icon-btn" id="rm-xlsx" type="button" data-act="export-xlsx">📊 Excel</button>
       <button class="icon-btn" id="rm-close" type="button" aria-label="Tutup">✕</button>
     </div>
   </div>
@@ -2050,6 +2052,7 @@ function renderPcSheet(calc){
     + `</div>`
     + `<button type="button" class="btn btn-sec btn-sm" data-act="preview">${t.previewBtn}</button>`
     + `<button type="button" class="btn btn-primary btn-sm" data-act="print">${t.pdfBtn}</button>`
+    + `<button type="button" class="btn btn-sec btn-sm" data-act="export-xlsx">📊 Excel (.xlsx)</button>`
     + `</div></div>`;
 
   html += `<div class="pc-table-wrap"><table class="pc-grid"><thead><tr>`
@@ -2280,6 +2283,7 @@ function renderSummary(calc){
     + `<button class="rep-st-btn${reportStyle==='modern'?' active':''}" data-rstyle="modern" type="button">✨ Moden</button>`
     + `</div>`;
   html += `<button type="button" class="btn btn-primary" data-act="preview">${t.previewSummaryBtn}</button>`;
+  html += `<button type="button" class="btn btn-sec" data-act="export-xlsx" style="margin-top:8px">📊 Eksport Excel (.xlsx) · Classic</button>`;
   $('tab-summary').innerHTML = html;
 }
 
@@ -2796,6 +2800,8 @@ document.addEventListener('click', e => {
       openPreview();
     } else if (act.dataset.act === 'print'){
       window.print();
+    } else if (act.dataset.act === 'export-xlsx'){
+      exportClassicXlsx();
     }
   }
 });
@@ -3074,6 +3080,291 @@ function printTitle(){
   const safe = s => String(s || '').replace(/[\\/:*?"<>|]/g,'').replace(/\s+/g,' ').trim();
   const who = safe(store.profile.name) || L().unnamedPrint;
   return safe(`Timesheet ${who} ${weekRangeStr()}`);
+}
+
+let excelJsPromise = null;
+function loadExcelJS(){
+  if (window.ExcelJS) return Promise.resolve(window.ExcelJS);
+  if (excelJsPromise) return excelJsPromise;
+  excelJsPromise = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';
+    s.onload = () => window.ExcelJS ? resolve(window.ExcelJS) : reject(new Error('ExcelJS gagal dimuatkan'));
+    s.onerror = () => { excelJsPromise = null; reject(new Error('Gagal muat turun pustaka Excel (sila semak internet)')); };
+    document.head.appendChild(s);
+  });
+  return excelJsPromise;
+}
+
+async function exportClassicXlsx(){
+  try {
+    showToast(lang === 'en' ? 'Generating Excel (.xlsx)...' : 'Menjana fail Excel (.xlsx)...');
+    const ExcelJS = await loadExcelJS();
+    const w = W(), n = w.rows.length, p = store.profile, calc = computeTotals();
+    const EN_MON_TITLE = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const EN_MON_UP = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+    const fmtDateParts = offset => {
+      const d = parseISO(wk); d.setDate(d.getDate() + offset);
+      return { d: d.getDate(), mt: EN_MON_TITLE[d.getMonth()], mu: EN_MON_UP[d.getMonth()], y: d.getFullYear() };
+    };
+    const sD = fmtDateParts(0);
+    const endOffset = (calc.dayT[5] === 0 && calc.dayT[6] === 0) ? 4 : 6;
+    const eD = fmtDateParts(endOffset);
+    const weekEndingStr = `${sD.d} ${sD.mu} ${sD.y} - ${eD.d} ${eD.mu} ${eD.y}`;
+
+    const wb = new ExcelJS.Workbook();
+    const ws = wb.addWorksheet('Time Sheet', {
+      pageSetup: { paperSize: 9, orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 1 }
+    });
+
+    ws.columns = [
+      { width: 6 }, { width: 38 }, { width: 13 },
+      { width: 8.5 }, { width: 8.5 }, { width: 8.5 }, { width: 8.5 }, { width: 8.5 }, { width: 8.5 }, { width: 8.5 },
+      { width: 10 }, { width: 13 }, { width: 18 }
+    ];
+
+    const fBase = (sz=10, bold=false, color='FF000000') => ({ name: 'Arial', size: sz, bold, color: { argb: color } });
+    const fillYel = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFFF00' } };
+    const bThin = { style: 'thin', color: { argb: 'FF000000' } };
+    const bMed = { style: 'medium', color: { argb: 'FF000000' } };
+
+    ws.mergeCells('A1:M1');
+    ws.getCell('A1').value = (p.company || 'PERUNDING JPT SDN BHD').toUpperCase();
+    ws.getCell('A1').font = fBase(14, true);
+    ws.getCell('A1').alignment = { horizontal: 'center', vertical: 'middle' };
+
+    ws.mergeCells('A2:M2');
+    ws.getCell('A2').value = 'TIME SHEET';
+    ws.getCell('A2').font = fBase(12, true);
+    ws.getCell('A2').alignment = { horizontal: 'center', vertical: 'middle' };
+
+    const metaRows = [
+      ['Name:', (p.name || '').toUpperCase(), true],
+      ['Position:', (p.pos || '').toUpperCase(), false],
+      ['Department:', (p.dept || '').toUpperCase(), false],
+      ['Week Ending:', weekEndingStr, true]
+    ];
+    metaRows.forEach((mr, idx) => {
+      const r = 3 + idx;
+      ws.getCell(r, 1).value = mr[0];
+      ws.getCell(r, 1).font = fBase(10, false);
+      ws.mergeCells(r, 2, r, 4);
+      const vc = ws.getCell(r, 2);
+      vc.value = mr[1];
+      vc.font = fBase(10, mr[2]);
+      for (let c = 2; c <= 4; c++) ws.getCell(r, c).border = { bottom: bMed };
+    });
+    ws.getCell(6, 11).value = 'Page No.';
+    ws.getCell(6, 11).font = fBase(10, false);
+
+    ws.mergeCells('A8:A9'); ws.getCell('A8').value = 'ITEM';
+    ws.mergeCells('B8:B9'); ws.getCell('B8').value = 'PROJECT';
+    ws.mergeCells('C8:C9'); ws.getCell('C8').value = 'JOB NUMBER';
+    ws.mergeCells('D8:J8'); ws.getCell('D8').value = 'DATE';
+    ws.mergeCells('K8:K9'); ws.getCell('K8').value = 'TOTAL\nHOUR';
+    ws.mergeCells('L8:L9'); ws.getCell('L8').value = 'VERIFIED BY';
+    ws.mergeCells('M8:M9'); ws.getCell('M8').value = 'REMARKS';
+
+    for (let j = 0; j < 7; j++){
+      const dx = fmtDateParts(j);
+      const c = ws.getCell(9, 4 + j);
+      c.value = `${dx.d}-${dx.mt}`;
+      c.fill = fillYel;
+    }
+    for (let r = 8; r <= 9; r++){
+      for (let c = 1; c <= 13; c++){
+        const cell = ws.getCell(r, c);
+        cell.font = fBase(10, true);
+        cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+        cell.border = {
+          top: r === 8 ? bMed : bThin,
+          bottom: r === 9 ? bMed : bThin,
+          left: c === 1 ? bMed : bThin,
+          right: c === 13 ? bMed : bThin
+        };
+      }
+    }
+
+    const startRow = 10;
+    w.rows.forEach((r, i) => {
+      const rTop = startRow + i * 2;
+      const rBot = rTop + 1;
+      const isLast = (i === n - 1);
+
+      ws.mergeCells(rTop, 1, rBot, 1);
+      ws.getCell(rTop, 1).value = i + 1;
+      ws.getCell(rTop, 1).font = fBase(10, false);
+
+      ws.mergeCells(rTop, 2, rBot, 2);
+      ws.getCell(rTop, 2).value = r.p || '';
+      ws.getCell(rTop, 2).font = fBase(10, false, 'FF0000CC');
+
+      ws.mergeCells(rTop, 3, rBot, 3);
+      ws.getCell(rTop, 3).value = r.j || '';
+      ws.getCell(rTop, 3).font = fBase(10, false, 'FF0000CC');
+
+      for (let j = 0; j < 7; j++){
+        const col = 4 + j;
+        if (isFull(j)){
+          if (i === 0){
+            const lvTxt = (w.leave[j] === 'OFF' ? 'OFFDAY' : w.leave[j]).split('').join('\n');
+            ws.mergeCells(startRow, col, startRow + n * 2 - 1, col);
+            const lc = ws.getCell(startRow, col);
+            lc.value = lvTxt;
+            lc.font = fBase(10, true, 'FF0000CC');
+            lc.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+          }
+        } else {
+          const val = parseHour(r.h[j]).v;
+          const ct = ws.getCell(rTop, col);
+          ct.value = val > 0 ? val : null;
+          ct.numFmt = '0.0';
+          ct.fill = fillYel;
+          ct.font = fBase(10, false);
+          ct.alignment = { horizontal: 'center', vertical: 'middle' };
+
+          const cb = ws.getCell(rBot, col);
+          cb.value = r.d[j] || '';
+          cb.font = fBase(9, false, 'FF0000CC');
+          cb.alignment = { horizontal: 'center', vertical: 'middle' };
+        }
+      }
+
+      ws.mergeCells(rTop, 11, rBot, 11);
+      const totCell = ws.getCell(rTop, 11);
+      totCell.value = { formula: `SUM(D${rTop}:J${rTop})`, result: calc.rowT[i] };
+      totCell.numFmt = '0.0';
+      totCell.fill = fillYel;
+      totCell.font = fBase(10, false);
+      totCell.alignment = { horizontal: 'center', vertical: 'top' };
+
+      ws.mergeCells(rTop, 12, rBot, 12);
+      ws.getCell(rTop, 12).value = r.v || '';
+      ws.getCell(rTop, 12).font = fBase(10, true, 'FF0000CC');
+
+      ws.mergeCells(rTop, 13, rBot, 13);
+      ws.getCell(rTop, 13).value = r.r || '';
+      ws.getCell(rTop, 13).font = fBase(10, false);
+
+      [1, 2, 3, 12, 13].forEach(c => {
+        ws.getCell(rTop, c).alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+      });
+      for (let rr = rTop; rr <= rBot; rr++){
+        for (let cc = 1; cc <= 13; cc++){
+          ws.getCell(rr, cc).border = {
+            top: bThin,
+            bottom: (isLast && rr === rBot) ? bMed : bThin,
+            left: cc === 1 ? bMed : bThin,
+            right: cc === 13 ? bMed : bThin
+          };
+        }
+      }
+    });
+
+    const s1 = startRow + n * 2;
+    const s2 = s1 + 1, s3 = s1 + 2, s4 = s1 + 3, s5 = s1 + 4;
+    const sumDefs = [
+      [s1, 'Normal Working Hours Per Day', calc.dayN, calc.wn, false],
+      [s2, 'Extra Working Hours Per Day', calc.dayE, calc.we, false],
+      [s3, 'Total Working Hours Per Day', calc.dayT, calc.wt, true]
+    ];
+    sumDefs.forEach(([rr, lbl, arr, tot, isBold]) => {
+      ws.mergeCells(rr, 1, rr, 3);
+      ws.getCell(rr, 1).value = lbl;
+      ws.getCell(rr, 1).font = fBase(10, false);
+      ws.getCell(rr, 1).alignment = { horizontal: 'left', vertical: 'middle' };
+      for (let j = 0; j < 7; j++){
+        const col = 4 + j;
+        const c = ws.getCell(rr, col);
+        if (!isFull(j)){
+          c.value = arr[j];
+          c.numFmt = '0.0';
+          c.fill = fillYel;
+          const isBlueZero = (rr === s2 && arr[j] === 0);
+          c.font = fBase(10, isBold, isBlueZero ? 'FF0000CC' : 'FF000000');
+          c.alignment = { horizontal: 'center', vertical: 'middle' };
+        }
+      }
+      const kt = ws.getCell(rr, 11);
+      kt.value = { formula: `SUM(D${rr}:J${rr})`, result: tot };
+      kt.numFmt = '0.0';
+      kt.fill = fillYel;
+      kt.font = fBase(10, true, (rr === s2 && tot === 0) ? 'FF0000CC' : 'FF000000');
+      kt.alignment = { horizontal: 'center', vertical: 'middle' };
+      ws.mergeCells(rr, 12, rr, 13);
+      for (let cc = 1; cc <= 13; cc++){
+        ws.getCell(rr, cc).border = {
+          top: rr === s1 ? bMed : bThin,
+          bottom: bThin,
+          left: cc === 1 ? bMed : bThin,
+          right: cc === 13 ? bMed : bThin
+        };
+      }
+    });
+
+    [[s4, 'TOTAL WEEKLY NORMAL WORKING HOURS', `K${s1}`, calc.wn, false],
+     [s5, 'TOTAL WEEKLY EXTRA WORKING HOURS', `K${s2}`, calc.we, true]].forEach(([rr, lbl, fml, val, isLast]) => {
+      ws.mergeCells(rr, 4, rr, 10);
+      ws.getCell(rr, 4).value = lbl;
+      ws.getCell(rr, 4).font = fBase(10, true);
+      ws.getCell(rr, 4).alignment = { horizontal: 'left', vertical: 'middle' };
+      const kt = ws.getCell(rr, 11);
+      kt.value = { formula: fml, result: val };
+      kt.numFmt = '0.0';
+      kt.fill = fillYel;
+      kt.font = fBase(10, true, (rr === s5 && val === 0) ? 'FF0000CC' : 'FF000000');
+      kt.alignment = { horizontal: 'center', vertical: 'middle' };
+      ws.mergeCells(rr, 12, rr, 13);
+      for (let cc = 4; cc <= 13; cc++){
+        ws.getCell(rr, cc).border = {
+          top: bThin,
+          bottom: isLast ? bMed : bThin,
+          left: cc === 4 ? bMed : bThin,
+          right: cc === 13 ? bMed : bThin
+        };
+      }
+    });
+
+    const fRow = s5 + 2;
+    ws.getCell(fRow, 2).value = 'LEGEND OF DUTIES:';
+    ws.getCell(fRow, 2).font = fBase(9, false);
+    const leg = [
+      ['A- DESIGN WORKS', 'D- DRAFTING WORKS', 'G- RESEARCH'],
+      ['B- REPORT WRITING', 'E- ADMINISTRATIVE WORKS', 'H-ATTENDING MEETING'],
+      ['C- CHECKING DRAWINGS', 'F- REVIEW DESIGN CALCULATION', 'J - REVIEW SHOP DRAWINGS']
+    ];
+    leg.forEach((rowArr, idx) => {
+      const rr = fRow + 1 + idx;
+      ws.getCell(rr, 2).value = rowArr[0]; ws.getCell(rr, 2).font = fBase(9, false);
+      ws.getCell(rr, 4).value = rowArr[1]; ws.getCell(rr, 4).font = fBase(9, false);
+      ws.getCell(rr, 7).value = rowArr[2]; ws.getCell(rr, 7).font = fBase(9, false);
+    });
+    const signRow = fRow + 3;
+    ws.mergeCells(signRow, 12, signRow, 13);
+    ws.getCell(signRow, 12).value = 'APPROVED BY';
+    ws.getCell(signRow, 12).font = fBase(9, false);
+    ws.getCell(signRow, 12).alignment = { horizontal: 'center', vertical: 'top' };
+    ws.getCell(signRow, 12).border = { top: bThin };
+    ws.getCell(signRow, 13).border = { top: bThin };
+
+    const docRow = signRow + 2;
+    ws.getCell(docRow, 2).value = `Doc. Ref.: ${p.docref || 'JPT/TS'}`;
+    ws.getCell(docRow, 2).font = fBase(9, false);
+    ws.getCell(docRow, 5).value = 'Rev. No.: 0';
+    ws.getCell(docRow, 5).font = fBase(9, false);
+
+    const buf = await wb.xlsx.writeBuffer();
+    const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${printTitle()}.xlsx`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    showToast(lang === 'en' ? 'Excel (.xlsx) downloaded!' : 'Fail Excel (.xlsx) berjaya dimuat turun!');
+  } catch (err) {
+    alert((err && err.message) ? err.message : 'Gagal eksport Excel');
+  }
 }
 window.addEventListener('beforeprint', () => { buildPrintSheet(computeTotals()); document.title = printTitle(); });
 window.addEventListener('afterprint', () => { document.title = L().pageTitle || ORIG_TITLE; });
