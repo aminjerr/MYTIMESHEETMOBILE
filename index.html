@@ -305,9 +305,7 @@ select option{background:var(--card);color:var(--ink)}
 .fb-umeta{min-width:0;flex:1}
 .fb-uname{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fb-uemail{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fb-guide{margin-top:8px;font-size:11px;color:var(--muted);background:var(--row-alt);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
-.fb-guide summary{cursor:pointer;font-weight:700;color:var(--head)}
-.fb-guide pre{margin:6px 0;padding:7px;background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:10px;overflow-x:auto;color:var(--ink)}
+
 .toast{position:fixed;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 18px);left:50%;transform:translateX(-50%) translateY(8px);z-index:70;background:var(--head);color:var(--head-ink);padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);pointer-events:none;opacity:0;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
@@ -369,24 +367,40 @@ select option{background:var(--card);color:var(--ink)}
 .save-pill.err{background:rgba(220,38,38,.75)}
 
 /* Gaya Bersama Helaian Laporan A4 Landskap (Pratonton & Cetak) */
-.sheet-wrap{font-family:Arial,Helvetica,sans-serif;font-size:10px;color:#000}
-.sheet-wrap h1{font-size:14px;margin:0;text-align:center}
-.sheet-wrap h2{font-size:12px;margin:0 0 6px;text-align:center;letter-spacing:3px}
-.p-head{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 12px;margin:4px 0 6px;font-size:10px}
-.p-head div b{display:block;font-size:9px;text-transform:uppercase}
-table.ptbl{border-collapse:collapse;width:100%;table-layout:fixed}
-table.ptbl th,table.ptbl td{border:1px solid #000;padding:1px 3px;text-align:center;vertical-align:middle;line-height:1.15;overflow-wrap:anywhere;color:#000}
-table.ptbl th{background:#ddd;font-size:10px;font-weight:bold}
-table.ptbl th small{display:block;font-weight:normal;font-size:9px}
-table.ptbl tr.tot td{font-weight:bold}
-table.ptbl td.tl{text-align:left}
-table.ptbl td.lvcell{font-weight:bold;font-size:12px;letter-spacing:2px}
-.p-note{font-size:9px;margin-top:4px}
-.p-legtitle{margin-top:6px;font-weight:bold;text-align:center;font-size:10px}
-.p-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 12px;margin-top:2px;font-size:9px;text-align:center}
-.p-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px;font-size:9px}
-.p-sign{text-align:center;width:200px}
-.p-sign div{border-top:1px solid #000;margin-top:18px;padding-top:3px}
+.sheet-wrap{font-family:Arial,Helvetica,sans-serif;font-size:10px;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet-wrap h1{font-size:14px;margin:0;text-align:center;font-weight:bold;letter-spacing:.2px}
+.sheet-wrap h2{font-size:12px;margin:1px 0 8px;text-align:center;font-weight:bold;letter-spacing:.5px}
+.p-meta-wrap{display:flex;justify-content:space-between;align-items:flex-end;margin:0 0 8px;font-size:10px}
+.p-meta-tbl{border-collapse:collapse}
+.p-meta-tbl td{padding:2px 0;vertical-align:bottom}
+.p-meta-lbl{width:82px;font-weight:normal;padding-right:6px}
+.p-meta-val{width:290px;border-bottom:1.5px solid #000;text-transform:uppercase;padding-left:2px}
+.p-meta-val.bold{font-weight:bold}
+.p-page-no{font-size:10px;padding-right:105px;padding-bottom:2px}
+.p-page-no b{margin-left:38px}
+table.ptbl{border-collapse:collapse;width:100%;table-layout:fixed;border:2px solid #000}
+table.ptbl th,table.ptbl td{border:1px solid #000;padding:2px 4px;text-align:center;vertical-align:middle;line-height:1.15;overflow-wrap:anywhere;color:#000;font-size:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+table.ptbl th{background:#fff;font-weight:bold}
+table.ptbl th.p-yel,table.ptbl td.p-yel{background:#ffff00}
+table.ptbl thead tr:last-child th{border-bottom:2px solid #000}
+table.ptbl tr.proj-top td{height:15px}
+table.ptbl tr.proj-bot td{height:15px}
+table.ptbl tr.proj-last td{border-bottom:2px solid #000}
+table.ptbl td.p-blue{color:#0000cc}
+table.ptbl td.tl{text-align:left;padding-left:5px}
+table.ptbl td.lvcell{font-weight:bold;font-size:10px;line-height:1.25;letter-spacing:1px;color:#0000cc}
+table.ptbl tr.sum-sep td{border-top:2px solid #000}
+table.ptbl td.p-empty-corner{border-left:1px solid #fff;border-bottom:1px solid #fff;background:#fff}
+table.ptbl tr.sum-last td:not(.p-empty-corner){border-bottom:2px solid #000}
+.p-foot-area{display:flex;justify-content:space-between;align-items:flex-end;margin:14px 0 0 4.5%;font-size:9.5px}
+.p-leg-wrap{flex:1;padding-right:24px}
+.p-legtitle{font-weight:normal;margin-bottom:8px;font-size:9.5px}
+.p-legend{display:grid;grid-template-columns:1.05fr 1.25fr 1.1fr;gap:3px 16px;font-size:9px;text-align:left}
+.p-sign{text-align:center;width:155px;margin-right:18px;font-size:9.5px}
+.p-sign div{border-top:1px solid #000;padding-top:3px}
+.p-doc-foot{display:flex;align-items:center;margin:14px 0 0 4.5%;font-size:9.5px}
+.p-doc-ref{width:44%}
+.p-rev-no{}
 
 /* Modal Pratonton Laporan */
 .report-modal{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.92);display:flex;flex-direction:column}
@@ -404,12 +418,61 @@ table.ptbl td.lvcell{font-weight:bold;font-size:12px;letter-spacing:2px}
 .print-sheet{display:none}
 
 @media print{
-  @page{size:A4 landscape;margin:5mm}
-  :root,:root[data-theme]{color-scheme:light;--card:#fff;--ink:#000;--line:#000;--head:#ddd;--head-ink:#000;--input:#000;--tot:#fff;--wk:#fff;--bg:#fff;--muted:#000;--row-alt:transparent;--hover:transparent;--accent-soft:transparent;--shadow:none}
-  body{background:#fff!important;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:10px}
-  .app,.bnav,.report-modal{display:none!important}
-  .print-sheet{display:block!important;zoom:.9}
+  @page{size:A4 landscape;margin:6mm}
+  :root,:root[data-theme]{color-scheme:light;--card:#fff;--ink:#000;--line:#000;--head:#fff;--head-ink:#000;--input:#000;--tot:#fff;--wk:#fff;--bg:#fff;--muted:#000;--row-alt:transparent;--hover:transparent;--accent-soft:transparent;--shadow:none}
+  body{background:#fff!important;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .app,.bnav,.pc-nav,.report-modal{display:none!important}
+  .print-sheet{display:block!important;zoom:.94}
 }
+
+/* Mod Paparan PC (Desktop) */
+.pc-nav{display:none;gap:6px;margin-top:8px;flex-wrap:wrap}
+.pc-nav-btn{background:rgba(255,255,255,.14);color:var(--head-ink);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background-color .15s}
+.pc-nav-btn:hover{background:rgba(255,255,255,.24)}
+.pc-nav-btn.active{background:#fff;color:var(--head);border-color:#fff}
+:root[data-theme="liquid-glass"] .pc-nav-btn{background:rgba(255,255,255,.45);color:var(--ink);border-color:rgba(255,255,255,.75)}
+:root[data-theme="liquid-glass"] .pc-nav-btn.active{background:var(--head);color:#fff;border-color:var(--head)}
+
+:root[data-view="pc"] .app{max-width:1380px;width:100%;padding-bottom:28px}
+:root[data-view="pc"] .bnav{display:none!important}
+:root[data-view="pc"] .pc-nav{display:flex}
+:root[data-view="pc"] .topbar{padding:12px 20px}
+:root[data-view="pc"] .topbar-grid{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+:root[data-view="pc"] .wk-bar{margin-top:0;min-width:290px}
+:root[data-view="pc"] .kpi-strip{margin-top:0;min-width:280px}
+:root[data-view="pc"] .main{padding:16px 20px}
+:root[data-view="pc"] #tab-settings:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:14px;align-items:start}
+:root[data-view="pc"] #tab-settings .card{margin-bottom:0}
+
+.pc-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.pc-toolbar-left,.pc-toolbar-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pc-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table.pc-grid{width:100%;border-collapse:collapse;min-width:1060px;font-size:12px}
+table.pc-grid th,table.pc-grid td{border:1px solid var(--line);padding:5px 4px;vertical-align:middle}
+table.pc-grid thead th{background:var(--head);color:var(--head-ink);text-align:center;font-weight:700;font-size:11px;padding:6px 4px}
+table.pc-grid thead th.wknd{background:rgba(15,23,42,.28)}
+table.pc-grid thead th .pc-dh{font-size:12px;display:block}
+table.pc-grid thead th .pc-dd{font-size:10px;opacity:.85;font-weight:400;display:block;margin-bottom:3px}
+table.pc-grid thead th .pc-hol{display:block;font-size:9px;background:rgba(255,255,255,.2);border-radius:4px;padding:1px 4px;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:88px;margin-inline:auto}
+table.pc-grid thead select{font-size:10px;padding:2px 3px;border-radius:6px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.92);color:#0f172a;width:100%;margin-top:2px}
+table.pc-grid tbody tr:nth-child(even){background:var(--row-alt)}
+table.pc-grid td.pc-num{text-align:center;font-weight:700;color:var(--muted);width:30px}
+table.pc-grid td.pc-day{min-width:86px;padding:4px}
+table.pc-grid td.pc-day.wknd{background:var(--wk)}
+table.pc-grid td.pc-day.is-lv{background:var(--tot);text-align:center;font-weight:700;color:#7c2d12;font-size:11px}
+table.pc-grid input.pc-in{width:100%;padding:5px 6px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:12px;background:var(--card);color:var(--ink)}
+table.pc-grid input.pc-in:focus{outline:none;border-color:var(--head)}
+table.pc-grid input.pc-h{width:100%;padding:4px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:13px;font-weight:700;text-align:center;color:var(--input);background:var(--card)}
+table.pc-grid input.pc-h.bad{border-color:var(--danger);color:var(--danger)}
+table.pc-grid select.pc-dc{width:100%;margin-top:3px;padding:3px 2px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:10px;background:var(--card);color:var(--ink)}
+table.pc-grid td.pc-tot{text-align:center;font-weight:700;background:var(--tot);color:#1e293b;min-width:56px;font-size:13px}
+:root[data-theme="dark"] table.pc-grid td.pc-tot,:root[data-theme="midnight"] table.pc-grid td.pc-tot{color:var(--ink)}
+table.pc-grid tfoot tr td{background:var(--row-alt);font-weight:700;text-align:center;font-size:12px;padding:6px 4px}
+table.pc-grid tfoot tr.pc-ft-main td{background:var(--tot);color:#1e293b}
+:root[data-theme="dark"] table.pc-grid tfoot tr.pc-ft-main td,:root[data-theme="midnight"] table.pc-grid tfoot tr.pc-ft-main td{color:var(--ink)}
+table.pc-grid tfoot td.tl{text-align:left;padding-left:10px}
+.pc-del-btn{background:transparent;border:none;color:var(--danger);cursor:pointer;font-size:14px;padding:4px 6px;border-radius:6px}
+.pc-del-btn:hover{background:rgba(220,38,38,.12)}
 </style>
 </head>
 <body>
@@ -424,26 +487,36 @@ table.ptbl td.lvcell{font-weight:bold;font-size:12px;letter-spacing:2px}
       </div>
       <div class="top-actions">
         <button class="icon-btn" id="btn-install" type="button" hidden>📲 Pasang</button>
+        <button class="icon-btn" id="btn-view-mode" type="button" title="Tukar Mod Paparan">🖥 PC</button>
         <button class="icon-btn" id="btn-lang" type="button" aria-label="Tukar bahasa">🌐 EN</button>
         <button class="icon-btn" id="btn-today" type="button">Hari Ini</button>
         <button class="icon-btn" id="btn-pdf-top" type="button">📄 Laporan</button>
       </div>
     </div>
 
-    <div class="wk-bar">
-      <button class="wk-btn" id="prevw" type="button" aria-label="Minggu Sebelum">◀</button>
-      <div class="wk-mid" id="wk-jump">
-        <span id="wk-range-txt">-</span>
-        <small id="wk-jump-hint">Ketik untuk tukar tarikh minggu</small>
+    <div class="topbar-grid">
+      <div class="wk-bar">
+        <button class="wk-btn" id="prevw" type="button" aria-label="Minggu Sebelum">◀</button>
+        <div class="wk-mid" id="wk-jump">
+          <span id="wk-range-txt">-</span>
+          <small id="wk-jump-hint">Ketik untuk tukar tarikh minggu</small>
+        </div>
+        <button class="wk-btn" id="nextw" type="button" aria-label="Minggu Seterusnya">▶</button>
       </div>
-      <button class="wk-btn" id="nextw" type="button" aria-label="Minggu Seterusnya">▶</button>
+
+      <div class="kpi-strip">
+        <div class="kpi"><span id="lbl-kpi-wt">Jumlah Jam</span><b id="kpi-wt">0</b></div>
+        <div class="kpi"><span id="lbl-kpi-wn">Normal</span><b id="kpi-wn">0</b></div>
+        <div class="kpi"><span id="lbl-kpi-we">Lebih Masa</span><b id="kpi-we">0</b></div>
+      </div>
     </div>
 
-    <div class="kpi-strip">
-      <div class="kpi"><span id="lbl-kpi-wt">Jumlah Jam</span><b id="kpi-wt">0</b></div>
-      <div class="kpi"><span id="lbl-kpi-wn">Normal</span><b id="kpi-wn">0</b></div>
-      <div class="kpi"><span id="lbl-kpi-we">Lebih Masa</span><b id="kpi-we">0</b></div>
-    </div>
+    <nav class="pc-nav" id="pc-nav" aria-label="Menu PC" hidden>
+      <button class="pc-nav-btn active" data-tab="daily" type="button">📅 <span id="pc-nav-daily">Jadual Mingguan</span></button>
+      <button class="pc-nav-btn" data-tab="projects" type="button">📁 <span id="pc-nav-projects">Projek</span></button>
+      <button class="pc-nav-btn" data-tab="summary" type="button">📊 <span id="pc-nav-summary">Ringkasan</span></button>
+      <button class="pc-nav-btn" data-tab="settings" type="button">⚙️ <span id="pc-nav-settings">Profil</span></button>
+    </nav>
   </header>
 
   <!-- Kandungan Tab -->
@@ -568,34 +641,6 @@ table.ptbl td.lvcell{font-weight:bold;font-size:12px;letter-spacing:2px}
         <div id="fb-signed-out">
           <button id="fb-login-btn" class="btn btn-primary" type="button" style="margin-bottom:8px">🔑 Log Masuk dengan Google</button>
         </div>
-        <button id="fb-cfg-toggle" class="btn btn-sec btn-sm" type="button" style="width:100%">⚙️ Tetapan Konfigurasi Firebase</button>
-        <div id="fb-cfg-box" hidden style="margin-top:10px">
-          <div class="field">
-            <label for="fb-cfg-txt" id="lbl-fb-cfg">Konfigurasi Firebase (JSON / firebaseConfig)</label>
-            <textarea id="fb-cfg-txt" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea>
-          </div>
-          <div class="btn-grid" style="margin-bottom:6px">
-            <button id="fb-cfg-save" class="btn btn-primary btn-sm" type="button" style="width:100%">💾 Simpan Konfigurasi</button>
-            <button id="fb-cfg-clear" class="btn btn-danger btn-sm" type="button" style="width:100%">🗑 Padam</button>
-          </div>
-          <details class="fb-guide">
-            <summary id="lbl-fb-guide-title">Panduan Pantas Firebase (1 Kali Sahaja)</summary>
-            <ol id="fb-guide-steps" style="margin:6px 0 6px 16px;padding:0;line-height:1.5">
-              <li>Buka <b>console.firebase.google.com</b> → cipta projek percuma.</li>
-              <li>Aktifkan <b>Authentication → Sign-in method → Google</b> dan tambah domain <b>aminjerr.github.io</b> dalam <i>Authorized domains</i>.</li>
-              <li>Cipta <b>Firestore Database</b> dan gunakan <i>Rules</i> di bawah supaya setiap pengguna hanya akses datanya sendiri:</li>
-            </ol>
-            <pre id="fb-rules-pre">rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /users/{uid}/app/{doc} {
-      allow read, write: if request.auth != null &amp;&amp; request.auth.uid == uid;
-    }
-  }
-}</pre>
-            <button id="fb-copy-rules" class="btn btn-sec btn-sm" type="button" style="width:100%">📋 Salin Firestore Rules</button>
-          </details>
-        </div>
       </div>
 
       <div class="card" id="pwa-card">
@@ -655,6 +700,7 @@ const OLD_KEY = 'timesheet-perunding-v3';
 const OLDEST_KEY = 'timesheet-perunding-none';
 const THEME_KEY = 'timesheet-perunding-theme';
 const LANG_KEY = 'timesheet-perunding-lang';
+const VIEW_MODE_KEY = 'timesheet-perunding-view-mode';
 const LEAVE_OPTS = [
   ['','noLeave'],
   ['AL','AL'],
@@ -1295,6 +1341,7 @@ const IDB_STORE = 'kv';
 let store = loadStore();
 let wk = startWeek(store.lastWeek);
 let activeTab = 'daily';
+let viewMode = 'mobile';
 let activeDay = (wk === todayMonday()) ? todayDayIndex() : 0;
 let expandedProj = 0;
 let dirtySinceBoot = false;
@@ -1506,6 +1553,11 @@ function applyLang(nextLang){
   $('nav-projects').textContent = t.nav[1];
   $('nav-summary').textContent = t.nav[2];
   $('nav-settings').textContent = t.nav[3];
+  if ($('pc-nav-daily')) $('pc-nav-daily').textContent = lang === 'en' ? 'Weekly Sheet' : 'Jadual Mingguan';
+  if ($('pc-nav-projects')) $('pc-nav-projects').textContent = t.nav[1];
+  if ($('pc-nav-summary')) $('pc-nav-summary').textContent = t.nav[2];
+  if ($('pc-nav-settings')) $('pc-nav-settings').textContent = t.nav[3];
+  updateViewModeBtn();
 
   $('lbl-sec-profile').textContent = t.secProfile;
   $('lbl-company').textContent = t.lblCompany; $('company').placeholder = t.phCompany;
@@ -1558,14 +1610,28 @@ function applyLang(nextLang){
   $('fb-login-btn').textContent = t.fbLoginBtn;
   $('fb-sync-btn').textContent = t.fbSyncBtn;
   $('fb-logout-btn').textContent = t.fbLogoutBtn;
-  $('fb-cfg-toggle').textContent = t.fbCfgToggle;
-  $('lbl-fb-cfg').textContent = t.fbCfgLabel;
-  $('fb-cfg-save').textContent = t.fbCfgSave;
-  $('fb-cfg-clear').textContent = t.fbCfgClear;
-  $('lbl-fb-guide-title').textContent = t.fbGuideTitle;
-  $('fb-guide-steps').innerHTML = t.fbGuideHtml;
-  $('fb-copy-rules').textContent = t.fbCopyRules;
   if (typeof updateCloudUI === 'function') updateCloudUI();
+}
+
+function updateViewModeBtn(){
+  const btn = $('btn-view-mode');
+  if (!btn) return;
+  if (viewMode === 'pc'){
+    btn.textContent = '📱 Mobile';
+    btn.title = lang === 'en' ? 'Switch to Mobile View' : 'Tukar ke Mod Telefon';
+  } else {
+    btn.textContent = '🖥 PC';
+    btn.title = lang === 'en' ? 'Switch to PC View' : 'Tukar ke Mod PC';
+  }
+}
+
+function applyViewMode(mode, skipRender){
+  viewMode = (mode === 'pc') ? 'pc' : 'mobile';
+  document.documentElement.setAttribute('data-view', viewMode);
+  if ($('pc-nav')) $('pc-nav').hidden = viewMode !== 'pc';
+  try { localStorage.setItem(VIEW_MODE_KEY, viewMode); } catch (e) {}
+  updateViewModeBtn();
+  if (!skipRender) renderAll();
 }
 
 function applyTheme(t){
@@ -1822,8 +1888,92 @@ function removePreset(presetIdx){
   renderAll();
 }
 
-/* ---------- papar Tab 1: HARIAN ---------- */
+/* ---------- papar Tab 1: HARIAN / JADUAL PC ---------- */
+function renderPcSheet(calc){
+  const w = W(), t = L();
+  const hasAnyNamed = w.rows.some(r => (r.p || '').trim() || (r.j || '').trim());
+  const hasPrevWeek = !hasAnyNamed && !!findPrevWeekWithProjects();
+
+  let html = `<div class="pc-toolbar">`
+    + `<div class="pc-toolbar-left">`
+    + `<button type="button" class="btn btn-sec btn-sm" data-act="addp">${t.addProj}</button>`
+    + (hasPrevWeek ? `<button type="button" class="btn btn-sec btn-sm" data-act="copy-prev-week-proj">${t.qfLoadPrevWeek}</button>` : '')
+    + `</div>`
+    + `<div class="pc-toolbar-right">`
+    + `<button type="button" class="btn btn-sec btn-sm" data-act="preview">${t.previewBtn}</button>`
+    + `<button type="button" class="btn btn-primary btn-sm" data-act="print">${t.pdfBtn}</button>`
+    + `</div></div>`;
+
+  html += `<div class="pc-table-wrap"><table class="pc-grid"><thead><tr>`
+    + `<th style="width:30px">#</th>`
+    + `<th style="min-width:190px">${t.projNameLbl}</th>`
+    + `<th style="min-width:95px">${t.jobNoLbl}</th>`;
+
+  for (let d = 0; d < 7; d++){
+    const dx = addDays(wk, d);
+    const hol = getHolidayForDate(dx.iso);
+    html += `<th class="${d > 4 ? 'wknd' : ''}">`
+      + `<span class="pc-dh">${t.daysShort[d]}</span>`
+      + `<span class="pc-dd">${dx.d} ${dx.m}</span>`
+      + (hol ? `<span class="pc-hol" title="${esc(hol)}">🎉 ${esc(hol)}</span>` : '')
+      + `<select data-k="lv" data-d="${d}" aria-label="${t.days[d]} ${t.leavePrefix}">`
+      + LEAVE_OPTS.map(o => `<option value="${o[0]}"${w.leave[d]===o[0]?' selected':''}>${o[0] ? o[1] : '-'}</option>`).join('')
+      + `</select>`
+      + (w.leave[d] ? `<select data-k="ld" data-d="${d}"><option value="1"${w.leaveDur[d]==='1'?' selected':''}>${t.fullDay}</option><option value="0.5"${w.leaveDur[d]==='0.5'?' selected':''}>${t.halfDay}</option></select>` : '')
+      + `</th>`;
+  }
+
+  html += `<th style="min-width:58px">${t.sumTotal}</th>`
+    + `<th style="min-width:95px">${t.approvedLbl}</th>`
+    + `<th style="min-width:110px">${t.remarksLbl}</th>`
+    + `<th style="width:34px"></th>`
+    + `</tr></thead><tbody>`;
+
+  w.rows.forEach((r, i) => {
+    html += `<tr>`
+      + `<td class="pc-num">${i + 1}</td>`
+      + `<td><input class="pc-in" list="dl-proj" data-k="p" data-i="${i}" placeholder="${esc(t.projNamePh)}" value="${esc(r.p)}"></td>`
+      + `<td><input class="pc-in" list="dl-job" data-k="j" data-i="${i}" placeholder="${esc(t.jobNoPh)}" value="${esc(r.j)}"></td>`;
+
+    for (let d = 0; d < 7; d++){
+      if (isFull(d)){
+        if (i === 0){
+          html += `<td rowspan="${w.rows.length}" class="pc-day is-lv">${esc(w.leave[d] === 'OFF' ? 'OFF DAY' : w.leave[d])}</td>`;
+        }
+      } else {
+        const val = r.h[d];
+        const p = parseHour(val);
+        html += `<td class="pc-day${d > 4 ? ' wknd' : ''}">`
+          + `<input type="text" inputmode="decimal" class="pc-h${p.ok?'':' bad'}" data-k="h" data-i="${i}" data-d="${d}" placeholder="0" value="${esc(val)}">`
+          + `<select class="pc-dc" data-k="dc" data-i="${i}" data-d="${d}">${t.dutyOpts.map(o => `<option value="${o[0]}"${r.d[d]===o[0]?' selected':''}>${o[0] ? o[0] + ' - ' + o[1].split(' - ').slice(1).join(' - ') : '-'}</option>`).join('')}</select>`
+          + `</td>`;
+      }
+    }
+
+    html += `<td class="pc-tot" data-pc-rowt="${i}">${fmt(calc.rowT[i])}</td>`
+      + `<td><input class="pc-in" list="dl-appr" data-k="v" data-i="${i}" placeholder="${esc(t.approvedPh)}" value="${esc(r.v)}"></td>`
+      + `<td><input class="pc-in" list="dl-rem" data-k="r" data-i="${i}" placeholder="${esc(t.remarksPh)}" value="${esc(r.r)}"></td>`
+      + `<td style="text-align:center">${w.rows.length > 1 ? `<button type="button" class="pc-del-btn" data-rm="${i}" title="${esc(t.rmProjBtn)}">✕</button>` : ''}</td>`
+      + `</tr>`;
+  });
+
+  html += `</tbody><tfoot>`
+    + `<tr><td colspan="3" class="tl">${t.kpiNormal}</td>`
+    + Array.from({length:7}, (_, d) => `<td data-pc-dn="${d}">${d < 5 ? fmt(calc.dayN[d]) : '-'}</td>`).join('')
+    + `<td data-pc-wn>${fmt(calc.wn)}</td><td colspan="3"></td></tr>`
+    + `<tr><td colspan="3" class="tl">${t.kpiOt}</td>`
+    + Array.from({length:7}, (_, d) => `<td data-pc-de="${d}">${fmt(calc.dayE[d])}</td>`).join('')
+    + `<td data-pc-we>${fmt(calc.we)}</td><td colspan="3"></td></tr>`
+    + `<tr class="pc-ft-main"><td colspan="3" class="tl">${t.kpiTotal}</td>`
+    + Array.from({length:7}, (_, d) => `<td data-pc-dt="${d}">${fmt(calc.dayT[d])}</td>`).join('')
+    + `<td data-pc-wt>${fmt(calc.wt)}</td><td colspan="3"></td></tr>`
+    + `</tfoot></table></div>`;
+
+  $('tab-daily').innerHTML = html;
+}
+
 function renderDaily(calc){
+  if (viewMode === 'pc'){ renderPcSheet(calc); return; }
   const w = W(), j = activeDay, t = L();
   const dt = addDays(wk, j);
   let html = '<div class="day-pills" id="day-pills">';
@@ -1983,62 +2133,117 @@ function renderSummary(calc){
 
 /* ---------- bina jadual cetak & pratonton A4 ---------- */
 function buildPrintSheet(calc){
-  const w = W(), n = w.rows.length, p = store.profile, t = L();
-  let h = `<h1>${esc(p.company || '')}</h1><h2>TIME SHEET</h2>`
-    + `<div class="p-head">`
-    + `<div><b>${t.printMeta[0]}</b>${esc(p.name || '-')}</div>`
-    + `<div><b>${t.printMeta[1]}</b>${esc(p.pos || '-')}</div>`
-    + `<div><b>${t.printMeta[2]}</b>${esc(p.dept || '-')}</div>`
-    + `<div><b>${t.printMeta[3]}</b>${esc(wk)}</div>`
-    + `<div><b>${t.printMeta[4]}</b>${esc(weekRangeStr())}</div>`
+  const w = W(), n = w.rows.length, p = store.profile;
+  const EN_MON_TITLE = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const EN_MON_UP = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  const fmtDateParts = offset => {
+    const d = parseISO(wk); d.setDate(d.getDate() + offset);
+    return { d: d.getDate(), mt: EN_MON_TITLE[d.getMonth()], mu: EN_MON_UP[d.getMonth()], y: d.getFullYear() };
+  };
+  const sD = fmtDateParts(0);
+  const endOffset = (calc.dayT[5] === 0 && calc.dayT[6] === 0) ? 4 : 6;
+  const eD = fmtDateParts(endOffset);
+  const weekEndingStr = `${sD.d} ${sD.mu} ${sD.y} - ${eD.d} ${eD.mu} ${eD.y}`;
+
+  let h = `<h1>${esc((p.company || 'PERUNDING JPT SDN BHD').toUpperCase())}</h1>`
+    + `<h2>TIME SHEET</h2>`
+    + `<div class="p-meta-wrap">`
+    + `<table class="p-meta-tbl">`
+    + `<tr><td class="p-meta-lbl">Name:</td><td class="p-meta-val bold">${esc(p.name || '')}</td></tr>`
+    + `<tr><td class="p-meta-lbl">Position:</td><td class="p-meta-val">${esc(p.pos || '')}</td></tr>`
+    + `<tr><td class="p-meta-lbl">Department:</td><td class="p-meta-val">${esc(p.dept || '')}</td></tr>`
+    + `<tr><td class="p-meta-lbl">Week Ending:</td><td class="p-meta-val bold">${esc(weekEndingStr)}</td></tr>`
+    + `</table>`
+    + `<div class="p-page-no">Page No. <b>1</b></div>`
     + `</div>`;
 
   h += `<table class="ptbl"><colgroup>`
-    + `<col style="width:3.5%"><col style="width:11%"><col style="width:7%">`
-    + `<col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:7%">`
-    + `<col style="width:6.5%"><col style="width:8%"><col style="width:12%">`
-    + `</colgroup><thead><tr><th>${t.printCols[0]}</th><th>${t.printCols[1]}</th><th>${t.printCols[2]}</th>`;
+    + `<col style="width:4.5%"><col style="width:22%"><col style="width:7.5%">`
+    + `<col style="width:6%"><col style="width:6%"><col style="width:6%"><col style="width:6%"><col style="width:6%"><col style="width:6%"><col style="width:6%">`
+    + `<col style="width:6%"><col style="width:7.5%"><col style="width:10.5%">`
+    + `</colgroup><thead>`
+    + `<tr>`
+    + `<th rowspan="2">ITEM</th>`
+    + `<th rowspan="2">PROJECT</th>`
+    + `<th rowspan="2">JOB NUMBER</th>`
+    + `<th colspan="7">DATE</th>`
+    + `<th rowspan="2">TOTAL<br>HOUR</th>`
+    + `<th rowspan="2">VERIFIED BY</th>`
+    + `<th rowspan="2">REMARKS</th>`
+    + `</tr><tr>`;
   for (let j=0; j<7; j++){
-    const dx = addDays(wk, j);
-    h += `<th>${t.days[j]}<small>${dx.d} ${dx.m}</small></th>`;
+    const dx = fmtDateParts(j);
+    h += `<th class="p-yel">${dx.d}-${dx.mt}</th>`;
   }
-  h += `<th>${t.printCols[3]}</th><th>${t.printCols[4]}</th><th>${t.printCols[5]}</th></tr></thead><tbody>`;
+  h += `</tr></thead><tbody>`;
 
   w.rows.forEach((r, i) => {
-    h += `<tr><td>${i+1}</td><td>${esc(r.p)}</td><td>${esc(r.j)}</td>`;
+    const isLast = (i === n - 1);
+    h += `<tr class="proj-top">`;
+    h += `<td rowspan="2">${i+1}</td>`;
+    h += `<td rowspan="2" class="p-blue">${esc(r.p)}</td>`;
+    h += `<td rowspan="2" class="p-blue">${esc(r.j)}</td>`;
     for (let j=0; j<7; j++){
       if (isFull(j)){
-        if (i === 0) h += `<td rowspan="${n}" class="lvcell">${w.leave[j].split('').join('<br>')}</td>`;
+        if (i === 0){
+          const lvTxt = w.leave[j] === 'OFF' ? 'OFFDAY' : w.leave[j];
+          h += `<td rowspan="${n * 2}" class="lvcell p-blue">${lvTxt.split('').map(c => esc(c)).join('<br>')}</td>`;
+        }
       } else {
-        const hv = fmtBlank(parseHour(r.h[j]).v);
-        const dv = r.d[j] ? `<br><small>${esc(r.d[j])}</small>` : '';
-        h += `<td>${esc(hv)}${hv?dv:''}</td>`;
+        const val = parseHour(r.h[j]).v;
+        h += `<td class="p-yel">${val > 0 ? val.toFixed(1) : ''}</td>`;
       }
     }
-    h += `<td>${esc(fmtBlank(calc.rowT[i]))}</td><td>${esc(r.v)}</td><td>${esc(r.r)}</td></tr>`;
+    h += `<td rowspan="2" class="p-yel" style="vertical-align:top;padding-top:2px">${calc.rowT[i].toFixed(1)}</td>`;
+    h += `<td rowspan="2" class="p-blue"><b>${esc(r.v)}</b></td>`;
+    h += `<td rowspan="2">${esc(r.r)}</td>`;
+    h += `</tr>`;
+
+    h += `<tr class="proj-bot${isLast ? ' proj-last' : ''}">`;
+    for (let j=0; j<7; j++){
+      if (!isFull(j)){
+        h += `<td class="p-blue">${esc(r.d[j] || '')}</td>`;
+      }
+    }
+    h += `</tr>`;
   });
 
-  h += `<tr class="tot"><td colspan="3" class="tl">${t.printRows[0]}</td>`;
-  for (let j=0; j<7; j++) h += `<td>${w.leave[j] ? esc(w.leave[j] + (w.leaveDur[j]==='0.5'?' ½':'')) : ''}</td>`;
-  h += `<td colspan="3"></td></tr>`;
+  h += `<tr class="sum-sep"><td colspan="3" class="tl">Normal Working Hours Per Day</td>`;
+  for (let j=0; j<7; j++){
+    h += isFull(j) ? `<td></td>` : `<td class="p-yel">${calc.dayN[j].toFixed(1)}</td>`;
+  }
+  h += `<td class="p-yel"><b>${calc.wn.toFixed(1)}</b></td><td colspan="2"></td></tr>`;
 
-  h += `<tr class="tot"><td colspan="3" class="tl">${t.printRows[1]}</td>`;
-  for (let j=0; j<7; j++) h += `<td>${esc(fmtBlank(calc.dayT[j]))}</td>`;
-  h += `<td>${esc(fmtBlank(calc.wt))}</td><td colspan="2"></td></tr>`;
+  h += `<tr><td colspan="3" class="tl">Extra Working Hours Per Day</td>`;
+  for (let j=0; j<7; j++){
+    h += isFull(j) ? `<td></td>` : `<td class="p-yel${calc.dayE[j]===0?' p-blue':''}">${calc.dayE[j].toFixed(1)}</td>`;
+  }
+  h += `<td class="p-yel${calc.we===0?' p-blue':''}"><b>${calc.we.toFixed(1)}</b></td><td colspan="2"></td></tr>`;
 
-  h += `<tr class="tot"><td colspan="3" class="tl">${t.printRows[2]}</td>`;
-  for (let j=0; j<7; j++) h += `<td>${j<5 ? esc(fmtBlank(calc.dayN[j])) : ''}</td>`;
-  h += `<td>${esc(fmtBlank(calc.wn))}</td><td colspan="2"></td></tr>`;
+  h += `<tr><td colspan="3" class="tl">Total Working Hours Per Day</td>`;
+  for (let j=0; j<7; j++){
+    h += isFull(j) ? `<td></td>` : `<td class="p-yel"><b>${calc.dayT[j].toFixed(1)}</b></td>`;
+  }
+  h += `<td class="p-yel"><b>${calc.wt.toFixed(1)}</b></td><td colspan="2"></td></tr>`;
 
-  h += `<tr class="tot"><td colspan="3" class="tl">${t.printRows[3]}</td>`;
-  for (let j=0; j<7; j++) h += `<td>${esc(fmtBlank(calc.dayE[j]))}</td>`;
-  h += `<td>${esc(fmtBlank(calc.we))}</td><td colspan="2"></td></tr>`;
+  h += `<tr><td colspan="3" class="p-empty-corner"></td><td colspan="7" class="tl"><b>TOTAL WEEKLY NORMAL WORKING HOURS</b></td>`
+    + `<td class="p-yel"><b>${calc.wn.toFixed(1)}</b></td><td colspan="2"></td></tr>`;
+
+  h += `<tr class="sum-last"><td colspan="3" class="p-empty-corner"></td><td colspan="7" class="tl"><b>TOTAL WEEKLY EXTRA WORKING HOURS</b></td>`
+    + `<td class="p-yel${calc.we===0?' p-blue':''}"><b>${calc.we.toFixed(1)}</b></td><td colspan="2"></td></tr>`;
 
   h += `</tbody></table>`
-    + `<div class="p-note">${t.printNote}</div>`
-    + `<div class="p-legtitle">LEGEND OF DUTIES</div>`
-    + `<div class="p-legend"><div>A- DESIGN WORKS</div><div>D- DRAFTING WORKS</div><div>G- RESEARCH</div><div>B- REPORT WRITING</div><div>E- ADMINISTRATIVE WORKS</div><div>H- ATTENDING MEETING</div><div>C- CHECKING DRAWINGS</div><div>F- REVIEW DESIGN CALCULATION</div><div>J- REVIEW SHOP DRAWINGS</div></div>`
-    + `<div class="p-foot"><div>Doc. Ref.: ${esc(p.docref || '-')} &nbsp;&nbsp; Rev. No.: 0</div><div class="p-sign"><div>${t.printApproved}</div></div></div>`;
+    + `<div class="p-foot-area">`
+    + `<div class="p-leg-wrap">`
+    + `<div class="p-legtitle">LEGEND OF DUTIES:</div>`
+    + `<div class="p-legend">`
+    + `<div>A- DESIGN WORKS</div><div>D- DRAFTING WORKS</div><div>G- RESEARCH</div>`
+    + `<div>B- REPORT WRITING</div><div>E- ADMINISTRATIVE WORKS</div><div>H-ATTENDING MEETING</div>`
+    + `<div>C- CHECKING DRAWINGS</div><div>F- REVIEW DESIGN CALCULATION</div><div>J - REVIEW SHOP DRAWINGS</div>`
+    + `</div></div>`
+    + `<div class="p-sign"><div>APPROVED BY</div></div>`
+    + `</div>`
+    + `<div class="p-doc-foot"><div class="p-doc-ref">Doc. Ref.: ${esc(p.docref || 'JPT/TS')}</div><div class="p-rev-no">Rev. No.: 0</div></div>`;
 
   $('print-sheet').innerHTML = h;
   if (!$('report-modal').hidden){
@@ -2166,6 +2371,26 @@ function refreshTotalsOnly(){
     dtc.innerHTML = `<span>${t.dayTotalPrefix(t.days[activeDay])} <b>${fmt(calc.dayT[activeDay])}${t.unit}</b></span>`
       + `<span>${t.kpiNormal}: <b>${fmt(calc.dayN[activeDay])}${t.unit}</b> · ${t.sumOt}: <b>${fmt(calc.dayE[activeDay])}${t.unit}</b></span>`;
   }
+  if (viewMode === 'pc'){
+    w.rows.forEach((_, i) => {
+      const el = document.querySelector(`[data-pc-rowt="${i}"]`);
+      if (el) el.textContent = fmt(calc.rowT[i]);
+    });
+    for (let d = 0; d < 7; d++){
+      const dn = document.querySelector(`[data-pc-dn="${d}"]`);
+      const de = document.querySelector(`[data-pc-de="${d}"]`);
+      const dt = document.querySelector(`[data-pc-dt="${d}"]`);
+      if (dn) dn.textContent = d < 5 ? fmt(calc.dayN[d]) : '-';
+      if (de) de.textContent = fmt(calc.dayE[d]);
+      if (dt) dt.textContent = fmt(calc.dayT[d]);
+    }
+    const wn = document.querySelector('[data-pc-wn]');
+    const we = document.querySelector('[data-pc-we]');
+    const wt = document.querySelector('[data-pc-wt]');
+    if (wn) wn.textContent = fmt(calc.wn);
+    if (we) we.textContent = fmt(calc.we);
+    if (wt) wt.textContent = fmt(calc.wt);
+  }
 }
 
 function renderCalendarUI(){
@@ -2210,7 +2435,7 @@ function switchTab(tab){
   ['daily','projects','summary','settings'].forEach(t => {
     $('tab-' + t).hidden = t !== tab;
   });
-  document.querySelectorAll('.nav-item').forEach(b => {
+  document.querySelectorAll('.nav-item, .pc-nav-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.tab === tab);
   });
   renderAll();
@@ -2237,7 +2462,7 @@ function goWeek(iso){
 
 /* ---------- peristiwa ---------- */
 document.addEventListener('click', e => {
-  const nav = e.target.closest('.nav-item');
+  const nav = e.target.closest('.nav-item, .pc-nav-btn');
   if (nav){ switchTab(nav.dataset.tab); return; }
 
   const dpill = e.target.closest('.dpill');
@@ -2745,15 +2970,7 @@ if ('serviceWorker' in navigator && isSecurePwaOrigin()){
 /* ---------- Firebase Auth (Google) & Cloud Firestore Sync ---------- */
 const FB_CFG_KEY = 'timesheet-perunding-fbcfg';
 const DEV_ID_KEY = 'timesheet-perunding-devid';
-const DEFAULT_FIREBASE_CONFIG = {
-  apiKey: "AIzaSyDoq1YPJzJDsHQuSp8QYkOBEruHnpykmpo",
-  authDomain: "timesheetmobile-66ffe.firebaseapp.com",
-  projectId: "timesheetmobile-66ffe",
-  storageBucket: "timesheetmobile-66ffe.firebasestorage.app",
-  messagingSenderId: "705105379018",
-  appId: "1:705105379018:web:d1e8274ea1cfd354b1be33",
-  measurementId: "G-W5JK96M64P"
-}; // Tampal objek firebaseConfig di sini jika mahu diprapasang untuk semua pengguna
+const DEFAULT_FIREBASE_CONFIG = null; // Tampal objek firebaseConfig di sini jika mahu diprapasang untuk semua pengguna
 const FB_SDK_VER = '10.14.1';
 
 const DEVICE_ID = (() => {
@@ -3002,54 +3219,9 @@ function startCloudListener(){
   });
 }
 
-$('fb-cfg-toggle').addEventListener('click', () => {
-  const box = $('fb-cfg-box');
-  box.hidden = !box.hidden;
-  if (!box.hidden){
-    try { $('fb-cfg-txt').value = localStorage.getItem(FB_CFG_KEY) || ''; } catch (e) {}
-  }
-});
-
-$('fb-cfg-save').addEventListener('click', async () => {
-  const raw = $('fb-cfg-txt').value;
-  const parsed = parseFirebaseConfig(raw);
-  const t = L();
-  if (!parsed){
-    alert(t.fbBadCfgAlert);
-    return;
-  }
-  try { localStorage.setItem(FB_CFG_KEY, JSON.stringify(parsed, null, 2)); } catch (e) {}
-  fbApp = null; fbAuth = null; fbDb = null;
-  $('fb-cfg-box').hidden = true;
-  updateCloudUI();
-  showToast(t.fbCfgSavedToast);
-  if (navigator.onLine){
-    try { await ensureFirebase(); } catch (e) {}
-  }
-});
-
-$('fb-cfg-clear').addEventListener('click', () => {
-  try { localStorage.removeItem(FB_CFG_KEY); } catch (e) {}
-  $('fb-cfg-txt').value = '';
-  if (fbUnsub){ fbUnsub(); fbUnsub = null; }
-  fbApp = null; fbAuth = null; fbDb = null; fbUser = null;
-  fbSyncState = 'idle';
-  updateCloudUI();
-  showToast(L().fbCfgClearedToast);
-});
-
-$('fb-copy-rules').addEventListener('click', async () => {
-  const txt = $('fb-rules-pre').textContent;
-  try {
-    await navigator.clipboard.writeText(txt);
-    showToast(L().fbRulesCopiedToast);
-  } catch (e) {}
-});
-
 $('fb-login-btn').addEventListener('click', async () => {
   const t = L();
   if (!getFirebaseConfig()){
-    $('fb-cfg-box').hidden = false;
     alert(t.fbNeedCfgAlert);
     return;
   }
@@ -3098,8 +3270,12 @@ const hadLocalData = (() => {
   try { return !!(localStorage.getItem(KEY) || localStorage.getItem(OLD_KEY) || localStorage.getItem(OLDEST_KEY)); } catch (e) { return false; }
 })();
 
+$('btn-view-mode').addEventListener('click', () => {
+  applyViewMode(viewMode === 'pc' ? 'mobile' : 'pc');
+});
 try { applyLang(localStorage.getItem(LANG_KEY) || 'ms'); } catch (e) { applyLang('ms'); }
 try { applyTheme(localStorage.getItem(THEME_KEY) || 'auto'); } catch (e) { applyTheme('auto'); }
+try { applyViewMode(localStorage.getItem(VIEW_MODE_KEY) || 'mobile', true); } catch (e) { applyViewMode('mobile', true); }
 fillProfile();
 W();
 renderAll();
