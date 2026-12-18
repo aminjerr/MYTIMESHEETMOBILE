@@ -1,4 +1,4 @@
-const CACHE_NAME = 'timesheet-pwa-v22';
+const CACHE_NAME = 'timesheet-pwa-v23';
 const PRECACHE_URLS = [
   './',
   './index.html',

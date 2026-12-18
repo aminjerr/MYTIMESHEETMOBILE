@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Time Sheet">
+<meta name="apple-mobile-web-app-title" content="MYTIMESHEET">
 <meta name="theme-color" content="#1f4e79">
 <title>Time Sheet Mingguan (Mobile)</title>
 <link rel="manifest" href="./manifest.webmanifest">
@@ -491,7 +491,7 @@ table.ptbl tr.sum-last td:not(.p-empty-corner){border-bottom:2px solid #000}
   .pdf-rep table tr{break-inside:avoid;page-break-inside:avoid}
 }
 
-/* Skrin Selamat Datang MYCUTI */
+/* Skrin Selamat Datang MYTIMESHEET */
 :root[data-welcome="open"] .app,:root[data-welcome="open"] .bnav{visibility:hidden}
 :root[data-welcome="open"] .welcome-screen{display:flex!important}
 .welcome-screen{position:fixed;inset:0;z-index:80;background:var(--bg);background-image:var(--bg-grad);background-attachment:fixed;color:var(--ink);overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(28px + env(safe-area-inset-bottom,0px));opacity:1;transition:opacity .28s ease}
@@ -674,7 +674,7 @@ table.prtbl tfoot td.tl{text-align:left;padding-left:7px}
     document.documentElement.setAttribute('data-theme', t);
     document.documentElement.setAttribute('data-mode', m);
     document.documentElement.setAttribute('data-resolved-mode', rm);
-    if (!localStorage.getItem('mycuti-welcome-done-v1')){
+    if (!localStorage.getItem('mytimesheet-welcome-done-v1') && !localStorage.getItem('mycuti-welcome-done-v1')){
       document.documentElement.setAttribute('data-welcome', 'open');
     }
   } catch (e) {}
@@ -683,8 +683,8 @@ table.prtbl tfoot td.tl{text-align:left;padding-left:7px}
 </head>
 <body>
 
-<!-- Skrin Selamat Datang MYCUTI -->
-<section class="welcome-screen" id="welcome-screen" hidden aria-label="Selamat Datang ke MYCUTI">
+<!-- Skrin Selamat Datang MYTIMESHEET -->
+<section class="welcome-screen" id="welcome-screen" hidden aria-label="Selamat Datang ke MYTIMESHEET">
   <div class="ws-wrap">
     <div class="ws-top">
       <div class="ws-brand">
@@ -696,7 +696,7 @@ table.prtbl tfoot td.tl{text-align:left;padding-left:7px}
           </svg>
         </div>
         <div>
-          <div class="ws-brand-name">MYCUTI</div>
+          <div class="ws-brand-name">MYTIMESHEET</div>
           <div class="ws-brand-sub" id="ws-tagline">Pengurusan Timesheet &amp; Cuti Pintar</div>
         </div>
       </div>
@@ -707,7 +707,7 @@ table.prtbl tfoot td.tl{text-align:left;padding-left:7px}
       <div>
         <div class="ws-pill" id="ws-pill">✨ PWA Luar Talian · Mod Telefon &amp; PC</div>
         <h1 class="ws-title" id="ws-title">Rekod Jam Kerja &amp; Cuti Mingguan Lebih Pantas.</h1>
-        <p class="ws-intro" id="ws-intro">MYCUTI membantu anda merekod jam projek harian, mengira Normal &amp; Lebih Masa secara automatik mengikut kalendar cuti Malaysia, menyegerak dengan Google, serta menjana laporan PDF Classic &amp; Excel (.xlsx).</p>
+        <p class="ws-intro" id="ws-intro">MYTIMESHEET membantu anda merekod jam projek harian, mengira Normal &amp; Lebih Masa secara automatik mengikut kalendar cuti Malaysia, menyegerak dengan Google, serta menjana laporan PDF Classic &amp; Excel (.xlsx).</p>
         <button class="ws-cta" id="welcome-start-btn" type="button">Mula Sekarang →</button>
       </div>
       <div class="ws-illus" aria-hidden="true">
@@ -745,11 +745,11 @@ table.prtbl tfoot td.tl{text-align:left;padding-left:7px}
 </section>
 
 <!-- Banner Pemasangan PWA (Hanya di Dashboard) -->
-<div class="pwa-banner" id="pwa-install-banner" hidden role="region" aria-label="Pasang Aplikasi MYCUTI">
+<div class="pwa-banner" id="pwa-install-banner" hidden role="region" aria-label="Pasang Aplikasi MYTIMESHEET">
   <div class="pwa-b-info">
     <div class="pwa-b-ico">📲</div>
     <div class="pwa-b-txt">
-      <b id="pwa-b-title">Pasang MYCUTI</b>
+      <b id="pwa-b-title">Pasang MYTIMESHEET</b>
       <span id="pwa-b-sub">Akses lebih pantas &amp; luar talian dari skrin utama</span>
     </div>
   </div>
@@ -966,7 +966,7 @@ service cloud.firestore {
         </div>
         <p class="pwa-note" id="pwa-status-msg"></p>
         <button id="pwa-install-btn" class="btn btn-primary" type="button" hidden>📲 Pasang Aplikasi ke Skrin Utama</button>
-        <button id="btn-revisit-welcome" class="btn btn-sec btn-sm" type="button" style="width:100%;margin-top:8px">✨ Papar Skrin Selamat Datang (MYCUTI)</button>
+        <button id="btn-revisit-welcome" class="btn btn-sec btn-sm" type="button" style="width:100%;margin-top:8px">✨ Papar Skrin Selamat Datang (MYTIMESHEET)</button>
       </div>
     </section>
   </main>
@@ -1023,8 +1023,8 @@ const MODE_KEY = 'timesheet-perunding-mode';
 const LANG_KEY = 'timesheet-perunding-lang';
 const VIEW_MODE_KEY = 'timesheet-perunding-view-mode';
 const PDF_THEME_KEY = 'timesheet-perunding-pdf-theme';
-const WELCOME_KEY = 'mycuti-welcome-done-v1';
-const INSTALL_DISMISS_KEY = 'mycuti-install-dismissed-at';
+const WELCOME_KEY = 'mytimesheet-welcome-done-v1';
+const INSTALL_DISMISS_KEY = 'mytimesheet-install-dismissed-at';
 const INSTALL_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
 const LEAVE_OPTS = [
   ['','noLeave'],
@@ -1901,8 +1901,8 @@ function applyLang(nextLang){
   if ($('ws-pill')) $('ws-pill').textContent = lang === 'en' ? '✨ Offline PWA · Mobile & PC Modes' : '✨ PWA Luar Talian · Mod Telefon & PC';
   if ($('ws-title')) $('ws-title').textContent = lang === 'en' ? 'Track Work Hours & Weekly Leave Faster.' : 'Rekod Jam Kerja & Cuti Mingguan Lebih Pantas.';
   if ($('ws-intro')) $('ws-intro').textContent = lang === 'en'
-    ? 'MYCUTI helps you log daily project hours, auto-calculate Normal & Overtime with Malaysian holidays, sync via Google, and export Classic PDF & Excel (.xlsx) reports.'
-    : 'MYCUTI membantu anda merekod jam projek harian, mengira Normal & Lebih Masa secara automatik mengikut kalendar cuti Malaysia, menyegerak dengan Google, serta menjana laporan PDF Classic & Excel (.xlsx).';
+    ? 'MYTIMESHEET helps you log daily project hours, auto-calculate Normal & Overtime with Malaysian holidays, sync via Google, and export Classic PDF & Excel (.xlsx) reports.'
+    : 'MYTIMESHEET membantu anda merekod jam projek harian, mengira Normal & Lebih Masa secara automatik mengikut kalendar cuti Malaysia, menyegerak dengan Google, serta menjana laporan PDF Classic & Excel (.xlsx).';
   if ($('welcome-start-btn')) $('welcome-start-btn').textContent = lang === 'en' ? 'Mula Sekarang →' : 'Mula Sekarang →';
   if ($('ws-f1-t')) $('ws-f1-t').textContent = lang === 'en' ? 'Auto Calculation' : 'Kiraan Automatik';
   if ($('ws-f1-d')) $('ws-f1-d').textContent = lang === 'en' ? 'Normal, OT, OFF DAY & Malaysia public holidays calculated instantly.' : 'Normal, Lebih Masa (OT), OFF DAY & Cuti Umum Malaysia dikira serta-merta.';
@@ -1912,8 +1912,8 @@ function applyLang(nextLang){
   if ($('ws-f3-d')) $('ws-f3-d').textContent = lang === 'en' ? 'Sync between phone and PC via Google or work offline anytime.' : 'Segerak data antara telefon dan PC melalui Google atau guna tanpa internet.';
   if ($('ws-f4-t')) $('ws-f4-t').textContent = lang === 'en' ? '12 Modern Themes' : '12 Tema Moden';
   if ($('ws-f4-d')) $('ws-f4-d').textContent = lang === 'en' ? 'Choose from 12 modern themes with Light, Dark & System modes.' : 'Pilih 12 gaya moden dengan sokongan Mod Cerah, Gelap & Sistem.';
-  if ($('btn-revisit-welcome')) $('btn-revisit-welcome').textContent = lang === 'en' ? '✨ Show Welcome Screen (MYCUTI)' : '✨ Papar Skrin Selamat Datang (MYCUTI)';
-  if ($('pwa-b-title')) $('pwa-b-title').textContent = lang === 'en' ? 'Install MYCUTI' : 'Pasang MYCUTI';
+  if ($('btn-revisit-welcome')) $('btn-revisit-welcome').textContent = lang === 'en' ? '✨ Show Welcome Screen (MYTIMESHEET)' : '✨ Papar Skrin Selamat Datang (MYTIMESHEET)';
+  if ($('pwa-b-title')) $('pwa-b-title').textContent = lang === 'en' ? 'Install MYTIMESHEET' : 'Pasang MYTIMESHEET';
   if ($('pwa-b-sub')) $('pwa-b-sub').textContent = lang === 'en' ? 'Faster access & offline support from home screen' : 'Akses lebih pantas & luar talian dari skrin utama';
   if ($('pwa-banner-install')) $('pwa-banner-install').textContent = lang === 'en' ? 'Install' : 'Pasang';
   if ($('pwa-banner-dismiss')) $('pwa-banner-dismiss').textContent = lang === 'en' ? 'Later' : 'Nanti';
@@ -3826,8 +3826,8 @@ function updatePwaUI(){
 
   const standalone = isStandaloneMode();
   const canPrompt = !!deferredInstallPrompt && !standalone;
-  topBtn.hidden = !canPrompt;
-  cardBtn.hidden = !canPrompt;
+  topBtn.hidden = standalone;
+  cardBtn.hidden = standalone;
 
   if (!navigator.onLine){
     badge.className = 'pwa-pill off';
@@ -3854,12 +3854,22 @@ function updatePwaUI(){
 }
 
 async function triggerInstall(){
-  if (!deferredInstallPrompt) return;
-  if ($('pwa-install-banner')) $('pwa-install-banner').hidden = true;
-  deferredInstallPrompt.prompt();
-  try { await deferredInstallPrompt.userChoice; } catch (e) {}
-  deferredInstallPrompt = null;
-  updatePwaUI();
+  const t = L();
+  if (deferredInstallPrompt){
+    if ($('pwa-install-banner')) $('pwa-install-banner').hidden = true;
+    deferredInstallPrompt.prompt();
+    try { await deferredInstallPrompt.userChoice; } catch (e) {}
+    deferredInstallPrompt = null;
+    updatePwaUI();
+    return;
+  }
+  if (!isSecurePwaOrigin()){
+    alert(t.pwaFileHint);
+  } else if (isIosSafari()){
+    alert(t.pwaIosHint);
+  } else {
+    alert(t.pwaBrowserHint);
+  }
 }
 
 function isWelcomeOpen(){
@@ -4320,7 +4330,7 @@ renderAll();
 booting = false;
 dirtySinceBoot = false;
 try {
-  if (!localStorage.getItem(WELCOME_KEY)) openWelcomeScreen();
+  if (!localStorage.getItem(WELCOME_KEY) && !localStorage.getItem('mycuti-welcome-done-v1')) openWelcomeScreen();
   else setTimeout(evaluateInstallPrompt, 900);
 } catch (e) { openWelcomeScreen(); }
 if (getFirebaseConfig() && navigator.onLine){
