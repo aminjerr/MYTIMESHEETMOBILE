@@ -243,7 +243,7 @@ html,body{margin:0;padding:0;background:var(--bg);background-image:var(--bg-grad
 :root[data-resolved-mode="dark"] .day-tot-card,:root[data-resolved-mode="dark"] .dpill.has-lv .dh{color:var(--ink)}
 
 /* Shell aplikasi mobile */
-.app{max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 16px)}
+.app{max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 16px);overflow-x:hidden}
 
 /* Top Header melekat */
 .topbar{position:sticky;top:0;z-index:20;background:var(--head);color:var(--head-ink);padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
@@ -258,14 +258,14 @@ html,body{margin:0;padding:0;background:var(--bg);background-image:var(--bg-grad
 :root[data-view="pc"] .top-actions{flex-shrink:0}
 :root[data-view="pc"] .top-actions .icon-btn{flex:0 0 auto;padding:7px 10px;font-size:12px}
 .icon-btn{background:rgba(255,255,255,.16);color:var(--head-ink);border:none;border-radius:10px;padding:7px 10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
-@keyframes wkSlideNext{from{opacity:.4;transform:translateX(22px)}to{opacity:1;transform:translateX(0)}}
-@keyframes wkSlidePrev{from{opacity:.4;transform:translateX(-22px)}to{opacity:1;transform:translateX(0)}}
-.wk-anim-next{animation:wkSlideNext .22s ease-out}
-.wk-anim-prev{animation:wkSlidePrev .22s ease-out}
+@keyframes wkSlideNext{from{opacity:.25;transform:translateX(48px)}to{opacity:1;transform:translateX(0)}}
+@keyframes wkSlidePrev{from{opacity:.25;transform:translateX(-48px)}to{opacity:1;transform:translateX(0)}}
+.wk-anim-next{animation:wkSlideNext .28s cubic-bezier(.22,1,.36,1)}
+.wk-anim-prev{animation:wkSlidePrev .28s cubic-bezier(.22,1,.36,1)}
 .icon-btn:active{transform:scale(.96)}
 
 /* Pemilih minggu dalam header */
-.wk-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px;background:rgba(0,0,0,.16);border-radius:12px;padding:4px}
+.wk-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px;background:rgba(0,0,0,.16);border-radius:12px;padding:4px;overflow:hidden}
 .wk-btn{background:transparent;color:var(--head-ink);border:none;width:36px;height:34px;border-radius:9px;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .wk-btn:active{background:rgba(255,255,255,.18)}
 .wk-mid{flex:1;text-align:center;font-size:13px;font-weight:600;cursor:pointer;padding:4px 6px;border-radius:8px}
@@ -3021,33 +3021,62 @@ function goWeek(iso, dir){
 }
 
 (function initWeekSwipe(){
-  let sx = 0, sy = 0, tracking = false;
+  let sx = 0, sy = 0, tracking = false, dragging = false;
+  const targets = () => [$('wk-jump'), document.querySelector('.main')].filter(Boolean);
+  const resetDrag = smooth => {
+    targets().forEach(el => {
+      el.style.transition = smooth ? 'transform .2s cubic-bezier(.22,1,.36,1), opacity .2s ease' : '';
+      el.style.transform = '';
+      el.style.opacity = '';
+      if (smooth) setTimeout(() => { el.style.transition = ''; }, 210);
+    });
+  };
   const onStart = e => {
     if (!e.touches || e.touches.length !== 1) return;
-    if (e.target.closest('.day-pills, .pc-table-wrap, input, select, textarea, .theme-gallery')) return;
+    if (e.target.closest('.day-pills, .pc-table-wrap, input, select, textarea, .theme-gallery, .pdf-tg')) return;
     sx = e.touches[0].clientX;
     sy = e.touches[0].clientY;
     tracking = true;
+    dragging = false;
+  };
+  const onMove = e => {
+    if (!tracking || !e.touches || e.touches.length !== 1) return;
+    const dx = e.touches[0].clientX - sx;
+    const dy = e.touches[0].clientY - sy;
+    if (!dragging){
+      if (Math.abs(dx) < 12) return;
+      if (Math.abs(dx) <= Math.abs(dy) * 1.25){ tracking = false; return; }
+      dragging = true;
+    }
+    const shift = Math.max(-90, Math.min(90, dx * 0.45));
+    const op = Math.max(0.55, 1 - Math.abs(shift) / 220);
+    targets().forEach(el => {
+      el.style.transition = 'none';
+      el.style.transform = `translateX(${shift}px)`;
+      el.style.opacity = String(op);
+    });
   };
   const onEnd = e => {
     if (!tracking || !e.changedTouches || !e.changedTouches.length) return;
     tracking = false;
     const dx = e.changedTouches[0].clientX - sx;
     const dy = e.changedTouches[0].clientY - sy;
-    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6){
+    const shouldSwitch = Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4;
+    if (shouldSwitch){
+      resetDrag(false);
       goWeek(shiftWeek(wk, dx < 0 ? 1 : -1), dx < 0 ? 'next' : 'prev');
+    } else if (dragging){
+      resetDrag(true);
     }
+    dragging = false;
   };
-  const wkBar = document.querySelector('.wk-bar');
-  const mainEl = document.querySelector('.main');
-  if (wkBar){
-    wkBar.addEventListener('touchstart', onStart, {passive:true});
-    wkBar.addEventListener('touchend', onEnd, {passive:true});
-  }
-  if (mainEl){
-    mainEl.addEventListener('touchstart', onStart, {passive:true});
-    mainEl.addEventListener('touchend', onEnd, {passive:true});
-  }
+  [document.querySelector('.wk-bar'), document.querySelector('.main')].forEach(el => {
+    if (!el) return;
+    el.addEventListener('touchstart', onStart, {passive:true});
+    el.addEventListener('touchmove', onMove, {passive:true});
+    el.addEventListener('touchend', onEnd, {passive:true});
+    el.addEventListener('touchcancel', () => { tracking = false; dragging = false; resetDrag(true); }, {passive:true});
+  });
 })();
 
 /* ---------- peristiwa ---------- */
