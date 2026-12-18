@@ -425,6 +425,9 @@ table.ptbl tr.sum-last td:not(.p-empty-corner){border-bottom:2px solid #000}
   .print-sheet{display:block!important;zoom:.94}
 }
 
+.fb-guide{margin-top:8px;font-size:11px;color:var(--muted);background:var(--row-alt);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.fb-guide summary{cursor:pointer;font-weight:700;color:var(--head)}
+.fb-guide pre{margin:6px 0;padding:7px;background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:10px;overflow-x:auto;color:var(--ink)}
 /* Mod Paparan PC (Desktop) */
 .pc-nav{display:none;gap:6px;margin-top:8px;flex-wrap:wrap}
 .pc-nav-btn{background:rgba(255,255,255,.14);color:var(--head-ink);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background-color .15s}
@@ -640,6 +643,34 @@ table.pc-grid tfoot td.tl{text-align:left;padding-left:10px}
         </div>
         <div id="fb-signed-out">
           <button id="fb-login-btn" class="btn btn-primary" type="button" style="margin-bottom:8px">🔑 Log Masuk dengan Google</button>
+        </div>
+        <button id="fb-cfg-toggle" class="btn btn-sec btn-sm" type="button" style="width:100%" hidden>⚙️ Tetapan Konfigurasi Firebase</button>
+        <div id="fb-cfg-box" hidden style="margin-top:10px">
+          <div class="field">
+            <label for="fb-cfg-txt" id="lbl-fb-cfg">Konfigurasi Firebase (JSON / firebaseConfig)</label>
+            <textarea id="fb-cfg-txt" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea>
+          </div>
+          <div class="btn-grid" style="margin-bottom:6px">
+            <button id="fb-cfg-save" class="btn btn-primary btn-sm" type="button" style="width:100%">💾 Simpan Konfigurasi</button>
+            <button id="fb-cfg-clear" class="btn btn-danger btn-sm" type="button" style="width:100%">🗑 Padam</button>
+          </div>
+          <details class="fb-guide">
+            <summary id="lbl-fb-guide-title">Panduan Pantas Firebase (1 Kali Sahaja)</summary>
+            <ol id="fb-guide-steps" style="margin:6px 0 6px 16px;padding:0;line-height:1.5">
+              <li>Buka <b>console.firebase.google.com</b> → cipta projek percuma.</li>
+              <li>Aktifkan <b>Authentication → Sign-in method → Google</b> dan tambah domain <b>aminjerr.github.io</b> dalam <i>Authorized domains</i>.</li>
+              <li>Cipta <b>Firestore Database</b> dan gunakan <i>Rules</i> di bawah supaya setiap pengguna hanya akses datanya sendiri:</li>
+            </ol>
+            <pre id="fb-rules-pre">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/app/{doc} {
+      allow read, write: if request.auth != null &amp;&amp; request.auth.uid == uid;
+    }
+  }
+}</pre>
+            <button id="fb-copy-rules" class="btn btn-sec btn-sm" type="button" style="width:100%">📋 Salin Firestore Rules</button>
+          </details>
         </div>
       </div>
 
@@ -1610,6 +1641,13 @@ function applyLang(nextLang){
   $('fb-login-btn').textContent = t.fbLoginBtn;
   $('fb-sync-btn').textContent = t.fbSyncBtn;
   $('fb-logout-btn').textContent = t.fbLogoutBtn;
+  $('fb-cfg-toggle').textContent = t.fbCfgToggle;
+  $('lbl-fb-cfg').textContent = t.fbCfgLabel;
+  $('fb-cfg-save').textContent = t.fbCfgSave;
+  $('fb-cfg-clear').textContent = t.fbCfgClear;
+  $('lbl-fb-guide-title').textContent = t.fbGuideTitle;
+  $('fb-guide-steps').innerHTML = t.fbGuideHtml;
+  $('fb-copy-rules').textContent = t.fbCopyRules;
   if (typeof updateCloudUI === 'function') updateCloudUI();
 }
 
@@ -3219,9 +3257,54 @@ function startCloudListener(){
   });
 }
 
+$('fb-cfg-toggle').addEventListener('click', () => {
+  const box = $('fb-cfg-box');
+  box.hidden = !box.hidden;
+  if (!box.hidden){
+    try { $('fb-cfg-txt').value = localStorage.getItem(FB_CFG_KEY) || ''; } catch (e) {}
+  }
+});
+
+$('fb-cfg-save').addEventListener('click', async () => {
+  const raw = $('fb-cfg-txt').value;
+  const parsed = parseFirebaseConfig(raw);
+  const t = L();
+  if (!parsed){
+    alert(t.fbBadCfgAlert);
+    return;
+  }
+  try { localStorage.setItem(FB_CFG_KEY, JSON.stringify(parsed, null, 2)); } catch (e) {}
+  fbApp = null; fbAuth = null; fbDb = null;
+  $('fb-cfg-box').hidden = true;
+  updateCloudUI();
+  showToast(t.fbCfgSavedToast);
+  if (navigator.onLine){
+    try { await ensureFirebase(); } catch (e) {}
+  }
+});
+
+$('fb-cfg-clear').addEventListener('click', () => {
+  try { localStorage.removeItem(FB_CFG_KEY); } catch (e) {}
+  $('fb-cfg-txt').value = '';
+  if (fbUnsub){ fbUnsub(); fbUnsub = null; }
+  fbApp = null; fbAuth = null; fbDb = null; fbUser = null;
+  fbSyncState = 'idle';
+  updateCloudUI();
+  showToast(L().fbCfgClearedToast);
+});
+
+$('fb-copy-rules').addEventListener('click', async () => {
+  const txt = $('fb-rules-pre').textContent;
+  try {
+    await navigator.clipboard.writeText(txt);
+    showToast(L().fbRulesCopiedToast);
+  } catch (e) {}
+});
+
 $('fb-login-btn').addEventListener('click', async () => {
   const t = L();
   if (!getFirebaseConfig()){
+    $('fb-cfg-box').hidden = false;
     alert(t.fbNeedCfgAlert);
     return;
   }
