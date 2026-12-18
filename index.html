@@ -3008,7 +3008,15 @@ if ('serviceWorker' in navigator && isSecurePwaOrigin()){
 /* ---------- Firebase Auth (Google) & Cloud Firestore Sync ---------- */
 const FB_CFG_KEY = 'timesheet-perunding-fbcfg';
 const DEV_ID_KEY = 'timesheet-perunding-devid';
-const DEFAULT_FIREBASE_CONFIG = null; // Tampal objek firebaseConfig di sini jika mahu diprapasang untuk semua pengguna
+const DEFAULT_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDoq1YPJzJDsHQuSp8QYkOBEruHnpykmpo",
+  authDomain: "timesheetmobile-66ffe.firebaseapp.com",
+  projectId: "timesheetmobile-66ffe",
+  storageBucket: "timesheetmobile-66ffe.firebasestorage.app",
+  messagingSenderId: "705105379018",
+  appId: "1:705105379018:web:d1e8274ea1cfd354b1be33",
+  measurementId: "G-W5JK96M64P"
+};
 const FB_SDK_VER = '10.14.1';
 
 const DEVICE_ID = (() => {
