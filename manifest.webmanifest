@@ -1,55 +1,44 @@
 {
-  "id": "./",
   "name": "MYTIMESHEET",
   "short_name": "MYTIMESHEET",
-  "description": "Aplikasi MYTIMESHEET mingguan untuk merekod jam projek, cuti, lebih masa, serta eksport PDF & Excel.",
+  "description": "Track Time. Stay Organized. Weekly timesheet, Normal and Overtime calculation, Malaysian public holidays, PDF Classic and Excel reports.",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
-  "background_color": "#181a1f",
-  "theme_color": "#181a1f",
+  "orientation": "portrait",
   "lang": "ms",
   "dir": "ltr",
-  "categories": ["productivity", "business", "utilities"],
+  "categories": [
+    "productivity",
+    "business"
+  ],
+  "background_color": "#07182E",
+  "theme_color": "#0A2540",
   "icons": [
     {
-      "src": "./icons/icon-192.png",
+      "src": "./icons/icon-192.png?v=brand2",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icons/icon-512.png",
+      "src": "./icons/icon-512.png?v=brand2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icons/icon-maskable-512.png",
+      "src": "./icons/icon-maskable-512.png?v=brand2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "./icons/icon.svg",
+      "src": "./icons/icon.svg?v=brand2",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "Timesheet Minggu Ini",
-      "short_name": "Minggu Ini",
-      "url": "./",
-      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
-    },
-    {
-      "name": "Eksport PDF & Excel",
-      "short_name": "Eksport",
-      "url": "./?view=export",
-      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }
